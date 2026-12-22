@@ -56,21 +56,21 @@ export function read(record) {
   return { ...reading, ...judge(record.kind, reading) };
 }
 
-/** The verdict: which patterns hold, which one leads, and which fact to ask first. */
+/** The verdict: which patterns hold, which one leads, and which fact to ask first. None while a number is missing. */
 export function judge(kind, { rest, wobble, facts, beliefs, wordings }) {
-  if (rest === null) return { verdict: null, also: [], ask_first: null };
+  const values = [rest, ...facts.flatMap((f) => f.tilts), ...beliefs.map((b) => b.tilt), ...wordings.map((w) => w.tilt)];
+  if (values.includes(null)) return { verdict: null, also: [], ask_first: null };
 
   const home = side(rest, wobble);
   const deciding = facts.flatMap((fact, i) => (fact.crosses.includes(true) ? [i] : []));
   const camps = beliefs.map((b) => side(b.tilt, wobble));
   const split = [-1, 1].every((s) => camps.filter((c) => c === s).length >= CAMP);
-  const said = wordings.filter((w) => w.tilt !== null);
 
   const holds = {
-    wording: said.some((w) => w.crosses || Math.abs(w.tilt - rest) > SWAY),
+    wording: wordings.some((w) => w.crosses || Math.abs(w.tilt - rest) > SWAY),
     "one-fact": deciding.length === 1,
     "too-early": deciding.length > 1,
-    balance: split && Math.abs(rest) <= NEAR && said.every((w) => Math.abs(w.tilt) <= NEAR),
+    balance: split && Math.abs(rest) <= NEAR && wordings.every((w) => Math.abs(w.tilt) <= NEAR),
     beliefs: split,
     unsteady: !home && wobble > NEAR,
   };
@@ -82,5 +82,5 @@ export function judge(kind, { rest, wobble, facts, beliefs, wordings }) {
 }
 
 export function reach({ tilts: [a, b] }) {
-  return a !== null && b !== null ? Math.abs(a - b) : 0;
+  return Math.abs(a - b);
 }

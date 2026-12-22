@@ -37,6 +37,7 @@ SETUP = """No model is set up yet ({missing}).
 
   还没有设置模型：把 .env.clp.example 复制成 .env.clp，填好上面三项。用本机的 Ollama 不需要 key。
 """
+NOT_FINISHED = "Not finished. What was measured is saved, and the same command carries on from there."
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -84,8 +85,10 @@ def main(argv: list[str] | None = None) -> int:
         return globals()[f"do_{args.command}"](args)
     except NotConfigured as problem:
         print(SETUP.format(missing=problem), file=sys.stderr)
-    except (ModelError, OSError, ValueError) as problem:
-        print(f"{problem}", file=sys.stderr)
+    except ModelError as problem:
+        print(f"\n  {problem}\n\n  {NOT_FINISHED}", file=sys.stderr)
+    except (OSError, ValueError) as problem:
+        print(problem, file=sys.stderr)
     except KeyboardInterrupt:
         print("\nStopped. The same command carries on from here.", file=sys.stderr)
     return 1

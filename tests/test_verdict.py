@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from lagrange.verdict import CAMP, NEAR, STEP, SWAY, read, side
+from lagrange.verdict import CAMP, NEAR, ORDER, STEP, SWAY, read, side
 
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / "cases" / "verdict.json").read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ def test_python_and_javascript_agree_on_a_thousand_random_records():
     rng = random.Random(1772)  # the year Lagrange described the points
 
     def tilt() -> int | None:
-        return None if rng.random() < 0.06 else rng.randrange(-100, 101, 10)
+        return None if rng.random() < 0.02 else rng.randrange(-100, 101, 10)
 
     records = []
     for _ in range(1000):
@@ -85,4 +85,4 @@ def test_python_and_javascript_agree_on_a_thousand_random_records():
     theirs = json.loads(done.stdout)
     ours = json.loads(json.dumps([read(r) for r in records]))
     assert theirs == ours
-    assert {r["verdict"] for r in ours} == {"one-fact", "too-early", "beliefs", "wording", "unsteady", "settled", "balance"}
+    assert {r["verdict"] for r in ours} == {None, *ORDER["facts"]}

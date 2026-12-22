@@ -7,9 +7,10 @@ import httpx
 import pytest
 from fake import CONTEXT, QUESTION, Fake
 
+from lagrange import ROOT
 from lagrange.__main__ import main
 from lagrange.engine import new_record
-from lagrange.model import ROOT, NotConfigured, Refused
+from lagrange.model import NotConfigured, Refused
 from lagrange.records import load
 from lagrange.serve import Guard, create_app, is_address, steps
 
@@ -136,6 +137,21 @@ def test_a_refusal_reaches_the_page(ask):
     ask.bench.fake.__class__ = type("Refusing", (Fake,), {"__call__": lambda self, request: refuse(request)})
     lines = [json.loads(line) for line in ask("POST", "/api/ask", json={"question": QUESTION}).text.splitlines()]
     assert lines == [{"event": "error", "status": 404, "message": str(Refused(404))}]
+
+
+def test_a_dead_endpoint_reaches_the_page_as_a_failure_in_its_own_words(ask):
+    fake = ask.bench.fake
+
+    def dies(self, request):
+        if len(self.requests) >= 1 + 12:
+            return httpx.Response(503, text="the model has gone home")
+        return Fake.__call__(self, request)
+
+    fake.__class__ = type("Dying", (Fake,), {"__call__": dies})
+    lines = [json.loads(line) for line in ask("POST", "/api/ask", json={"question": QUESTION}).text.splitlines()]
+    assert lines[-1]["event"] == "error" and "the model has gone home" in lines[-1]["message"]
+    assert "done" not in {line["event"] for line in lines}
+    assert [run["reading"] for run in ask("GET", "/api/runs").json()] == [None]
 
 
 def test_a_finished_step_is_on_disk_at_once(tmp_path):

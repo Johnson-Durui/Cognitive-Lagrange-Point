@@ -103,8 +103,11 @@ async def measure(record: dict, model: Model, tell: Callable[[str, dict], None] 
     record["judgements"].sort(key=lambda j: order[j["push"]])
     record["reading"] = read(record)
     tell("reading", record)
+    if not record["reading"]["verdict"]:  # a number is missing altogether: not finished, and never called so
+        failed = [j["error"] for j in record["judgements"] if j["tilt"] is None]
+        raise ModelError(f"{len(failed)} of {len(record['judgements'])} judgements got no answer: {failed[-1]}")
 
-    if not record["words"] and record["reading"]["verdict"]:
+    if not record["words"]:
         request = prompts.words(record)
         try:
             record["words"] = await model.ask(request, lambda answer: check_words(answer, request))
@@ -120,11 +123,17 @@ async def measure(record: dict, model: Model, tell: Callable[[str, dict], None] 
 # What an answer must look like before it is used. A ValueError sends it back once for repair.
 
 
+def tidy(text: object) -> str:
+    """The text without space around it, and with quotes as printers set them."""
+    text = re.sub(r'"([^"]*)"', r"“\1”", str(text or "").strip())
+    return re.sub(r"(?<=\w)'(?=\w)", "’", text)
+
+
 def check_judgement(answer: dict) -> dict:
     tilt = number(answer.get("tilt"))
     if tilt is None or not -100 <= tilt <= 100:
         raise ValueError("tilt must be an integer from -100 to 100")
-    reason = str(answer.get("reason") or "").strip()
+    reason = tidy(answer.get("reason"))
     if not reason:
         raise ValueError("reason is missing")
     return {"tilt": round(tilt / 10) * 10, "reason": reason}
@@ -144,7 +153,7 @@ def check_setup(answer: dict, record: dict) -> dict:
             value = [v.get("text") if isinstance(v, dict) else v for v in value]
         if not isinstance(value, list) or len(value) != count or not all(isinstance(v, str) and v.strip() for v in value):
             raise ValueError(f"{what} must be a list of {count} texts")
-        return [v.strip() for v in value]
+        return [tidy(v) for v in value]
 
     kind = record["kind"] or answer.get("kind")
     if kind not in ("facts", "conditions"):
@@ -160,9 +169,9 @@ def check_setup(answer: dict, record: dict) -> dict:
         "choices": texts(answer.get("choices"), 2, "choices"),
         "facts": [
             {
-                "ask": str(f["ask"]).strip(),
+                "ask": tidy(f["ask"]),
                 "answers": texts(f.get("answers"), 2, "answers"),
-                "how": str(f["how"]).strip() if kind == "facts" else "",
+                "how": tidy(f["how"]) if kind == "facts" else "",
             }
             for f in facts
         ],
@@ -183,4 +192,4 @@ def check_words(answer: dict, request: list[dict]) -> dict:
     invented = set(re.findall(r"\d+", " ".join([headline, why, *prices]))) - known
     if invented:
         raise ValueError(f"these numbers were never measured: {', '.join(sorted(invented))}")
-    return {"headline": headline.strip(), "why": why.strip(), "prices": [p.strip() for p in prices]}
+    return {"headline": tidy(headline), "why": tidy(why), "prices": [tidy(p) for p in prices]}

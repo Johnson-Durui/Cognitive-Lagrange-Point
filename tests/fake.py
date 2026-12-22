@@ -2,9 +2,16 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import sys
+import tempfile
+from pathlib import Path
 
 import httpx
+import uvicorn
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from lagrange.model import Model
 
@@ -72,3 +79,27 @@ class Fake:
 
     def model(self, **options) -> Model:
         return Model("http://127.0.0.1:1/v1", "fake", transport=httpx.MockTransport(self), pause=0, **options)
+
+
+class Stage(Fake):
+    """The same table behind the real page. Words in the question decide how the model behaves."""
+
+    async def __call__(self, request: httpx.Request) -> httpx.Response:
+        text = json.loads(request.content)["messages"][1]["content"]
+        if "很慢" in text:
+            await asyncio.sleep(0.15)
+        if "断线" in text and len(self.requests) >= 1 + 12:
+            return httpx.Response(503, text="the model <b>has gone home</b>")
+        self.tilts = {"fact-1-b": -60} if "搬" in text or "房租" in text else {"fact-1-b": 30}
+        return super().__call__(request)
+
+
+if __name__ == "__main__":  # python tests/fake.py 8470: the page and its server, for tests/web/page.test.mjs
+    from lagrange.serve import create_app
+
+    class Bench:
+        def get(self) -> Model:
+            return Stage().model()
+
+    with tempfile.TemporaryDirectory() as runs:
+        uvicorn.run(create_app(Bench(), Path(runs)), host="127.0.0.1", port=int(sys.argv[1]), log_level="warning")

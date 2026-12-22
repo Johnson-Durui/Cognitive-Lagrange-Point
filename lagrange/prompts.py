@@ -2,12 +2,15 @@
 
 One rule matters more than the wording: a judging request holds the question, the
 two choices and at most one push. It never holds another judgement, another fact
-or another belief. tests/test_isolation.py checks that on every request of a run.
+or another belief. tests/test_engine.py checks that on every request of a run.
 """
 
 from __future__ import annotations
 
+import json
 import re
+
+from . import ROOT
 
 # The seven ways of looking at a choice. Each one judges alone.
 BELIEFS = {
@@ -182,104 +185,26 @@ Format:
     },
 }
 
-# The verdicts by name, as the page, the terminal and the README show them.
-NAMES = {
-    "zh": {
-        "one-fact": "差一条事实",
-        "too-early": "还没到决定的时候",
-        "beliefs": "看你信什么",
-        "wording": "被说法带着走",
-        "balance": "真正的平衡点",
-        "unsteady": "还没停稳",
-        "settled": "你已经有答案了",
-    },
-    "en": {
-        "one-fact": "One fact away",
-        "too-early": "Too early to decide",
-        "beliefs": "Depends on what you believe",
-        "wording": "Led by the wording",
-        "balance": "A true balance point",
-        "unsteady": "Still swaying",
-        "settled": "You already have your answer",
-    },
-}
-NAMES_OF_CONDITIONS = {
-    "zh": {"one-fact": "差一个条件", "too-early": "题目还没说全"},
-    "en": {"one-fact": "One condition away", "too-early": "The story leaves too much open"},
-}
-
-# What each verdict means, in one or two fixed sentences. The model that phrases the result
-# is given the same sentence.
-MEANING = {
-    "zh": {
-        "one-fact": "差一条事实。四条事实里只有一条能让它越过中线：{ask}",
-        "too-early": "还没到决定的时候。有好几条事实都能让它越过中线，最该先问的是：{ask}",
-        "beliefs": "看你信什么。没有哪条事实能让它越过中线，但不同的信念站在两边。",
-        "wording": "被说法带着走。事实没变，只是换个说法，它就动了很多。",
-        "balance": "真正的平衡点。它停在中线附近，换什么说法都不离开。两边的代价差不多重。",
-        "unsteady": "还没停稳。同一个问题问几遍，它每次停的地方差得太远，还说不上偏向哪边。",
-        "settled": "你已经有答案了。补事实、换说法，它都留在同一边。",
-    },
-    "en": {
-        "one-fact": "One fact away. Only one of the four facts can carry it over the line: {ask}",
-        "too-early": "Too early to decide. Several facts can carry it over the line. The first one to ask: {ask}",
-        "beliefs": "It depends on what you believe. No fact carries it over the line, but the beliefs stand on both sides.",
-        "wording": "Led by the wording. No fact has changed, yet saying it differently moves it a lot.",
-        "balance": "A true balance point. It rests at the line and no wording takes it away. The two prices weigh about the same.",
-        "unsteady": "Still swaying. Asked the same thing again, it came to rest too far away to say which side it leans to.",
-        "settled": "You already have your answer. Whatever fact or wording is added, it stays on the same side.",
-    },
-}
-MEANING_OF_CONDITIONS = {
-    "zh": {
-        "one-fact": "差一个条件。四处改动里只有一处能让它越过中线：{ask}",
-        "too-early": "题目还没说全。改动好几处条件都能让它越过中线，影响最大的是：{ask}",
-        "beliefs": "看你信什么。题目一个字没改，不同的信念站到了两边。",
-        "settled": "你已经有答案了。改条件、换说法，它都留在同一边。",
-    },
-    "en": {
-        "one-fact": "One condition away. Only one of the four changes can carry it over the line: {ask}",
-        "too-early": "The story leaves too much open. Several changes can carry it over the line. The strongest: {ask}",
-        "beliefs": "It depends on what you believe. Not a word of the story has changed, and the beliefs stand on both sides.",
-        "settled": "You already have your answer. Whatever condition or wording is changed, it stays on the same side.",
-    },
-}
-MEANING_OF_YOUR_OWN = {  # for records in which a person was the judge
-    "zh": {
-        "one-fact": "差一条事实。你写下的事里，只有一件能让你改主意：{ask}",
-        "too-early": "还没到决定的时候。好几件事都能让你改主意，最该先问的是：{ask}",
-        "balance": "真正的平衡点。你停在中线上，写下的几件事都推不动你。两边的代价差不多重，看你更愿意付哪一边的。",
-        "unsteady": "还没停稳。你两次放的位置差得太远，还说不上偏向哪边。过一天再量一次。",
-        "settled": "你已经有答案了。不管问到什么，你都留在同一边。",
-    },
-    "en": {
-        "one-fact": "One fact away. Of the things you wrote down, only one can change your mind: {ask}",
-        "too-early": "Too early to decide. Several of these things can change your mind. The first one to ask: {ask}",
-        "balance": "A true balance point. You rest at the line and nothing you wrote down moves you. The two prices weigh about the same: which one would you rather pay?",
-        "unsteady": "Still swaying. The two places where you put the ball are too far apart to say which side you lean to. Try again tomorrow.",
-        "settled": "You already have your answer. Whatever you find out, you stay on the same side.",
-    },
-}
+# The verdicts by name and what each one means. The page shows the same texts.
+VERDICTS = json.loads((ROOT / "web" / "verdicts.json").read_text(encoding="utf-8"))
 
 
 def language_of(text: str) -> str:
     return "zh" if re.search(r"[\u3400-\u9fff]", text) else "en"
 
 
-def name_of(verdict: str, kind: str, lang: str) -> str:
-    return (NAMES[lang] | (NAMES_OF_CONDITIONS[lang] if kind == "conditions" else {}))[verdict]
-
-
-def meaning_of(record: dict) -> str:
-    """The verdict of a record in one or two fixed sentences, naming the fact to ask first."""
+def verdict_of(record: dict) -> tuple[str, str]:
+    """The verdict of a record: its name, and one or two fixed sentences naming the fact to ask first."""
     lang, reading = record["lang"], record["reading"]
-    meaning = MEANING[lang]
+    texts = VERDICTS[lang]
     if record["kind"] == "conditions":
-        meaning = meaning | MEANING_OF_CONDITIONS[lang]
+        texts = texts | VERDICTS["conditions"][lang]
     if record["judge"] == "you":
-        meaning = meaning | MEANING_OF_YOUR_OWN[lang]
+        texts = texts | VERDICTS["you"][lang]
+    name, *means = texts[reading["verdict"]]
     first = reading["ask_first"]
-    return meaning[reading["verdict"]].format(ask=record["facts"][first]["ask"] if first is not None else "")
+    ask = record["facts"][first]["ask"] if first is not None else ""
+    return name, ("" if lang == "zh" else " ").join(means).format(ask=ask)
 
 
 def _whole(record: dict) -> str:
@@ -330,7 +255,7 @@ def words(record: dict) -> list[dict]:
                 a=a,
                 b=b,
                 material=material(record),
-                meaning=meaning_of(record),
+                meaning=("。" if record["lang"] == "zh" else ". ").join(verdict_of(record)),
             ),
         },
     ]

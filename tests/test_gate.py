@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from lagrange import ROOT
 from lagrange.catalogue import catalogue
 from lagrange.gate import alarm, help_for
-from lagrange.model import ROOT
 
 CASES = json.loads((Path(__file__).parent / "cases" / "gate.json").read_text(encoding="utf-8"))
 RULES = json.loads((ROOT / "web" / "gate.json").read_text(encoding="utf-8"))

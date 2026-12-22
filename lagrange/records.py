@@ -31,7 +31,7 @@ def load(path: Path) -> dict:
 
 
 def finished(record: dict) -> bool:
-    return bool(record.get("reading")) and "at" in record.get("made", {})
+    return "at" in record.get("made", {}) and bool(record["reading"]["verdict"])
 
 
 def problems(record: dict) -> list[str]:

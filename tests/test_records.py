@@ -8,9 +8,9 @@ import pytest
 from fake import CONTEXT, QUESTION, Fake
 from jsonschema import Draft202012Validator
 
-from lagrange import catalogue, prompts
+from lagrange import ROOT, catalogue, prompts
 from lagrange.engine import measure, new_record
-from lagrange.model import ROOT
+from lagrange.model import ModelError
 from lagrange.records import finished, load, problems, save
 from lagrange.verdict import ORDER
 
@@ -29,15 +29,32 @@ def record() -> dict:
 
 def test_a_run_fits_the_schema(record):
     assert errors(record) == []
-    lost = asyncio.run(measure(new_record(QUESTION), Fake(wrong={"rest": ["?"] * 10}).model()))
+    gap = asyncio.run(measure(new_record(QUESTION), Fake(wrong={"rest": ["?"] * 2}).model(at_once=1)))
+    assert gap["reading"]["missing"] == 1 and errors(gap) == []
+
+
+def test_a_run_with_a_number_missing_is_not_a_finished_record():
+    lost = new_record(QUESTION)
+    with pytest.raises(ModelError):
+        asyncio.run(measure(lost, Fake(wrong={"rest": ["?"] * 10}).model()))
     assert [lost["reading"][name] for name in ("rest", "verdict", "missing")] == [None, None, 5]
-    assert errors(lost) == []
+    assert not finished(lost) and problems(lost) == ["the run is not finished"] and errors(lost)
 
 
 def test_the_schema_knows_the_same_names_as_the_code():
     assert set(SCHEMA["$defs"]["verdict"]["enum"]) == set(ORDER["facts"]) == set(ORDER["conditions"])
+
+
+def test_every_verdict_can_be_put_into_words():
+    v = prompts.VERDICTS
     for lang in ("zh", "en"):
-        assert set(prompts.NAMES[lang]) == set(prompts.MEANING[lang]) == set(ORDER["facts"])
+        assert set(v[lang]) == set(ORDER["facts"])
+        for texts in (v[lang], v["conditions"][lang], v["you"][lang]):
+            for verdict, (name, means, *ask) in texts.items():
+                assert name and "{" not in name + means
+                assert ["{ask}" in a for a in ask] == [True] * (verdict in ("one-fact", "too-early"))
+    for group in ("conditions", "you"):
+        assert set(v[group]["zh"]) == set(v[group]["en"]) <= set(ORDER["facts"])
 
 
 def test_verify_notices_any_change(record):

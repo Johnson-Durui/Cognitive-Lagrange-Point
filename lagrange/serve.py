@@ -16,10 +16,10 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import __version__
+from . import ROOT, __version__
 from .engine import measure, new_record, plan
 from .gate import alarm
-from .model import ROOT, Model, ModelError, NotConfigured, Refused, settings
+from .model import Model, ModelError, NotConfigured, Refused, settings
 from .records import finished, load, save
 from .verdict import read
 

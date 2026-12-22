@@ -16,9 +16,9 @@ from collections.abc import Callable
 from pathlib import Path
 from statistics import median
 
-from . import prompts
-from .engine import measure, new_record
-from .model import ROOT, Model, ModelError, Refused, together
+from . import ROOT, prompts
+from .engine import measure, new_record, tidy
+from .model import Model, ModelError, Refused, together
 from .records import finished, load, save
 from .verdict import ORDER, side
 
@@ -128,7 +128,7 @@ def check_translation(answer: dict, count: int) -> dict:
     chinese = [str(i) for i, text in enumerate(texts, 1) if prompts.language_of(text) == "zh"]
     if chinese:
         raise ValueError(f"entries {', '.join(chinese[:8])} still contain Chinese")
-    return {"texts": [text.strip() for text in texts]}
+    return {"texts": [tidy(text) for text in texts]}
 
 
 def same_run(one: dict, other: dict) -> bool:
@@ -180,7 +180,7 @@ def index() -> dict:
 
 def _finished(path: Path) -> dict | None:
     record = load(path) if path.exists() else None
-    return record if record and finished(record) and record["reading"]["verdict"] else None
+    return record if record and finished(record) else None
 
 
 def write_index() -> dict:
@@ -238,8 +238,7 @@ def evidence(whole: dict, lang: str) -> str:
     """The table of measured numbers in the README, as Markdown."""
     f = figures(whole)
     zh = lang == "zh"
-    names = prompts.NAMES[lang]
-    counts = ("、" if zh else ", ").join(f"{names[v]} {n}" for v, n in f["verdicts"].items())
+    counts = ("、" if zh else ", ").join(f"{prompts.VERDICTS[lang][v][0]} {n}" for v, n in f["verdicts"].items())
     rows = [
         (
             ("量过的题", f"{f['questions']} 道，共 {f['judgements']} 次互相看不见的判断，缺失 {f['missing']} 次")

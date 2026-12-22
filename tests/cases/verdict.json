@@ -31,7 +31,9 @@
  {"name": "everything at once, facts", "rest": 12, "facts": [[-60, 60]], "beliefs": [-50, -50], "wordings": [-20], "expect": ["wording", ["one-fact", "beliefs"], 0]},
  {"name": "facts before balance and beliefs", "rest": 12, "facts": [[-60, 60]], "beliefs": [-50, -50], "expect": ["one-fact", ["balance", "beliefs"], 0]},
  {"name": "in a thought experiment beliefs come first", "kind": "conditions", "rest": 12, "facts": [[-60, 60]], "beliefs": [-50, -50], "expect": ["balance", ["beliefs", "one-fact"], 0]},
- {"name": "a missing answer to a fact is left out", "rest": 40, "facts": [[70, null]], "beliefs": [null], "expect": ["settled", [], null]},
- {"name": "a missing answer does not hide the other one", "rest": 40, "facts": [[null, -30]], "expect": ["one-fact", [], 0]},
+ {"name": "an answer to a fact is missing: no verdict, because nobody knows whether it crosses", "rest": 40, "facts": [[70, null]], "expect": [null, [], null]},
+ {"name": "a missing belief: no verdict either", "rest": 40, "beliefs": [null], "expect": [null, [], null]},
+ {"name": "a missing rewording: no verdict either", "rest": 40, "wordings": [null], "expect": [null, [], null]},
+ {"name": "the other answer crosses, but the missing one might turn out to be the stronger fact", "rest": 40, "facts": [[null, -30]], "expect": [null, [], null]},
  {"name": "nothing at rest, no verdict", "rest": null, "expect": [null, [], null]}
 ]

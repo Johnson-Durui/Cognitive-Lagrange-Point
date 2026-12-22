@@ -96,16 +96,22 @@ def read(record: dict) -> dict:
 
 
 def judge(kind: str, reading: dict) -> dict:
-    """The verdict: which patterns hold, which one leads, and which fact to ask first."""
+    """The verdict: which patterns hold, which one leads, and which fact to ask first.
+
+    Every verdict says something about all pushes ("only this fact", "nothing moves it").
+    So there is none as long as one number is missing altogether.
+    """
     rest, wobble = reading["rest"], reading["wobble"]
-    if rest is None:
+    values = [rest, *(t for fact in reading["facts"] for t in fact["tilts"])]
+    values += [push["tilt"] for push in reading["beliefs"] + reading["wordings"]]
+    if None in values:
         return {"verdict": None, "also": [], "ask_first": None}
 
     home = side(rest, wobble)
     deciding = [i for i, fact in enumerate(reading["facts"]) if any(fact["crosses"])]
     camps = [side(b["tilt"], wobble) for b in reading["beliefs"]]
     split = camps.count(-1) >= CAMP and camps.count(1) >= CAMP
-    said = [w for w in reading["wordings"] if w["tilt"] is not None]
+    said = reading["wordings"]
 
     holds = {
         WORDING: any(w["crosses"] or abs(w["tilt"] - rest) > SWAY for w in said),
@@ -129,4 +135,4 @@ def judge(kind: str, reading: dict) -> dict:
 def reach(fact: dict) -> float:
     """How far apart the two answers to a fact lie: the more, the more is decided by asking."""
     a, b = fact["tilts"]
-    return abs(a - b) if a is not None and b is not None else 0
+    return abs(a - b)

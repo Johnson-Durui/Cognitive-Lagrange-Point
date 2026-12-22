@@ -12,7 +12,7 @@ import sys
 import textwrap
 import unicodedata
 
-from .prompts import meaning_of
+from .prompts import verdict_of
 
 GUTTER = 16
 TEXT = {
@@ -133,7 +133,9 @@ def draw(record: dict, columns: int = 0, colour: bool | None = None) -> str:
 
     out.append("")
     first = record["facts"][reading["ask_first"]] if reading["ask_first"] is not None else None
-    out.extend("  " + ink.strong(line) for line in wrap(meaning_of(record), GUTTER + size - 2))
+    name, means = verdict_of(record)
+    out.append("  " + ink.strong(name))
+    prose(means)
     if first:
         if first["how"]:
             prose(t["how"] + first["how"])

@@ -11,14 +11,13 @@ import json
 import os
 import re
 from collections.abc import Callable, Coroutine
-from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
 
+from . import ROOT
 from .prompts import REPAIR
 
-ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env.clp"
 TRIES = 3
 RETRY = {408, 409, 425, 429, 500, 502, 503, 504, 529}
@@ -152,11 +151,14 @@ class Model:
                 if reply.status_code in (400, 422) and asked_for_json:
                     reply = await self._send(messages, False)
                     self.json_mode = reply.status_code >= 400  # it was the JSON mode that was rejected
+            except httpx.TimeoutException:
+                problem = f"no reply within {self._client.timeout.read:g} seconds"
+                continue
             except httpx.HTTPError as error:
-                problem = type(error).__name__
+                problem = f"cannot reach {self.base_url}, {type(error).__name__}"
                 continue
             if reply.status_code in RETRY:
-                problem = f"HTTP {reply.status_code}"
+                problem = f"HTTP {reply.status_code}: {self._without_key(reply.text)[:200]}".rstrip(": ")
                 continue
             if reply.status_code >= 400:
                 self.refused = Refused(reply.status_code, self._without_key(reply.text)[:200])
@@ -165,7 +167,7 @@ class Model:
                 return reply.json()["choices"][0]["message"]["content"] or ""
             except (ValueError, KeyError, IndexError, TypeError):
                 raise Refused(reply.status_code, "the reply is not in the chat completions format") from None
-        raise ModelError(f"no answer after {TRIES} tries ({problem})")
+        raise ModelError(f"no answer after {TRIES} tries, {problem}")
 
     async def _send(self, messages: list[dict], json_mode: bool) -> httpx.Response:
         body = {"model": self.name, "messages": messages}

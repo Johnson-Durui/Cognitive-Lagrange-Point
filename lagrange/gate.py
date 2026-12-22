@@ -13,7 +13,7 @@ import re
 import unicodedata
 from functools import cache
 
-from .model import ROOT
+from . import ROOT
 
 
 @cache

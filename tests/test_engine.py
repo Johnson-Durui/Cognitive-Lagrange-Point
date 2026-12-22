@@ -8,9 +8,9 @@ import pytest
 from fake import CONTEXT, QUESTION, SETUP, WORDS, Fake
 
 from lagrange import prompts
-from lagrange.engine import check_judgement, check_words, measure, new_record, number, plan
+from lagrange.engine import check_judgement, check_words, measure, new_record, number, plan, tidy
 from lagrange.model import REFUSALS, Model, ModelError, NotConfigured, Refused, parse, settings
-from lagrange.records import problems
+from lagrange.records import finished, problems
 
 
 def run(fake: Fake, record: dict | None = None, **options) -> dict:
@@ -84,17 +84,45 @@ def test_a_broken_answer_is_repaired_once():
     assert "no JSON object" in repair[3]["content"]
 
 
+def test_quotes_are_set_as_printers_set_them():
+    assert tidy(' 他说"不想去"，具体"不想"的是什么？ ') == "他说“不想去”，具体“不想”的是什么？"
+    assert tidy("""It's "the girls' room", isn't it?""") == "It’s “the girls' room”, isn’t it?"
+    assert tidy('6" wide') == '6" wide' and tidy(None) == ""
+
+
 def test_twice_broken_counts_as_missing_and_is_tried_again_on_resume():
-    fake = Fake(wrong={"belief-4": ["?", "?"]})
-    record = run(fake)
+    """One of the two calls behind a number fails: the other one stands, and the gap is reported."""
+    fake = Fake({"fact-2-a": 70}, wrong={"fact-2-a": ["?", "?"]})
+    record = run(fake, at_once=1)
     lost = [j for j in record["judgements"] if j["tilt"] is None]
-    assert [j["push"] for j in lost] == ["belief-4"] and lost[0]["error"]
-    assert record["reading"]["missing"] == 1 and problems(record) == []
+    assert [j["push"] for j in lost] == ["fact-2-a"] and lost[0]["error"]
+    assert record["reading"]["missing"] == 1 and record["reading"]["facts"][1]["tilts"] == [70, 40]
+    assert record["reading"]["verdict"] and problems(record) == []
 
     again = Fake()
     record = run(again, record)
     assert record["reading"]["missing"] == 0
-    assert [push for push, _ in judging(again)] == ["belief-4"]
+    assert [push for push, _ in judging(again)] == ["fact-2-a"]
+
+
+def test_an_endpoint_that_dies_halfway_is_never_reported_as_finished():
+    """After twelve judgements every call fails. What is there is kept, but there is no verdict."""
+    first = Fake()
+
+    def dies(request):
+        if len(first.requests) == 1 + 12:
+            return httpx.Response(503, text="the model has gone home")
+        return first(request)
+
+    record = new_record(QUESTION, CONTEXT)
+    model = Model("http://127.0.0.1:1/v1", "fake", transport=httpx.MockTransport(dies), at_once=1, pause=0)
+    with pytest.raises(ModelError, match=r"26 of 38 judgements got no answer.*the model has gone home"):
+        asyncio.run(measure(record, model))
+    assert record["reading"]["verdict"] is None and record["reading"]["rest"] == 40
+    assert not finished(record) and record["words"] is None
+
+    second = Fake()
+    assert finished(run(second, record)) and len(judging(second)) == 26
 
 
 def test_a_stopped_run_carries_on_where_it_was():
@@ -204,6 +232,22 @@ def test_a_busy_endpoint_is_asked_again():
 
     model = Model("http://127.0.0.1:1/v1", "fake", transport=httpx.MockTransport(answer), pause=0)
     assert asyncio.run(measure(new_record(QUESTION), model))["reading"]["missing"] == 0
+
+
+@pytest.mark.parametrize(
+    ("problem", "says"),
+    [
+        (httpx.ConnectError("refused"), "cannot reach http://127.0.0.1:1/v1"),
+        (httpx.ReadTimeout("slow"), "no reply within 7 seconds"),
+    ],
+)
+def test_an_endpoint_that_is_not_there_is_named(problem, says):
+    def nobody(_):
+        raise problem
+
+    model = Model("http://127.0.0.1:1/v1", "fake", transport=httpx.MockTransport(nobody), pause=0, timeout=7)
+    with pytest.raises(ModelError, match=says):
+        asyncio.run(measure(new_record(QUESTION), model))
 
 
 @pytest.mark.parametrize("status", [401, 403, 404])
