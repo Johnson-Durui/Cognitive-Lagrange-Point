@@ -1,6 +1,6 @@
 // One question on one plate: the instrument, the verdict, and every push as a row beneath.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 import { calendarDay, imprint, placeOf, saveFile, ticksOf, toMarkdown, verdictOf } from "./record.js";
 import { factRow, reading, reasons, singleRow } from "./sheet.js";
 import { Stage } from "./stage.js";
@@ -52,8 +52,8 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
     "header",
     { class: "title" },
     extra.number ? h("p", { class: "figure" }, t.plate.figure(extra.number)) : null,
-    h("h1", { class: record.question.length > 60 ? "long" : "" }, h("span", {}, record.question)),
-    record.context ? h("p", { class: "context" }, h("span", {}, record.context)) : null,
+    h("h1", { class: record.question.length > 60 ? "long" : "" }, h("span", {}, phrases(record.question))),
+    record.context ? h("p", { class: "context" }, h("span", {}, phrases(record.context))) : null,
   );
   const root = { element: h("article", { class: `plate ${record.judge}` }), title };
   const live = h("p", { class: "unseen", role: "status" });
@@ -125,9 +125,9 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
         "section",
         { class: "verdict" },
         h("h2", {}, said.name),
-        h("p", {}, record.words?.headline ?? said.means),
-        record.words || said.ask ? h("p", { class: "more" }, record.words?.why ?? said.ask) : null,
-        h("p", { class: "calm" }, t.plate.rests(reading(rest)), record.judge === "you" ? t.plate.restYou(wobble) : t.plate.restNote(5, wobble)),
+        h("p", {}, phrases(record.words?.headline ?? said.means)),
+        record.words || said.ask ? h("p", { class: "more" }, phrases(record.words?.why ?? said.ask)) : null,
+        h("p", { class: "calm" }, phrases(t.plate.rests(reading(rest)) + (record.judge === "you" ? t.plate.restYou(wobble) : t.plate.restNote(5, wobble)))),
       ),
       h("div", { class: "sheet" }, ...(order[verdict] ?? [facts, beliefs, wordings, prices()])),
       foot(missing),
@@ -135,7 +135,7 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
   }
 
   function section(name, note, rows) {
-    return h("section", { class: "pushes" }, h("h2", {}, name), note && h("p", { class: "note" }, note), rows);
+    return h("section", { class: "pushes" }, h("h2", {}, name), note && h("p", { class: "note" }, phrases(note)), rows);
   }
 
   function prices() {

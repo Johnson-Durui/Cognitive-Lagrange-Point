@@ -1,24 +1,24 @@
 // The first screen: one worked example ready to be pushed, then all questions on one axis.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 import { mapOf } from "./map.js";
 import { Pusher } from "./plate.js";
 import { factRow, line } from "./sheet.js";
 
 export function startView({ t, lang, index, example, verdicts, own, ask, openFile }) {
-  const title = h("header", { class: "title" }, h("h1", {}, h("span", {}, t.name)), h("p", { class: "motto" }, h("span", {}, t.line)));
+  const title = h("header", { class: "title" }, h("h1", {}, h("span", {}, t.name)), h("p", { class: "motto" }, h("span", {}, phrases(t.line))));
   const root = { element: h("section", { class: "hero" }), title };
   const first = example.reading.ask_first;
   const seen = new Set();
   const state = h("p", { class: "state", role: "status" });
   const [stop, space] = lang === "zh" ? ["。", ""] : [".", " "];
-  const say = (first, second) => state.replaceChildren(first, space, second);
+  const say = (first, second, tag = "span", look = {}) => state.replaceChildren(h(tag, look, phrases(first)), space, ...phrases(second));
   const rests = t.start.rests(example.choices[example.reading.rest > 0 ? 1 : 0]);
 
   const pusher = new Pusher(example, root, (push, { tilt, crosses }) => {
     if (push) seen.add(push);
-    if (!push) say(h("span", { class: "wide" }, rests), t.start.touch);
-    else if (crosses) say(h("strong", {}, t.start.over), t.says(example.choices, tilt) + stop);
+    if (!push) say(rests, t.start.touch, "span", { class: "wide" });
+    else if (crosses) say(t.start.over, t.says(example.choices, tilt) + stop, "strong");
     else say(t.start.same, seen.size < 2 ? t.start.other : t.says(example.choices, tilt) + stop);
   });
   const row = factRow(example, first, t, (push) => pusher.press(push));
@@ -28,11 +28,11 @@ export function startView({ t, lang, index, example, verdicts, own, ask, openFil
     h(
       "div",
       { class: "sheet example" },
-      h("p", { class: "eg" }, h("b", {}, t.start.example), example.question),
+      h("p", { class: "eg" }, h("b", {}, t.start.example), phrases(example.question)),
       row,
       state,
       h("p", { class: "calls" }, h("a", { class: "button", href: "#self" }, t.start.self), h("a", { href: `#${example.id}` }, t.start.open)),
-      h("p", { class: "note" }, t.start.selfNote),
+      h("p", { class: "note" }, phrases(t.start.selfNote)),
     ),
   );
   root.element.style.setProperty("--rest", (example.reading.rest ?? 0) / 100);
@@ -58,7 +58,7 @@ function listOf(index, t, lang, verdicts, own) {
     "section",
     { class: "sheet list", id: "all" },
     h("h2", {}, t.list.title(index.questions.length)),
-    h("p", { class: "note" }, t.list.how),
+    h("p", { class: "note" }, phrases(t.list.how)),
     own.length ? [h("h3", {}, t.list.own), own.map((r) => entry({ ...r, number: "" }, verdicts, t, lang))] : null,
     index.groups.map((group) => {
       const questions = index.questions.filter((q) => q.group === group.id);

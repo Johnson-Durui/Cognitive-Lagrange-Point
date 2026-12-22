@@ -1,7 +1,7 @@
 // Push it yourself. No model is involved: the visitor is the judge, says where the ball goes,
 // and the same rules read the result. Nothing leaves the browser.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 import { helpView } from "./help.js";
 import { ownRecord } from "./record.js";
 import { Stage } from "./stage.js";
@@ -54,8 +54,8 @@ export function selfView({ t, lang, gate, keep }) {
     (panel.querySelector("[autofocus]") ?? stage.hand.element).focus({ preventScroll: true });
   }
 
-  const small = (text) => (text ? h("p", { class: "context" }, h("span", {}, text)) : "");
-  const ask = (text, { above = "", below = "" } = {}) => title.replaceChildren(small(above), h("h1", {}, h("span", {}, text)), small(below));
+  const small = (text) => (text ? h("p", { class: "context" }, h("span", {}, phrases(text))) : "");
+  const ask = (text, { above = "", below = "" } = {}) => title.replaceChildren(small(above), h("h1", {}, h("span", {}, phrases(text))), small(below));
   const back = () => h("button", { type: "button", class: "quiet", onclick: () => go(draft.step - 1) }, w.back);
   /** The button stands on the middle line, with the way back on its left. */
   const steps = (text, right = "") => h("p", { class: "steps" }, h("span", {}, draft.step ? back() : ""), h("button", { class: "button", type: "submit" }, text), h("span", {}, right));

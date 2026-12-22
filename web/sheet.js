@@ -2,7 +2,7 @@
 // field runs on through the whole page: what lies left of it speaks for the first choice,
 // what lies right of it for the second.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 
 /** The number at a mark: how far from the middle, without a sign, since its side says the rest. */
 export const reading = (tilt) => (tilt === null ? "" : String(Math.round(Math.abs(tilt))));
@@ -34,7 +34,7 @@ export function factRow(record, i, t, press) {
   return h(
     "section",
     { class: "fact", "aria-label": fact.ask },
-    h("h3", {}, fact.ask),
+    h("h3", {}, phrases(fact.ask)),
     h(
       "div",
       { class: "row", "--low": low, "--high": high, "--a": place(at[order[0]]), "--b": place(at[order[1]]) },

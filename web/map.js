@@ -2,7 +2,7 @@
 // Both scales run from -100 to 100 and both cross the line in the middle, as the ruler does. The
 // names of the four quarters stand outside, so a point never covers one.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 
 export function mapOf(questions, t, lang) {
   const points = questions.map((q, i) =>
@@ -21,7 +21,7 @@ export function mapOf(questions, t, lang) {
     "section",
     { class: "map", id: "map" },
     h("h2", {}, t.map.title),
-    h("p", { class: "note" }, t.map.how),
+    h("p", { class: "note" }, phrases(t.map.how)),
     h("div", { class: "frame" }, names(a, b), plane, names(c, d), h("p", { class: "x" }, t.map.x)),
   );
 }

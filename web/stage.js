@@ -3,7 +3,7 @@
 // One Stage holds one state and shows it on two faces: the large plate, and a narrow strip
 // that stays at the top of the window once the plate has scrolled away.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 import { engrave } from "./engrave.js";
 import { EDGE, SETTLED, clamp, motion, pluck } from "./field.js";
 
@@ -133,7 +133,7 @@ class Face {
   }
 
   name(choices) {
-    this.choices.forEach((node, i) => (node.firstChild.textContent = choices[i]));
+    this.choices.forEach((node, i) => node.firstChild.replaceChildren(...phrases(choices[i])));
   }
 
   measure() {

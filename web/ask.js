@@ -1,7 +1,7 @@
 // A question of one's own, measured by one's own model. Works only where `python -m lagrange
 // serve` runs; elsewhere the page shows how to start that.
 
-import { h } from "./dom.js";
+import { h, phrases } from "./dom.js";
 import { helpView } from "./help.js";
 import { ticksOf } from "./record.js";
 import { Stage } from "./stage.js";
@@ -12,14 +12,13 @@ const CODE = "https://github.com/Johnson-Durui/Cognitive-Lagrange-Point";
 export function askPart({ t, status, start }) {
   const w = t.ask;
   const inside = status ? askForm() : commands();
-  return h("section", { class: "ask", id: "ask" }, h("h2", {}, w.title), h("p", { class: "note" }, w.note), inside);
+  return h("section", { class: "ask", id: "ask" }, h("h2", {}, w.title), h("p", { class: "note" }, phrases(w.note)), inside);
 
   function commands() {
-    const example = document.documentElement.lang === "en" ? "Should I move to the sea?" : "要不要搬去海边住？";
     return [
       h("p", {}, w.how),
       h("pre", {}, `git clone ${CODE}\ncd Cognitive-Lagrange-Point\npip install -r requirements.txt`),
-      h("div", { class: "two" }, h("div", {}, h("p", {}, w.page), h("pre", {}, "python -m lagrange serve")), h("div", {}, h("p", {}, w.line), h("pre", {}, `python -m lagrange "${example}"`))),
+      h("div", { class: "two" }, h("div", {}, h("p", {}, w.page), h("pre", {}, "python -m lagrange serve")), h("div", {}, h("p", {}, w.line), h("pre", {}, `python -m lagrange "${w.example}"`))),
     ];
   }
 
@@ -44,7 +43,7 @@ export function askPart({ t, status, start }) {
 /** Measuring, live: every judgement appears on the ruler when it arrives. */
 export function measureView({ t, lang, gate, body, done, leave, again }) {
   const w = t.ask;
-  const title = h("header", { class: "title" }, h("h1", { class: body.question.length > 60 ? "long" : "" }, h("span", {}, body.question)), body.context ? h("p", { class: "context" }, h("span", {}, body.context)) : null);
+  const title = h("header", { class: "title" }, h("h1", { class: body.question.length > 60 ? "long" : "" }, h("span", {}, phrases(body.question))), body.context ? h("p", { class: "context" }, h("span", {}, phrases(body.context))) : null);
   const stage = new Stage({ choices: ["", ""], title });
   const line = h("p", { class: "state" }, w.setup);
   const reason = h("p", { class: "note" }); // what the judge said last
