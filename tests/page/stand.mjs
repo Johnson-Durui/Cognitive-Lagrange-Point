@@ -14,6 +14,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const FOLDER = "/Cognitive-Lagrange-Point/";
 
 export const DESKTOP = { viewport: { width: 1440, height: 900 } };
+export const LAPTOP = { viewport: { width: 1280, height: 720 } };
 export const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 
 async function freePort() {
@@ -70,6 +71,7 @@ export async function stand() {
       };
       await page.goto(url);
       await page.waitForSelector("main > *");
+      await page.evaluate(() => document.fonts.ready.then(() => {})); // the lines have their final length
       return page;
     },
     async close() {
@@ -114,4 +116,5 @@ export async function pushOwn(page, base, { left = "留在现在的公司", righ
   await page.keyboard.press("Enter");
   for (const tilt of tilts.slice(1)) await put(tilt);
   await page.waitForURL(/#mine\//);
+  await page.waitForSelector(".verdict");
 }

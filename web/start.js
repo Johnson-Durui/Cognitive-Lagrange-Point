@@ -5,12 +5,6 @@ import { mapOf } from "./map.js";
 import { Pusher } from "./plate.js";
 import { factRow, line } from "./sheet.js";
 
-/** The example is the question whose verdict shows the idea best: one fact away. */
-export const exampleOf = (questions) =>
-  questions.find((q) => q.id === "nursing-home" && q.reading.verdict === "one-fact") ??
-  questions.find((q) => q.reading.verdict === "one-fact") ??
-  questions.find((q) => q.reading.ask_first !== null);
-
 export function startView({ t, lang, index, example, verdicts, own, ask, openFile }) {
   const title = h("header", { class: "title" }, h("h1", {}, h("span", {}, t.name)), h("p", { class: "motto" }, h("span", {}, t.line)));
   const root = { element: h("section", { class: "hero" }), title };

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { read } from "../../web/verdict.js";
-import { DESKTOP, PHONE, inView, number, pushOwn, stand, wider } from "./stand.mjs";
+import { DESKTOP, LAPTOP, PHONE, inView, number, pushOwn, stand, wider } from "./stand.mjs";
 
 let at;
 before(async () => (at = await stand()));
@@ -11,15 +11,18 @@ after(() => at.close());
 
 const verdict = (page) => page.locator(".verdict h2").textContent();
 const start = (page) => page.waitForSelector(".hero");
-const shipped = JSON.parse(readFileSync(new URL("../../web/runs/nursing-home.json", import.meta.url), "utf8"));
+const run = (name) => JSON.parse(readFileSync(new URL(`../../web/runs/${name}.json`, import.meta.url), "utf8"));
+const { opening } = run("index"); // the example on the first screen, which one fact carries over the line
+const shipped = run(opening);
 
-for (const [name, screen] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
+for (const [name, screen] of Object.entries({ desktop: DESKTOP, laptop: LAPTOP, phone: PHONE })) {
   for (const lang of ["zh", "en"]) {
     test(`${name}, ${lang}: what one came for is in view without scrolling`, async () => {
       const page = await at.open(`${at.public}?lang=${lang}`, screen);
       assert.ok(await inView(page, ".hero .button"), "the main button of the first screen");
       assert.ok(await inView(page, ".hero .answer"), "both answers of the example");
       await page.click(".hero .button");
+      await page.waitForSelector(".pair");
       assert.ok(await inView(page, ".pair textarea"), "the two ways");
       assert.ok(await inView(page, ".steps .button"), "the button of the first step");
       await page.goto(`${at.public}?lang=${lang}#nursing-home`);
@@ -45,26 +48,26 @@ test("no page is wider than the window", async () => {
 });
 
 test("a fact carries the ball over the line, and touching it again lets it roll home", async () => {
-  const page = await at.open(`${at.public}#nursing-home`, { reducedMotion: "no-preference" });
+  const page = await at.open(`${at.public}#${opening}`, { reducedMotion: "no-preference" });
   const { rest, facts, ask_first: first } = shipped.reading;
   const k = facts[first].crosses.indexOf(true);
   const answer = page.locator(`button[data-push=fact-${first + 1}-${"ab"[k]}]`);
-  assert.equal(await number(page), String(rest));
+  assert.equal(await number(page), String(Math.abs(rest)));
   await answer.click();
   assert.equal(await answer.getAttribute("aria-pressed"), "true");
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForFunction((n) => document.querySelector(".face.large .cursor.red b")?.textContent === n, String(Math.abs(facts[first].tilts[k])));
-  assert.ok(page.url().endsWith(`#nursing-home/fact-${first + 1}-${"ab"[k]}`));
+  assert.ok(page.url().endsWith(`#${opening}/fact-${first + 1}-${"ab"[k]}`));
   const said = shipped.judgements.filter((j) => j.push === `fact-${first + 1}-${"ab"[k]}`);
   for (const { reason } of said) assert.ok(await page.locator(".why").getByText(reason).isVisible());
   await answer.click();
   await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForFunction((n) => document.querySelector(".face.large .cursor:not(.red) b")?.textContent === n, String(rest));
+  await page.waitForFunction((n) => document.querySelector(".face.large .cursor:not(.red) b")?.textContent === n, String(Math.abs(rest)));
   assert.equal(await page.locator(".why").count(), 0);
 
   // the same push from the address alone
   await page.goto(`${at.public}#trolley`);
-  await page.goto(`${at.public}#nursing-home/fact-${first + 1}-${"ab"[k]}`);
+  await page.goto(`${at.public}#${opening}/fact-${first + 1}-${"ab"[k]}`);
   await page.waitForSelector(".face.large .cursor.red");
   await page.close_();
 });
@@ -184,7 +187,7 @@ test("the field is sharp on a phone, and is not drawn while nobody sees it", asy
 });
 
 test("with reduced motion the ball is there at once", async () => {
-  const page = await at.open(`${at.public}#nursing-home`);
+  const page = await at.open(`${at.public}#${opening}`);
   const there = await page.evaluate(() => { document.querySelector(".fact.first .answer").click(); return document.querySelector(".large .cursor b").textContent; });
   assert.equal(there, await page.locator(".fact.first .answer b").first().textContent());
   await page.close_();

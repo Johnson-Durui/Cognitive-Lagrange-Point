@@ -10,7 +10,7 @@ import { Gate } from "./gate.js";
 import { byWhen, plateView } from "./plate.js";
 import { isWhole } from "./record.js";
 import { selfView } from "./self.js";
-import { exampleOf, startView } from "./start.js";
+import { startView } from "./start.js";
 import { STRINGS } from "./strings.js";
 
 const CODE = "https://github.com/Johnson-Durui/Cognitive-Lagrange-Point";
@@ -104,7 +104,7 @@ async function start() {
   ];
   return startView({
     t: t(), lang, verdicts: texts, index: whole, own,
-    example: await recordOf(exampleOf(whole.questions)),
+    example: await recordOf(whole.questions.find((q) => q.id === whole.opening)),
     ask: askPart({ t: t(), status: server, start: measure }),
     openFile,
   });

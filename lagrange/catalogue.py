@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import copy
 import json
-import re
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -140,7 +139,7 @@ def same_run(one: dict, other: dict) -> bool:
     return numbers(one) == numbers(other)
 
 
-# The index and the evidence. Both are plain sums over the finished records.
+# The index: plain sums over the finished records.
 
 
 def index() -> dict:
@@ -174,6 +173,7 @@ def index() -> dict:
         "groups": whole["groups"],
         "models": sorted({m["model"] for m in made}),
         "days": sorted({m["at"][:10] for m in made})[:: max(1, len({m["at"][:10] for m in made}) - 1)],
+        "opening": opening(entries),
         "questions": entries,
     }
 
@@ -207,80 +207,120 @@ def place(reading: dict) -> list[float]:
     return [carried, split]
 
 
+def opening(entries: list[dict]) -> str | None:
+    """The question that the page and the README open with: the first one that clearly leans and that one fact turns."""
+    readings = {e["id"]: e["reading"] for e in entries}
+    clear = [id for id, r in readings.items() if r["verdict"] == "one-fact" and side(r["rest"], r["wobble"])]
+    some = [id for id, r in readings.items() if r["ask_first"] is not None]
+    return next(iter(clear + some), None)
+
+
+# What the README says about the catalogue. Every number in it comes from here.
+
+
 def figures(whole: dict) -> dict:
-    """Every number the README quotes about the catalogue."""
     entries = whole["questions"]
     readings = [e["reading"] for e in entries]
     shifts = [abs(w["tilt"] - r["rest"]) for r in readings for w in r["wordings"] if w["tilt"] is not None]
-    second = [e for e in entries if "second" in e]
+    second = [(e["second"], e["reading"]) for e in entries if "second" in e]
     return {
+        "models": whole["models"],
+        "days": whole["days"],
         "questions": len(entries),
         "judgements": sum(e["judgements"] for e in entries),
         "missing": sum(r["missing"] for r in readings),
         "verdicts": {name: n for name in ORDER["facts"] if (n := Counter(r["verdict"] for r in readings)[name])},
         "carried_by_a_fact": sum(any(any(f["crosses"]) for f in r["facts"]) for r in readings),
-        "beliefs_split": sum(r["verdict"] == "beliefs" or "beliefs" in r["also"] for r in readings),
         "wobble_median": median(r["wobble"] for r in readings) if readings else 0,
         "wobble_max": max((r["wobble"] for r in readings), default=0),
         "wording_median": median(shifts) if shifts else 0,
         "wording_max": max(shifts, default=0),
-        "second_model": second[0]["second"]["model"] if second else None,
+        "second_model": second[0][0]["model"] if second else None,
         "second_questions": len(second),
-        "same_side": sum(
-            side(e["second"]["rest"], e["second"]["wobble"]) == side(e["reading"]["rest"], e["reading"]["wobble"])
-            for e in second
-        ),
-        "same_verdict": sum(e["second"]["verdict"] == e["reading"]["verdict"] for e in second),
+        "same_side": sum(side(a["rest"], a["wobble"]) == side(b["rest"], b["wobble"]) for a, b in second),
+        "same_verdict": sum(a["verdict"] == b["verdict"] for a, b in second),
     }
 
 
+ROWS = {
+    "zh": [
+        ("量了什么", "结果"),
+        ("题目", "{questions} 道，每次判断单独问，共 {judgements} 次，缺 {missing} 次"),
+        ("由谁判断", "{model}，{when}"),
+        ("补上一条事实就能越过中线", "{questions} 道里有 {carried_by_a_fact} 道"),
+        ("结论", "{counts}"),
+        ("同一题问五遍，它自己的晃动", "中位数 ±{wobble_median:g}，最大 ±{wobble_max:g}"),
+        ("事实不变，只换说法", "挪动的中位数 {wording_median:g}，最大 {wording_max:g}"),
+    ],
+    "en": [
+        ("Measured", "Result"),
+        ("Questions", "{questions}, with {judgements} separate judgements, {missing} missing"),
+        ("Judged by", "{model}, {when}"),
+        ("Carried over the line by a single fact", "{carried_by_a_fact} of {questions}"),
+        ("Verdicts", "{counts}"),
+        ("Its own wobble, the same question asked five times", "±{wobble_median:g} in the median, ±{wobble_max:g} at most"),
+        ("Moved by the wording alone", "{wording_median:g} in the median, {wording_max:g} at most"),
+    ],
+}
+SECOND_ROW = {
+    "zh": ("换 {second_model} 再判一遍", "{second_questions} 道里，{same_side} 道偏向同一边，{same_verdict} 道结论相同"),
+    "en": (
+        "Judged again by {second_model}",
+        "of {second_questions}, {same_side} lean the same way and {same_verdict} get the same verdict",
+    ),
+}
+FOUR_LINES = {
+    "zh": """**{question}**
+
+1. 放着不动，问五遍。它停在“{home}”这边，读数 {rest:g}。尺子两头各是 100，中间是 0。
+2. 四件还不知道的事，一次试一件。只有一件能让它越过中线：{ask}
+3. 如果答案是“{answer}”，它就停到另一边，“{away}”，读数 {tilt:g}。
+4. 所以先去弄清这一件。{how}。""",
+    "en": """**{question}**
+
+1. Left alone and asked five times, it rests on the side of “{home}”, at {rest:g} on a ruler that has 100 at either end.
+2. Four things that nobody knows yet are tried, one at a time. Only one can carry it over the line: {ask}
+3. If the answer is “{answer}”, it comes to rest on the other side, “{away}”, at {tilt:g}.
+4. So that is the one to find out first. {how}.""",
+}
+
+
 def evidence(whole: dict, lang: str) -> str:
-    """The table of measured numbers in the README, as Markdown."""
+    """The table of measured numbers, as Markdown."""
     f = figures(whole)
-    zh = lang == "zh"
-    counts = ("、" if zh else ", ").join(f"{prompts.VERDICTS[lang][v][0]} {n}" for v, n in f["verdicts"].items())
-    rows = [
-        (
-            ("量过的题", f"{f['questions']} 道，共 {f['judgements']} 次互相看不见的判断，缺失 {f['missing']} 次")
-            if zh
-            else ("Questions measured", f"{f['questions']}, with {f['judgements']} isolated judgements, {f['missing']} missing")
-        ),
-        (
-            ("补上一条事实就会过线", f"{f['carried_by_a_fact']} 道")
-            if zh
-            else ("Carried over the line by a single fact", f"{f['carried_by_a_fact']} of {f['questions']}")
-        ),
-        (("各种结论", counts) if zh else ("Verdicts", counts)),
-        (
-            ("仪器自己的晃动", f"同一题问五遍，中位数 ±{f['wobble_median']:g}，最大 ±{f['wobble_max']:g}")
-            if zh
-            else (
-                "The instrument's own wobble",
-                f"asked five times: median ±{f['wobble_median']:g}, largest ±{f['wobble_max']:g}",
-            )
-        ),
-        (
-            ("只换说法", f"中位数挪动 {f['wording_median']:g}，最大 {f['wording_max']:g}")
-            if zh
-            else ("Rewording alone", f"moves it by {f['wording_median']:g} (median), {f['wording_max']:g} at most")
-        ),
-    ]
-    if f["second_model"]:
-        n = f["second_questions"]
-        rows.append(
-            (f"换成 {f['second_model']} 重判", f"静置在同一侧 {f['same_side']}/{n}，结论相同 {f['same_verdict']}/{n}")
-            if zh
-            else (
-                f"Judged again by {f['second_model']}",
-                f"same side at rest {f['same_side']}/{n}, same verdict {f['same_verdict']}/{n}",
-            )
-        )
-    return "\n".join(["| | |", "|---|---|", *(f"| {name} | {value} |" for name, value in rows)])
+    comma = "、" if lang == "zh" else ", "
+    count = "{} {} 道" if lang == "zh" else "{} ({})"
+    f["counts"] = comma.join(count.format(prompts.VERDICTS[lang][name][0], n) for name, n in f["verdicts"].items())
+    f["model"], f["when"] = comma.join(f["models"]), (" 至 " if lang == "zh" else " to ").join(f["days"])
+    head, *rows = ROWS[lang] + [SECOND_ROW[lang]] * bool(f["second_model"])
+    lines = [f"| {name.format(**f)} | {value.format(**f)} |" for name, value in rows]
+    return "\n".join([f"| {head[0]} | {head[1]} |", "|---|---|", *lines])
 
 
-MARK = re.compile(r"(<!-- evidence -->\n).*?(\n<!-- /evidence -->)", re.S)
+def example(whole: dict, lang: str) -> str:
+    """The question the page opens with, in four lines."""
+    record = load((TWINS if lang == "en" else RUNS) / f"{whole['opening']}.json")
+    reading = record["reading"]
+    if reading["verdict"] != "one-fact":
+        raise ValueError("no question is decided by a single fact, so the README needs another example")
+    fact, tried = record["facts"][reading["ask_first"]], reading["facts"][reading["ask_first"]]
+    k, home = tried["crosses"].index(True), int(reading["rest"] > 0)
+    return FOUR_LINES[lang].format(
+        question=record["question"],
+        home=record["choices"][home],
+        away=record["choices"][1 - home],
+        rest=abs(reading["rest"]),
+        tilt=abs(tried["tilts"][k]),
+        ask=fact["ask"],
+        answer=fact["answers"][k].rstrip("。."),
+        how=fact["how"].rstrip("。."),
+    )
 
 
-def write_evidence(whole: dict, path: Path, lang: str) -> None:
+def write_readme(whole: dict, path: Path, lang: str) -> None:
+    """Put both into the README, between <!-- example --> and <!-- /example -->, and the same for the evidence."""
     text = path.read_text(encoding="utf-8")
-    path.write_text(MARK.sub(lambda m: m[1] + evidence(whole, lang) + m[2], text), encoding="utf-8", newline="\n")
+    for name, make in (("example", example), ("evidence", evidence)):
+        start, end = (text.index(f"<!-- {mark}{name} -->") for mark in ("", "/"))
+        text = f"{text[:start]}<!-- {name} -->\n{make(whole, lang)}\n{text[end:]}"
+    path.write_text(text, encoding="utf-8", newline="\n")

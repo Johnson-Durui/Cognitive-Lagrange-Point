@@ -40,14 +40,7 @@ SETUP = """No model is set up yet ({missing}).
 NOT_FINISHED = "Not finished. What was measured is saved, and the same command carries on from there."
 
 
-def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    if not sys.stdout.isatty():
-        sys.stdout.reconfigure(encoding="utf-8")
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-
+def read(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="python -m lagrange")
     model = argparse.ArgumentParser(add_help=False)
     model.add_argument("--base-url", default="", help="instead of CLP_BASE_URL")
@@ -78,9 +71,19 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("index")
     numbers = commands.add_parser("evidence")
     numbers.add_argument("--lang", choices=["zh", "en"], default="zh")
-    numbers.add_argument("--write", action="store_true", help="put the tables into README.md and README.en.md")
+    numbers.add_argument("--write", action="store_true", help="put them into README.md and README.en.md")
 
-    args = parser.parse_args(argv if argv[0] in COMMANDS else ["ask", *argv])
+    return parser.parse_args(argv if argv[0] in COMMANDS else ["ask", *argv])
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    args = read(argv)
     try:
         return globals()[f"do_{args.command}"](args)
     except NotConfigured as problem:
@@ -189,8 +192,8 @@ def do_evidence(args: argparse.Namespace) -> int:
     whole = catalogue.index()
     print(catalogue.evidence(whole, args.lang))
     if args.write:
-        catalogue.write_evidence(whole, catalogue.ROOT / "README.md", "zh")
-        catalogue.write_evidence(whole, catalogue.ROOT / "README.en.md", "en")
+        catalogue.write_readme(whole, catalogue.ROOT / "README.md", "zh")
+        catalogue.write_readme(whole, catalogue.ROOT / "README.en.md", "en")
     return 0
 
 

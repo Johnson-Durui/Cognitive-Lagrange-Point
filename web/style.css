@@ -223,6 +223,14 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .quiet { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .example .calls a:not(.button) { background: var(--paper); padding: 0 6px; }
 
+@media (max-height: 800px) and (min-width: 681px) {
+  /* on a low screen the field gives way, so that the button below it stays in view */
+  .hero .field { min-height: max(278px, 40vh); }
+  .hero .title { padding-top: 14px; padding-bottom: 160px; }
+  .hero .title h1 { font-size: clamp(44px, 4.4cqw, 60px); }
+  .example { padding-top: 6px; }
+}
+
 .between { padding: 40px 0; }
 .idea { max-width: 760px; padding: 6px 24px; font-size: 19px; line-height: 1.75; }
 
