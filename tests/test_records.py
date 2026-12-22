@@ -3,6 +3,9 @@
 import asyncio
 import copy
 import json
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 from fake import CONTEXT, QUESTION, Fake
@@ -12,6 +15,7 @@ from lagrange import ROOT, catalogue, prompts
 from lagrange.engine import measure, new_record
 from lagrange.model import ModelError
 from lagrange.records import finished, load, own_id, pick_up, problems, save
+from lagrange.terminal import draw
 from lagrange.verdict import ORDER
 
 SCHEMA = json.loads((ROOT / "schema" / "record.schema.json").read_text(encoding="utf-8"))
@@ -39,6 +43,17 @@ def test_a_run_with_a_number_missing_is_not_a_finished_record():
         asyncio.run(measure(lost, Fake(wrong={"rest": ["?"] * 10}).model()))
     assert [lost["reading"][name] for name in ("rest", "verdict", "missing")] == [None, None, 5]
     assert not finished(lost) and problems(lost) == ["the run is not finished"] and errors(lost)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
+def test_records_made_by_a_visitor_on_the_page_hold_up_too():
+    script = Path(__file__).parent / "web" / "drafts.mjs"
+    done = subprocess.run(["node", script.as_posix()], capture_output=True, timeout=60, check=True)
+    records = json.loads(done.stdout.decode("utf-8"))
+    assert len({r["reading"]["verdict"] for r in records}) == len(records) >= 5
+    for record in records:
+        assert record["judge"] == "you" and errors(record) == [] and problems(record) == []
+        assert draw(record)
 
 
 def test_the_schema_knows_the_same_names_as_the_code():
