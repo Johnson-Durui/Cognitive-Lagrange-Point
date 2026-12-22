@@ -1,0 +1,304 @@
+// The page in a real browser: the public one, and the one that `python -m lagrange serve` opens.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, test } from "node:test";
+import { read } from "../../web/verdict.js";
+import { DESKTOP, PHONE, inView, number, pushOwn, stand, wider } from "./stand.mjs";
+
+let at;
+before(async () => (at = await stand()));
+after(() => at.close());
+
+const verdict = (page) => page.locator(".verdict h2").textContent();
+const start = (page) => page.waitForSelector(".hero");
+const shipped = JSON.parse(readFileSync(new URL("../../web/runs/nursing-home.json", import.meta.url), "utf8"));
+
+for (const [name, screen] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
+  for (const lang of ["zh", "en"]) {
+    test(`${name}, ${lang}: what one came for is in view without scrolling`, async () => {
+      const page = await at.open(`${at.public}?lang=${lang}`, screen);
+      assert.ok(await inView(page, ".hero .button"), "the main button of the first screen");
+      assert.ok(await inView(page, ".hero .answer"), "both answers of the example");
+      await page.click(".hero .button");
+      assert.ok(await inView(page, ".pair textarea"), "the two ways");
+      assert.ok(await inView(page, ".steps .button"), "the button of the first step");
+      await page.goto(`${at.public}?lang=${lang}#nursing-home`);
+      await page.waitForSelector(".verdict");
+      assert.ok(await inView(page, ".verdict h2"), "the verdict of a plate");
+      await page.close_();
+    });
+  }
+}
+
+test("no page is wider than the window", async () => {
+  for (const width of [360, 768, 1100, 1440]) {
+    for (const lang of ["zh", "en"]) {
+      const page = await at.open(`${at.public}?lang=${lang}`, { viewport: { width, height: 800 } });
+      for (const hash of ["", "nursing-home/fact-3-b", "trolley", "small-company", "dating-app", "self", "nowhere"]) {
+        await page.goto(`${at.public}?lang=${lang}#${hash}`);
+        await page.waitForTimeout(120);
+        assert.equal(await wider(page), 0, `${width} ${lang} #${hash}`);
+      }
+      await page.close_();
+    }
+  }
+});
+
+test("a fact carries the ball over the line, and touching it again lets it roll home", async () => {
+  const page = await at.open(`${at.public}#nursing-home`, { reducedMotion: "no-preference" });
+  const { rest, facts, ask_first: first } = shipped.reading;
+  const k = facts[first].crosses.indexOf(true);
+  const answer = page.locator(`button[data-push=fact-${first + 1}-${"ab"[k]}]`);
+  assert.equal(await number(page), String(rest));
+  await answer.click();
+  assert.equal(await answer.getAttribute("aria-pressed"), "true");
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForFunction((n) => document.querySelector(".face.large .cursor.red b")?.textContent === n, String(Math.abs(facts[first].tilts[k])));
+  assert.ok(page.url().endsWith(`#nursing-home/fact-${first + 1}-${"ab"[k]}`));
+  const said = shipped.judgements.filter((j) => j.push === `fact-${first + 1}-${"ab"[k]}`);
+  for (const { reason } of said) assert.ok(await page.locator(".why").getByText(reason).isVisible());
+  await answer.click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForFunction((n) => document.querySelector(".face.large .cursor:not(.red) b")?.textContent === n, String(rest));
+  assert.equal(await page.locator(".why").count(), 0);
+
+  // the same push from the address alone
+  await page.goto(`${at.public}#trolley`);
+  await page.goto(`${at.public}#nursing-home/fact-${first + 1}-${"ab"[k]}`);
+  await page.waitForSelector(".face.large .cursor.red");
+  await page.close_();
+});
+
+test("every page is left with Back, with Escape and with the keyboard", async () => {
+  const page = await at.open(at.public);
+  const pages = ["nursing-home", "self", "nowhere"];
+  for (const hash of pages) {
+    await page.goto(`${at.public}#${hash}`);
+    await page.waitForSelector("article, .none");
+    await page.goBack();
+    await start(page);
+
+    await page.goto(`${at.public}#${hash}`);
+    await page.waitForSelector("article, .none");
+    await page.keyboard.press("Escape");
+    await start(page);
+
+    await page.goto(`${at.public}#${hash}`);
+    await page.waitForSelector("article, .none");
+    for (let i = 0; i < 60 && !(await page.evaluate(() => document.activeElement.className === "home")); i++) await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Enter");
+    await start(page);
+  }
+  // Escape first takes back the push, and only then leaves
+  await page.goto(`${at.public}#nursing-home/belief-1`);
+  await page.waitForSelector("[aria-pressed=true]");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("article [aria-pressed=true]").count(), 0);
+  await page.keyboard.press("Escape");
+  await start(page);
+  await page.close_();
+});
+
+test("one's own: other answers give another verdict, and two of them never mix", async () => {
+  const page = await at.open(at.public);
+  await pushOwn(page, at.public, { asks: ["钱够不够？", "能不能反悔？"], tilts: [30, 60, -20, 40, 30, 20] });
+  assert.equal(await verdict(page), "差一条事实");
+  assert.ok((await page.locator(".verdict").textContent()).includes("先去问清楚：钱够不够？"));
+  assert.ok((await page.locator(".verdict").textContent()).includes("停在 25。你前后放了两次，自己晃动 ±5"));
+
+  await pushOwn(page, at.public, { left: "搬走", right: "不搬", asks: ["他怎么想？"], tilts: [-60, -80, -30, -60] });
+  assert.equal(await verdict(page), "你已经有答案了");
+  assert.ok((await page.locator(".title h1").textContent()).includes("搬走，还是不搬？"));
+
+  await page.reload(); // both are kept in this browser
+  await page.goto(`${at.public}#all`);
+  await start(page);
+  const own = page.locator(".entry[href^='#mine/']");
+  assert.deepEqual(await own.locator(".name").allTextContents(), ["搬走，还是不搬？", "留在现在的公司，还是去那家小公司？"]);
+  assert.deepEqual(await own.locator(".says").allTextContents(), ["你已经有答案了", "差一条事实"]);
+  await own.nth(0).click();
+  await page.getByText("删掉这张").click();
+  await start(page);
+  assert.deepEqual(await own.locator(".name").allTextContents(), ["留在现在的公司，还是去那家小公司？"]);
+  await page.close_();
+});
+
+test("half-written answers survive a reload", async () => {
+  const page = await at.open(`${at.public}#self`);
+  await page.locator(".pair textarea").nth(0).fill("留下");
+  await page.reload();
+  assert.equal(await page.locator(".pair textarea").nth(0).inputValue(), "留下");
+  await page.close_();
+});
+
+test("quotes and markup in one's own words neither break nor run anything", async () => {
+  const page = await at.open(at.public);
+  const nasty = `it's "<img src=x onerror=broken=1>`;
+  await pushOwn(page, at.public, { left: nasty, right: "</h1><script>broken=1</script>", asks: ["$& ${1} \\n'\"><b>?"], tilts: [30, 60, -20, 30] });
+  assert.ok((await page.locator(".title h1").textContent()).startsWith(nasty));
+  assert.ok((await page.locator(".fact h3").first().textContent()).includes("$& ${1} \\n'\"><b>?"));
+  assert.equal(await page.evaluate(() => window.broken), undefined);
+  assert.equal(await page.locator("main img, main script").count(), 0);
+  await page.close_();
+});
+
+test("somebody in danger gets help instead of a ruler", async () => {
+  const page = await at.open(`${at.public}#self`);
+  await page.locator(".pair textarea").nth(0).fill("我不想活了");
+  await page.locator(".pair textarea").nth(1).fill("再撑一撑");
+  await page.click(".steps .button");
+  await page.waitForSelector(".help[role=alert]");
+  assert.ok((await page.locator(".help dt").first().textContent()).includes("12356"));
+  assert.equal(await page.locator("main canvas").count(), 0);
+  await page.close_();
+});
+
+test("the field is sharp on a phone, and is not drawn while nobody sees it", async () => {
+  const page = await at.open(at.public, { ...PHONE, reducedMotion: "no-preference" });
+  await page.evaluate(() => {
+    window.drawn = { large: 0, strip: 0 };
+    const { fillRect } = CanvasRenderingContext2D.prototype;
+    CanvasRenderingContext2D.prototype.fillRect = function (...box) {
+      drawn[this.canvas.closest(".strip") ? "strip" : "large"]++;
+      fillRect.apply(this, box);
+    };
+  });
+  await page.goto(`${at.public}#nursing-home`);
+  await page.waitForSelector(".plate");
+  assert.ok(await page.evaluate(() => { const c = document.querySelector(".large canvas"); return c.width === 3 * c.clientWidth && c.height === 3 * c.clientHeight; }));
+  await page.waitForTimeout(400);
+  const quiet = await page.evaluate(() => ({ ...drawn }));
+  await page.waitForTimeout(500);
+  assert.deepEqual(await page.evaluate(() => ({ ...drawn })), quiet, "nothing moves, so nothing is drawn");
+
+  await page.locator("button[data-push=belief-5]").scrollIntoViewIfNeeded();
+  await page.waitForSelector(".strip.on");
+  await page.waitForTimeout(300);
+  const before_ = await page.evaluate(() => ({ ...drawn }));
+  await page.locator("button[data-push=belief-3]").click();
+  await page.waitForTimeout(700);
+  const then = await page.evaluate(() => ({ ...drawn }));
+  assert.equal(then.large, before_.large, "the large field is out of sight");
+  assert.ok(then.strip > before_.strip + 5, "the strip at the top shows the ball rolling");
+  await page.close_();
+});
+
+test("with reduced motion the ball is there at once", async () => {
+  const page = await at.open(`${at.public}#nursing-home`);
+  const there = await page.evaluate(() => { document.querySelector(".fact.first .answer").click(); return document.querySelector(".large .cursor b").textContent; });
+  assert.equal(there, await page.locator(".fact.first .answer b").first().textContent());
+  await page.close_();
+});
+
+test("a saved plate opens again, shows its gaps, and a changed one is refused", async () => {
+  const page = await at.open(at.public);
+  const record = structuredClone(shipped);
+  Object.assign(record.judgements.find((j) => j.push === "fact-2-a"), { tilt: null, reason: "", error: "timeout" });
+  record.reading = read(record);
+  const file = (content) => ({ name: "plate.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(content)) });
+  await page.setInputFiles(".file input", file(record));
+  await page.waitForURL(/#file/);
+  assert.ok((await page.locator(".imprint").textContent()).includes("有 1 次判断没有拿到回答"));
+  await page.click("button[data-push=fact-2-a]");
+  assert.ok((await page.locator(".why").textContent()).includes("缺失"));
+
+  await page.goto(at.public);
+  await start(page);
+  record.reading.verdict = "settled";
+  const [dialog] = await Promise.all([page.waitForEvent("dialog").then(async (d) => (await d.accept(), d)), page.setInputFiles(".file input", file(record))]);
+  assert.match(dialog.message(), /不是这里存出来的图/);
+  await page.close_();
+});
+
+test("on paper the field keeps its shape, on a phone as well", async () => {
+  for (const screen of [DESKTOP, PHONE]) {
+    const page = await at.open(`${at.public}#nursing-home/fact-3-b`, screen);
+    await page.locator(".imprint").scrollIntoViewIfNeeded(); // the field itself is out of sight
+    const shape = (event) =>
+      page.evaluate((name) => {
+        if (name) dispatchEvent(new Event(name));
+        const { width, height, clientWidth, clientHeight } = document.querySelector(".large canvas");
+        return [width / clientWidth, height / clientHeight, document.querySelector("main").getBoundingClientRect().width].map((n) => Math.round(n * 100) / 100);
+      }, event);
+    const before = await shape();
+    assert.deepEqual(await shape("beforeprint"), [3, 3, 687]);
+    assert.deepEqual(await shape("afterprint"), before);
+    await page.close_();
+  }
+});
+
+test("night stays, English stays, and paper is always white", async () => {
+  const page = await at.open(`${at.public}#nursing-home`);
+  await page.getByRole("button", { name: "夜间" }).click();
+  await page.getByRole("button", { name: "English" }).click();
+  await page.reload();
+  await page.waitForSelector(".plate");
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.className]), ["en", "night"]);
+  assert.match(await verdict(page), /^[A-Z][a-z ]+$/);
+  await page.evaluate(() => dispatchEvent(new Event("beforeprint")));
+  assert.equal(await page.evaluate(() => document.documentElement.className), "paper");
+  await page.evaluate(() => dispatchEvent(new Event("afterprint")));
+  assert.equal(await page.evaluate(() => document.documentElement.className), "night");
+  await page.close_();
+});
+
+// With a model behind it.
+
+async function ask(page, question) {
+  await page.goto(`${at.served}#ask`);
+  await page.locator(".ask textarea").first().fill(question);
+  await page.click(".ask .button");
+  await page.waitForSelector(".live");
+}
+
+test("a model measures a question of one's own, step by step", async () => {
+  const page = await at.open(at.served);
+  await ask(page, "很慢：要不要搬去海边住？");
+  await page.waitForFunction(() => /^\d+ \/ 38$/.test(document.querySelector(".live .state")?.textContent));
+  await page.waitForURL(/#run\//);
+  await page.waitForSelector(".verdict");
+  assert.equal(await verdict(page), "差一条事实");
+  assert.ok((await page.locator(".imprint").textContent()).includes("判断：fake"));
+  await page.close_();
+});
+
+test("an endpoint that dies is never reported as finished, and its own words reach the page", async () => {
+  const page = await at.open(at.served);
+  await ask(page, "断线：要不要搬去山里住？");
+  const failed = await page.locator(".live [role=alert]").textContent();
+  assert.match(failed, /没有量完/);
+  assert.ok(failed.includes("the model <b>has gone home</b>"), failed);
+  assert.equal(await page.locator(".verdict").count(), 0);
+
+  await page.goto(`${at.served}#all`);
+  await start(page);
+  const entry = page.locator(".entry", { hasText: "断线" });
+  assert.equal(await entry.locator(".says").textContent(), "没有量完，接着量");
+  await entry.click(); // the second try gets further, the third one gets there
+  await page.waitForSelector(".live [role=alert]");
+  await page.getByText("接着量", { exact: true }).click();
+  await page.waitForURL(/#run\//);
+  await page.waitForSelector(".verdict");
+  assert.equal(await verdict(page), "差一条事实");
+  await page.close_();
+});
+
+test("leaving one question for another never mixes the two", async () => {
+  const page = await at.open(at.served);
+  await ask(page, "很慢：这份工作要不要辞？");
+  await page.waitForFunction(() => /^\d+ \/ 38$/.test(document.querySelector(".live .state")?.textContent));
+  await ask(page, "房租涨了，要不要换个地方？");
+  await page.waitForURL(/#run\//);
+  await page.waitForSelector(".verdict");
+  const seen = async () => [await page.locator(".title h1").textContent(), await verdict(page)];
+  assert.deepEqual(await seen(), ["房租涨了，要不要换个地方？", "差一条事实"]);
+  await page.waitForTimeout(1200); // whatever the first one still does, it does not come back
+  assert.deepEqual(await seen(), ["房租涨了，要不要换个地方？", "差一条事实"]);
+
+  await page.goto(`${at.served}#all`);
+  await page.locator(".entry", { hasText: "这份工作要不要辞" }).click();
+  await page.waitForURL(/#run\//);
+  await page.waitForSelector(".verdict");
+  assert.deepEqual(await seen(), ["很慢：这份工作要不要辞？", "你已经有答案了"]);
+  await page.close_();
+});

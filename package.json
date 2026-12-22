@@ -4,8 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test \"tests/web/*.test.mjs\""
+    "test": "node --test \"tests/web/*.test.mjs\"",
+    "test:page": "node --test --test-concurrency=1 \"tests/page/*.test.mjs\""
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }
