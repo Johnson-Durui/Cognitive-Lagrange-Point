@@ -199,8 +199,10 @@ function bar() {
   );
 }
 
-const foot = (judge) =>
-  h("footer", { class: "foot" }, h("p", {}, t().foot[judge]), h("p", {}, h("a", { href: CODE }, t().code), h("a", { href: `${CODE}/blob/main/docs/METHOD.md` }, t().method)));
+const foot = (judge) => {
+  const method = `${CODE}/blob/main/docs/${lang === "en" ? "METHOD.en.md" : "METHOD.md"}`;
+  return h("footer", { class: "foot" }, h("p", {}, t().foot[judge]), h("p", {}, h("a", { href: CODE }, t().code), h("a", { href: method }, t().method)));
+};
 
 if (kept.get("night")) document.documentElement.classList.add("night");
 addEventListener("hashchange", show);

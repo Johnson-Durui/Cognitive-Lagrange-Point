@@ -127,7 +127,7 @@ export const STRINGS = {
       model: "这里的数字是语言模型的判断，不是关于你生活的事实。看病、打官司、动用一大笔钱之前，请问专业的人。",
       you: "这里的数字都是你自己放的，只留在这个浏览器里。看病、打官司、动用一大笔钱之前，请问专业的人。",
     },
-    code: "源代码", method: "怎么量的", old: "1.x 版",
+    code: "源代码", method: "怎么量的",
   },
 
   en: {
@@ -252,6 +252,6 @@ export const STRINGS = {
       model: "These numbers are the judgements of a language model, not facts about your life. Before anything medical, legal or a large sum of money, ask a professional.",
       you: "These numbers are all your own, and they stay in this browser. Before anything medical, legal or a large sum of money, ask a professional.",
     },
-    code: "Source code", method: "How it is measured", old: "Version 1.x",
+    code: "Source code", method: "How it is measured",
   },
 };
