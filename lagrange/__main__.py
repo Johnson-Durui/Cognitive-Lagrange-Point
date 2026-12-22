@@ -22,8 +22,8 @@ from .engine import measure, new_record, plan
 from .gate import alarm, help_for
 from .model import Model, ModelError, NotConfigured
 from .prompts import language_of
-from .records import finished, load, problems, save
-from .serve import OWN_RUNS, Bench, own_id, serve
+from .records import load, own_id, pick_up, problems, save
+from .serve import OWN_RUNS, Bench, serve
 from .terminal import draw
 
 COMMANDS = ("serve", "show", "verify", "catalogue", "translate", "index", "evidence")
@@ -103,11 +103,14 @@ def do_ask(args: argparse.Namespace) -> int:
     if danger:
         print(say_help(help_for(danger, language_of(args.question))))
         return 2
-    id = own_id(args.question, args.context, args.kind)
+    id = own_id(args.question, args.context)
     path = args.save or OWN_RUNS / f"{id}.json"
-    record = load(path) if path.exists() else new_record(args.question, args.context, kind=args.kind, id=id)
-    if not finished(record):
-        record = asyncio.run(measure(record, the_model(args), progress(path)))
+    asked = (args.question, args.context, args.kind)
+    record = pick_up(path, *asked)
+    if not record:
+        model = the_model(args)
+        record = pick_up(path, *asked, model.name) or new_record(args.question, args.context, kind=args.kind, id=id)
+        record = asyncio.run(measure(record, model, progress(path)))
         print("\r" + " " * 40 + "\r", end="", file=sys.stderr)
     print(draw(record))
     print(f"  {path}\n")

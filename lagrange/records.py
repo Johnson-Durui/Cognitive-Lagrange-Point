@@ -6,6 +6,7 @@ tests/test_records.py keeps the two in step.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from collections import Counter
@@ -32,6 +33,27 @@ def load(path: Path) -> dict:
 
 def finished(record: dict) -> bool:
     return "at" in record.get("made", {}) and bool(record["reading"]["verdict"])
+
+
+def own_id(question: str, context: str) -> str:
+    """The same question gives the same file, so asking again carries on where it stopped."""
+    return hashlib.sha256(f"{question.strip()}\n{context.strip()}".encode()).hexdigest()[:10]
+
+
+def pick_up(path: Path, question: str, context: str, kind: str = "", model: str = "") -> dict | None:
+    """What this file already holds of a question, if one can go on from it.
+
+    A finished record always, one that is not finished only with the model that began it.
+    Asked for as the other kind ("facts" or "conditions"), the question starts afresh.
+    """
+    if not path.exists():
+        return None
+    old = load(path)
+    if (old["question"], old["context"]) != (question.strip(), context.strip()):
+        raise ValueError(f"{path} holds another question")
+    if kind and old["kind"] != kind:
+        return None
+    return old if finished(old) or old["made"]["model"] == model else None
 
 
 def problems(record: dict) -> list[str]:

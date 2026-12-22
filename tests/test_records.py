@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 from lagrange import ROOT, catalogue, prompts
 from lagrange.engine import measure, new_record
 from lagrange.model import ModelError
-from lagrange.records import finished, load, problems, save
+from lagrange.records import finished, load, own_id, pick_up, problems, save
 from lagrange.verdict import ORDER
 
 SCHEMA = json.loads((ROOT / "schema" / "record.schema.json").read_text(encoding="utf-8"))
@@ -80,6 +80,21 @@ def test_saving_is_all_or_nothing(record, tmp_path):
     path.write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError):
         load(path)
+
+
+def test_going_on_never_mixes_two_questions_kinds_or_judges(record, tmp_path):
+    path = tmp_path / "sea.json"
+    assert pick_up(path, QUESTION, CONTEXT) is None
+    save(record, path)
+    assert pick_up(path, f" {QUESTION} ", CONTEXT) == pick_up(path, QUESTION, CONTEXT, "facts") == record
+    assert pick_up(path, QUESTION, CONTEXT, "conditions") is None
+    with pytest.raises(ValueError, match="another question"):
+        pick_up(path, QUESTION, "别的背景")
+    del record["made"]["at"]  # not finished: only the model that began it goes on
+    save(record, path)
+    assert pick_up(path, QUESTION, CONTEXT, model="fake") == record
+    assert pick_up(path, QUESTION, CONTEXT, model="another") is None
+    assert own_id(QUESTION, CONTEXT) == own_id(f"{QUESTION}\n", CONTEXT) != own_id(QUESTION, "")
 
 
 @pytest.mark.parametrize("path", SHIPPED, ids=lambda p: p.relative_to(catalogue.RUNS).as_posix())

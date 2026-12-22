@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import hashlib
 import ipaddress
 import json
 import re
@@ -20,7 +19,7 @@ from . import ROOT, __version__
 from .engine import measure, new_record, plan
 from .gate import alarm
 from .model import Model, ModelError, NotConfigured, Refused, settings
-from .records import finished, load, save
+from .records import finished, load, own_id, pick_up, save
 from .verdict import read
 
 PAGE = ROOT / "web"  # the only folder that is ever served
@@ -76,7 +75,7 @@ def is_address(host: str) -> bool:
 class Question(BaseModel):
     question: str = Field(min_length=4, max_length=600)
     context: str = Field(default="", max_length=2000)
-    kind: Literal["", "facts", "conditions"] = ""
+    kind: Literal["", "facts", "conditions"] = ""  # empty: the setup call decides
     again: bool = False  # measure afresh even if there is a finished run
 
 
@@ -93,11 +92,6 @@ class Bench:
         if self.model is None or self.model.refused or now != self.made_from:
             self.model, self.made_from = Model.from_settings(*self.fixed, **self.options), now
         return self.model
-
-
-def own_id(question: str, context: str, kind: str) -> str:
-    """The same question gives the same file, so asking again carries on where it stopped."""
-    return hashlib.sha256("\n".join([question.strip(), context.strip(), kind]).encode()).hexdigest()[:10]
 
 
 def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
@@ -139,36 +133,44 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
     @app.post("/api/ask")
     async def ask(q: Question) -> StreamingResponse:
         """Measure a question and report every step as one line of JSON."""
+        danger = alarm(q.question, q.context)
+        try:
+            model = None if danger else bench.get()
+        except NotConfigured as problem:
+            raise HTTPException(409, str(problem)) from None
+        id = own_id(q.question, q.context)
+        path = runs / f"{id}.json"
+
+        def record() -> dict:
+            old = None if q.again else pick_up(path, q.question, q.context, q.kind, model.name)
+            return old or new_record(q.question, q.context, kind=q.kind, id=id)
 
         async def answer() -> AsyncIterator[str]:
-            danger = alarm(q.question, q.context)
             if danger:
-                yield json.dumps({"event": "help", "kind": danger}) + "\n"
+                yield as_line({"event": "help", "kind": danger})
+                return
+            for _ in range(20):  # a page that was left a moment ago may still be letting go of it
+                if id not in running:
+                    break
+                await asyncio.sleep(0.1)
+            else:
+                yield as_line({"event": "error", "status": 409, "message": "this question is being measured right now"})
                 return
             running.add(id)
             try:
-                async for line in steps(record, model, path):
+                async for line in steps(record(), model, path):
                     yield line
             finally:
                 running.discard(id)
 
-        try:
-            model = bench.get()
-        except NotConfigured as problem:
-            raise HTTPException(409, str(problem)) from None
-        id = own_id(q.question, q.context, q.kind)
-        if id in running:
-            raise HTTPException(409, "this question is being measured right now")
-        path = runs / f"{id}.json"
-        record = new_record(q.question, q.context, kind=q.kind, id=id)
-        if path.exists() and not q.again:
-            old = load(path)
-            if finished(old) or old["made"]["model"] == model.name:
-                record = old
         return StreamingResponse(answer(), media_type="application/x-ndjson")
 
     app.mount("/", StaticFiles(directory=PAGE, html=True))
     return app
+
+
+def as_line(event: dict) -> str:
+    return json.dumps(event, ensure_ascii=False) + "\n"
 
 
 async def steps(record: dict, model: Model, path: Path) -> AsyncIterator[str]:
@@ -199,7 +201,7 @@ async def steps(record: dict, model: Model, path: Path) -> AsyncIterator[str]:
     task = asyncio.create_task(work())
     try:
         while (line := await lines.get()) is not None:
-            yield json.dumps(line, ensure_ascii=False) + "\n"
+            yield as_line(line)
     finally:
         task.cancel()  # the visitor closed the page; what was measured is on disk
 

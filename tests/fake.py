@@ -87,14 +87,14 @@ class Stage(Fake):
     async def __call__(self, request: httpx.Request) -> httpx.Response:
         text = json.loads(request.content)["messages"][1]["content"]
         if "很慢" in text:
-            await asyncio.sleep(0.15)
+            await asyncio.sleep(0.3)
         if "断线" in text and len(self.requests) >= 1 + 12:
             return httpx.Response(503, text="the model <b>has gone home</b>")
-        self.tilts = {"fact-1-b": -60} if "搬" in text or "房租" in text else {"fact-1-b": 30}
+        self.tilts = {"fact-1-b": 30 if "辞" in text else -60}
         return super().__call__(request)
 
 
-if __name__ == "__main__":  # python tests/fake.py 8470: the page and its server, for tests/web/page.test.mjs
+if __name__ == "__main__":  # python tests/fake.py 8470: the page and its server, for tests/page
     from lagrange.serve import create_app
 
     class Bench:

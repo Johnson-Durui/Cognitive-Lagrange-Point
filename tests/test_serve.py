@@ -92,6 +92,30 @@ def test_a_question_is_measured_step_by_step(ask, tmp_path):
     assert ask("GET", "/api/runs").json() == []
 
 
+def test_what_the_setup_step_decided_can_be_overruled(ask):
+    as_facts, as_story = [
+        json.loads(ask("POST", "/api/ask", json={"question": QUESTION} | more).text.splitlines()[-1])["record"]
+        for more in ({}, {"kind": "conditions"})
+    ]
+    assert (as_facts["kind"], as_story["kind"]) == ("facts", "conditions")
+    assert as_facts["id"] == as_story["id"] and len(ask("GET", "/api/runs").json()) == 1
+    assert ask("POST", "/api/ask", json={"question": QUESTION, "kind": "a poem"}).status_code == 422
+
+
+def test_the_same_question_is_never_measured_twice_at_the_same_time(tmp_path):
+    """Two windows, or one that was reloaded: the second waits, and then has the same record."""
+    fake = Fake()
+    app = create_app(Bench(fake), runs=tmp_path)
+
+    async def both():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url=HERE) as client:
+            return await asyncio.gather(*[client.post("/api/ask", json={"question": QUESTION}) for _ in range(2)])
+
+    first, second = [json.loads(reply.text.splitlines()[-1]) for reply in asyncio.run(both())]
+    assert first["event"] == second["event"] == "done" and first["record"] == second["record"]
+    assert len(fake.requests) == 40
+
+
 def test_own_runs_are_reached_by_id_only(ask):
     for id in ("..%2f..%2f.env", "x", "0123456789"):
         assert ask("GET", f"/api/runs/{id}").status_code == 404
@@ -120,14 +144,16 @@ def test_there_is_no_way_to_change_settings_through_the_server(ask):
         assert ask("POST", path, {"origin": HERE}, json={"base_url": "http://evil.example"}).status_code in (404, 405)
 
 
-def test_danger_is_not_measured(ask, tmp_path):
-    for body, kind in (
-        ({"question": "我不想活了"}, "self-harm"),
-        ({"question": "要不要搬家？", "context": "他总是打我"}, "danger"),
-    ):
-        reply = ask("POST", "/api/ask", json=body)
-        assert reply.json() == {"event": "help", "kind": kind}
-    assert ask.bench.fake.requests == [] and list(tmp_path.iterdir()) == []
+def test_danger_is_not_measured_and_help_needs_no_model(ask, tmp_path):
+    fake = ask.bench.fake
+    for ask.bench.fake in (fake, None):
+        for body, kind in (
+            ({"question": "我不想活了"}, "self-harm"),
+            ({"question": "要不要搬家？", "context": "他总是打我"}, "danger"),
+        ):
+            reply = ask("POST", "/api/ask", json=body)
+            assert reply.json() == {"event": "help", "kind": kind}
+    assert fake.requests == [] and list(tmp_path.iterdir()) == []
 
 
 def test_a_refusal_reaches_the_page(ask):
