@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Pictures for the README, made by scripts/pictures.mjs</title>
+<link rel="stylesheet" href="../web/fonts/fonts.css">
+<link rel="stylesheet" href="../web/style.css">
+<style>
+  /* Drawn 1200 wide. On a phone the README shows it at a third of that, so nothing is smaller than 28. */
+  html, body { min-height: 0; overflow: hidden; }
+  main { flex: none; width: 1200px; display: block; }
+  .face { --unit: 430px; }
+  .scale > span { font-size: 28px; top: 14px; }
+  .scale > span.small { display: none; }
+  .scale { height: 56px; }
+  .face::after { bottom: 56px; }
+  .tick { border-left-width: 2px; }
+
+  .hero .title { width: 100%; padding: 26px 0 254px; }
+  .hero .title h1 { font-size: 92px; line-height: 1.2; letter-spacing: 0.08em; }
+  .hero .title .motto { font-size: 37px; margin-top: 2px; }
+  :lang(en) .hero .title h1 { font-size: 80px; letter-spacing: 0.02em; }
+  :lang(en) .hero .title .motto { font-size: 38px; }
+  .hero .field { --axis: 69%; min-height: 0; }
+  .hero .choice { width: 330px; font-size: 30px; line-height: 1.35; bottom: calc(100% - var(--axis) + 40px); }
+  .hero .cursor { top: calc(var(--axis) + 22px); }
+  .hero .cursor b { font-size: 46px; bottom: 22px; left: 9px; }
+  .hero .cursor.left b { left: auto; right: 9px; }
+  .says { position: relative; padding: 2px 24px 26px; text-align: center; font-size: 29px; line-height: 1.5; text-wrap: balance; }
+  :lang(en) .says { font-size: 28px; line-height: 1.42; }
+  .says .red { color: var(--red); font-weight: 700; }
+
+  .card .hero .title { padding-bottom: 262px; }
+  .card .says { font-size: 32px; }
+
+  .how { display: grid; grid-template-columns: repeat(5, 1fr); max-width: none; margin: 0; padding: 0 0 26px; border-top: 1px solid var(--line); }
+  .how section { border-left: 1px solid var(--line); text-align: center; }
+  .how section:first-child { border-left: 0; }
+  .how .face { --unit: 88px; border-bottom: 1px solid var(--line); }
+  .how .face::after, .how .choice, .how .cursor b { display: none; }
+  .how .scale { height: 0; visibility: hidden; }
+  .how .field { --axis: 50%; min-height: 176px; }
+  .how .cursor { bottom: 0; }
+  .how h2 { margin-top: 16px; font-size: 31px; font-weight: 700; line-height: 1.3; }
+  .how p { padding: 0 10px; font-size: 28px; line-height: 1.35; white-space: pre-line; }
+  :lang(en) .how h2 { font-size: 30px; }
+  .how .verdict { display: grid; place-items: center; height: 177px; padding: 0 8px; letter-spacing: 0; border-bottom: 1px solid var(--line); isolation: auto; font-size: 40px; font-weight: 700; line-height: 1.25; }
+  .how .verdict::before { display: none; }
+  .how .verdict > * { padding: 0; }
+
+  .map .frame { width: 1070px; margin: 0 0 0 100px; padding: 22px 0 26px; font-size: 30px; }
+  .map .plane { aspect-ratio: 1.34; outline-offset: 9px; }
+  .map .quarters { padding-bottom: 20px; line-height: 1.3; }
+  .map .plane + .quarters { padding-top: 20px; }
+  .map .frame .x, .map .frame .y { font-size: 28px; line-height: 1.3; }
+  .map .frame .x { padding-top: 10px; }
+  .map .plane .y { right: calc(100% + 30px); }
+  .map .point i { width: 43px; height: 43px; border-width: 2px; font-size: 26px; line-height: 38px; }
+  .map .point span { padding: 0 6px; font-size: 28px; line-height: 1.25; }
+  .map .key { width: 1070px; margin: 0 0 0 100px; padding: 0 0 34px; text-align: center; text-wrap: balance; font-size: 28px; line-height: 1.75; }
+  .map .key span { display: inline-block; margin: 0 14px; white-space: nowrap; }
+  .map .key i { display: inline-block; width: 43px; height: 43px; margin-right: 8px; border: 2px solid var(--line); border-radius: 50%; font-size: 26px; line-height: 38px; font-style: normal; }
+  .map .key .red i { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+<main></main>
+<script type="module">
+import { h, json, phrases } from "../web/dom.js";
+import { mapOf } from "../web/map.js";
+import { verdictOf } from "../web/record.js";
+import { Stage } from "../web/stage.js";
+import { STRINGS } from "../web/strings.js";
+
+const TEXTS = {
+  zh: { how: [["放着不动", "同一个问题\n问 5 遍"], ["补一条事实", "4 件事\n每种答案问两遍"], ["换一种信念", "7 种看法\n各问一遍"], ["换一个说法", "5 种说法\n各问两遍"], ["结论", "由规则来下\n不问模型"]] },
+  en: { how: [["At rest", "one question,\nfive times"], ["Another fact", "four facts, both\nanswers, twice"], ["Another belief", "seven beliefs,\nonce each"], ["Other words", "five wordings,\ntwice each"], ["Verdict", "by fixed rules,\nno model"]] },
+};
+
+/**
+ * A PNG as WebP. With `change`, only the part that differs from what the frames before it have
+ * put on the screen, or null; differences too faint to see are left for later.
+ */
+let screen = null;
+window.encode = async (png, quality, change) => {
+  const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
+  const { width, height } = image;
+  const sheet = (w, h) => new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
+  let [left, top, right, bottom] = [0, 0, width, height];
+  if (change) {
+    const now = sheet(width, height);
+    now.drawImage(image, 0, 0);
+    const [a, b] = [now, screen].map((ctx) => ctx.getImageData(0, 0, width, height).data);
+    [left, top, right, bottom] = [width, height, 0, 0];
+    for (let i = 0; i < a.length; i += 4) {
+      if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) < 240) continue;
+      const [x, y] = [(i / 4) % width, Math.floor(i / 4 / width)];
+      [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x + 1), Math.max(bottom, y + 1)];
+    }
+    if (right <= left) return null;
+    [left, top] = [left - (left % 2), top - (top % 2)]; // frames start on even pixels
+  } else screen = sheet(width, height);
+  const cut = sheet(right - left, bottom - top);
+  cut.drawImage(image, -left, -top);
+  screen.drawImage(cut.canvas, left, top);
+  const bytes = new Uint8Array(await (await cut.canvas.convertToBlob({ type: "image/webp", quality })).arrayBuffer());
+  return { left, top, width: right - left, height: bottom - top, bytes: btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join("")) };
+};
+
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const main = document.querySelector("main");
+
+/** Draw one of the pictures and say how high it became. */
+window.draw = async ({ name, lang, night }) => {
+  const t = STRINGS[lang];
+  document.documentElement.lang = t.html;
+  document.documentElement.classList.toggle("night", night);
+  const index = await json("../web/runs/index.json");
+  const record = await json(`../web/runs/${lang === "en" ? "en/" : ""}${index.opening}.json`);
+  main.className = name;
+  main.replaceChildren();
+  if (name === "how") await how(record, lang);
+  else if (name === "map") main.append(mapOf(index.questions, t, lang).querySelector(".frame"));
+  else hero(record, t, name === "card");
+  await document.fonts.ready;
+  await wait(600);
+  if (name === "map") main.append(key());
+  return Math.ceil(main.getBoundingClientRect().height);
+};
+
+/** On the page a name without room shows when its point is touched. In a picture it stands below the map. */
+function key() {
+  const rest = [...main.querySelectorAll(".point.bare")];
+  return h("p", { class: "key" }, rest.map((point) => h("span", { class: point.classList.contains("red") ? "red" : "" }, h("i", {}, point.firstChild.textContent), point.lastChild.textContent)));
+}
+
+/** A stage at rest after the given push. */
+function pushed(record, title, [tilt, crosses]) {
+  const stage = new Stage({ choices: record.choices, title });
+  const { rest, wobble } = record.reading;
+  stage.mark({ rest, wobble });
+  stage.go(tilt, { crosses, jump: true });
+  return stage;
+}
+
+const crossing = ({ reading }) => {
+  const fact = reading.facts[reading.ask_first];
+  const k = fact.crosses.indexOf(true);
+  return { k, tilt: fact.tilts[k] };
+};
+
+function hero(record, t, card) {
+  const { k, tilt } = crossing(record);
+  const fact = record.facts[record.reading.ask_first];
+  const motto = card ? STRINGS.en.name : t.line;
+  const says = card
+    ? [h("p", {}, t.line), h("p", {}, STRINGS.en.line)]
+    : [h("p", {}, record.question), h("p", {}, h("strong", {}, fact.ask)), h("p", { class: "red" }, fact.answers[k])];
+  const title = h("header", { class: "title" }, h("h1", {}, h("span", {}, t.name)), h("p", { class: "motto" }, h("span", {}, motto)));
+  main.append(h("div", { class: "hero" }, pushed(record, title, [tilt, true]).element), h("div", { class: "says" }, says));
+}
+
+async function how(record, lang) {
+  const { rest, facts, beliefs, wordings } = record.reading;
+  const furthest = (list) => list.reduce((a, b) => (Math.abs(b.tilt - rest) > Math.abs(a.tilt - rest) ? b : a));
+  const states = [[rest, false], [crossing(record).tilt, true], ...[furthest(beliefs), furthest(wordings)].map((p) => [p.tilt, p.crosses])];
+  const verdict = verdictOf(record, await json("../web/verdicts.json"), lang).name;
+  const pictures = [...states.map((state) => pushed(record, null, state).element), h("p", { class: "verdict" }, phrases(verdict))];
+  main.append(...TEXTS[lang].how.map(([name, what], i) => h("section", {}, pictures[i], h("h2", {}, name), h("p", {}, what))));
+}
+</script>
+</body>
+</html>

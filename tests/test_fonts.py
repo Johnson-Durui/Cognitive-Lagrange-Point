@@ -41,4 +41,5 @@ def test_the_files_are_there_and_nothing_else_is_loaded():
     assert (WEB / "fonts" / "OFL.txt").exists()
     for path in [*WEB.glob("*.js"), *WEB.glob("*.css"), WEB / "index.html"]:
         found = re.findall(r"https?://[\w.-]+", path.read_text(encoding="utf-8"))
-        assert set(found) <= {"https://github.com"}, path.name
+        own = {"https://johnson-durui.github.io"} if path.name == "index.html" else set()  # its address, for link previews
+        assert set(found) <= {"https://github.com"} | own, path.name
