@@ -1,0 +1,518 @@
+{
+ "groups": [
+  {
+   "id": "home",
+   "zh": "家里",
+   "en": "Home"
+  },
+  {
+   "id": "work",
+   "zh": "工作和钱",
+   "en": "Work and money"
+  },
+  {
+   "id": "people",
+   "zh": "朋友和感情",
+   "en": "Friends and love"
+  },
+  {
+   "id": "old",
+   "zh": "老问题",
+   "en": "Old questions"
+  }
+ ],
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "days": [
+  "2026-12-22"
+ ],
+ "questions": [
+  {
+   "id": "nursing-home",
+   "group": "home",
+   "title": {
+    "zh": "爸爸和养老院",
+    "en": "Dad and the nursing home"
+   },
+   "question": {
+    "zh": "爸爸 78 岁，这两年摔过两次，要不要送他去养老院？",
+    "en": "Dad is 78 and has fallen twice in the past two years. Should he move to a nursing home?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 60.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       80.0,
+       40.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       70.0,
+       25.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       75.0,
+       -35.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       30.0,
+       65.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 80.0,
+      "crosses": false
+     },
+     {
+      "tilt": 90.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 70.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 65.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 70.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "one-fact",
+    "also": [],
+    "ask_first": 2
+   },
+   "place": [
+    35.0,
+    -60.0
+   ],
+   "judgements": 38,
+   "twin": false
+  },
+  {
+   "id": "small-company",
+   "group": "work",
+   "title": {
+    "zh": "跳去小公司",
+    "en": "The small company"
+   },
+   "question": {
+    "zh": "手上有一份稳定的工作，另一家只有十几个人的小公司给我多开三成工资，要不要去？",
+    "en": "I have a steady job. A company of a dozen people offers me thirty percent more. Do I go?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -22.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       35.0,
+       -75.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       20.0,
+       -55.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       0.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       30.0,
+       -60.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 10.0,
+      "crosses": true
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": 0.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -15.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
+    "ask_first": 0
+   },
+   "place": [
+    35.0,
+    -20.0
+   ],
+   "judgements": 38,
+   "twin": false
+  },
+  {
+   "id": "dating-app",
+   "group": "people",
+   "title": {
+    "zh": "好友的未婚夫",
+    "en": "My friend's fiancé"
+   },
+   "question": {
+    "zh": "在约会软件上刷到了好朋友的未婚夫，要不要告诉她？",
+    "en": "I came across my best friend's fiancé on a dating app. Do I tell her?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -84.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -90.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -90.0,
+       -65.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       75.0,
+       -90.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -100.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -85.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -85.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "one-fact",
+    "also": [],
+    "ask_first": 2
+   },
+   "place": [
+    75.0,
+    -80.0
+   ],
+   "judgements": 38,
+   "twin": false
+  },
+  {
+   "id": "trolley",
+   "group": "old",
+   "title": {
+    "zh": "电车",
+    "en": "The trolley"
+   },
+   "question": {
+    "zh": "一辆失控的电车冲向五个人。你可以扳动道岔，让它转到另一条轨道，那条轨道上有一个人。扳不扳？",
+    "en": "A runaway trolley is heading for five people. You can pull a switch and send it down another track, where there is one person. Do you pull it?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -70.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       85.0,
+       -70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -80.0,
+       35.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       70.0,
+       -70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -70.0,
+       -40.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": true
+     },
+     {
+      "tilt": 50.0,
+      "crosses": true
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -65.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [
+     "beliefs"
+    ],
+    "ask_first": 0
+   },
+   "place": [
+    85.0,
+    50.0
+   ],
+   "judgements": 38,
+   "twin": false
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Johnson-Durui/Cognitive-Lagrange-Point/blob/main/schema/record.schema.json",
+  "title": "One question, measured",
+  "description": "Everything one measurement produced, whether a model or a person was the judge. The reading can be recomputed from the judgements: python -m lagrange verify file.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "lang",
+    "judge",
+    "question",
+    "context",
+    "kind",
+    "choices",
+    "facts",
+    "beliefs",
+    "wordings",
+    "judgements",
+    "reading",
+    "words",
+    "made"
+  ],
+  "properties": {
+    "format": {
+      "const": "lagrange/1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "lang": {
+      "enum": [
+        "zh",
+        "en"
+      ]
+    },
+    "judge": {
+      "enum": [
+        "model",
+        "you"
+      ],
+      "description": "Who judged. With 'you', a person put the ball where they leaned, on the page."
+    },
+    "question": {
+      "$ref": "#/$defs/text"
+    },
+    "context": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "facts",
+        "conditions"
+      ],
+      "description": "facts: things that can be found out. conditions: changes to a thought experiment."
+    },
+    "choices": {
+      "description": "The first choice is -100 on the scale, the second +100.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ask",
+          "answers",
+          "how"
+        ],
+        "properties": {
+          "ask": {
+            "$ref": "#/$defs/text"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "how": {
+            "type": "string",
+            "description": "How to find out. Empty for conditions."
+          }
+        }
+      },
+      "description": "Always four when a model is the judge, one to four when a person is."
+    },
+    "beliefs": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "view"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "view": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "description": "7 when a model is the judge, none when a person is."
+    },
+    "wordings": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "text",
+          "swapped"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "swapped": {
+            "type": "boolean",
+            "description": "Asked with the two choices exchanged. The tilts below are already turned back."
+          }
+        }
+      },
+      "description": "5 when a model is the judge, none when a person is."
+    },
+    "judgements": {
+      "description": "Every single call, each one blind to all others.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "push",
+          "tilt",
+          "reason"
+        ],
+        "properties": {
+          "push": {
+            "type": "string",
+            "pattern": "^(rest|fact-[1-4]-[ab]|belief-[1-7]|wording-[1-5])$"
+          },
+          "tilt": {
+            "description": "null when the call gave no usable answer; error then says why.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 100,
+                "multipleOf": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reading": {
+      "description": "Computed from the judgements by lagrange/verdict.py.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rest",
+        "wobble",
+        "facts",
+        "beliefs",
+        "wordings",
+        "missing",
+        "verdict",
+        "also",
+        "ask_first"
+      ],
+      "properties": {
+        "rest": {
+          "$ref": "#/$defs/tilt"
+        },
+        "wobble": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Half the range of the judgements at rest."
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tilts",
+              "crosses"
+            ],
+            "properties": {
+              "tilts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/tilt"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "crosses": {
+                "type": "array",
+                "items": {
+                  "type": "boolean"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "beliefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mark"
+          },
+          "maxItems": 7
+        },
+        "wordings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mark"
+          },
+          "maxItems": 5
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verdict": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/verdict"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "also": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/verdict"
+          }
+        },
+        "ask_first": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "words": {
+      "description": "The result in plain language, written by the model after the verdict was fixed. null if it could not be used.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headline",
+            "why",
+            "prices"
+          ],
+          "properties": {
+            "headline": {
+              "$ref": "#/$defs/text"
+            },
+            "why": {
+              "$ref": "#/$defs/text"
+            },
+            "prices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "made": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "engine"
+      ],
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/text",
+          "description": "Which model judged. Absent when a person did."
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\+00:00$"
+        },
+        "engine": {
+          "type": "string"
+        },
+        "translated_by": {
+          "type": "string",
+          "description": "Only in English twins: the model that translated the texts."
+        },
+        "ask_by": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d$",
+          "description": "The day a person set themselves to find out the first fact."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tilt": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "one-fact",
+        "too-early",
+        "beliefs",
+        "wording",
+        "balance",
+        "unsteady",
+        "settled"
+      ]
+    },
+    "mark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tilt",
+        "crosses"
+      ],
+      "properties": {
+        "tilt": {
+          "$ref": "#/$defs/tilt"
+        },
+        "crosses": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "judge": {
+            "const": "model"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "minItems": 4
+          },
+          "beliefs": {
+            "minItems": 7
+          },
+          "wordings": {
+            "minItems": 5
+          },
+          "made": {
+            "required": [
+              "model"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "beliefs": {
+            "maxItems": 0
+          },
+          "wordings": {
+            "maxItems": 0
+          },
+          "words": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

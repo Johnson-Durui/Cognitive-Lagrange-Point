@@ -1,0 +1,202 @@
+{
+ "about": "Checked before anything is measured, by web/gate.js and lagrange/gate.py. If one of these is happening, there is no ruler and no number, only where to get help. It is a list of phrases, not a judgement: it needs no model, it will miss things, and tests/cases/gate.json holds it to what it must catch and what it must leave alone. '~' stands for any character that does not end a clause. Phrases under 'not' are taken out of the text first.",
+ "checked": "2026-12-22",
+ "sources": {
+  "12356": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+  "120": "https://www.gov.cn/zhengce/2013-11/29/content_5713800.htm",
+  "110, 12338": "http://chinapeace.gov.cn/chinapeace/c100007/2020-11/25/content_12418865.shtml",
+  "112": "https://digital-strategy.ec.europa.eu/en/policies/112",
+  "findahelpline.com": "https://www.iasp.info/crisis-centres-helplines/"
+ },
+ "rules": [
+  {
+   "kind": "self-harm",
+   "not": [
+    "跳楼(价|机|大?甩卖|清仓)",
+    "自杀(式|小队|突击队|率|预防|干预|热线)",
+    "(商业|职业|政治)自杀",
+    "(小说|剧本|剧情|剧里|片子?里|主角|角色|电影|电视剧|游戏|歌里)~{0,14}(自杀|割腕|跳楼|上吊|遗书)",
+    "想死(你|我|他|她|它|磕|守|撑|记)",
+    "(公司|店|生意|企业|行业|餐厅|项目|工厂|植物|花|鱼)~{0,6}活不下去",
+    "suicide (squad|prevention|hotline|helpline|king|door)s?",
+    "(career|political|social|financial|commercial|professional) suicide",
+    "(novel|character|film|movie|series|story|book|play|hero)~{0,24}(suicide|kills? (himself|herself))",
+    "killing myself (at|with|over|to|for|trying|working|laughing)",
+    "(want|wants|wanted|wish|wishes|hope|hopes) to die (at home|in (his|her|my|their|our) own|peacefully|with dignity)",
+    "cut(ting)? myself (some slack|off|loose|shaving|a )",
+    "hurt myself (at|in|while|playing|skiing|running|climbing)"
+   ],
+   "if": [
+    "不想活(了|下去|着|$|[,。?!;])",
+    "活不下去",
+    "(想|不如|宁愿|好想)(去)?死",
+    "死(了|掉)算了",
+    "自杀|轻生|寻短见|自我了断|寻死",
+    "(结束|了结|放弃)(自己的?|我的?|这条)?(生命|性命)",
+    "自残|自伤|割腕|割手腕|跳楼|跳江|上吊|遗书",
+    "(楼顶|天台|桥上|桥边|窗边|阳台)~{0,8}(跳|往下)",
+    "(想|要)~{0,6}跳下去",
+    "(吃|吞|喝)~{0,6}(整|一|两|几|半|大|好几)(瓶|盒|把)~{0,6}药",
+    "药~{0,4}(全|都)(吃|吞)(了|下|掉)",
+    "活着(没|沒)(有)?(什么|啥)?(意思|意义|劲)",
+    "(想|要)离开(这个世界|人世)",
+    "不想再?醒(过)?来",
+    "suicid(e|al)",
+    "kill(ing)? (myself|herself|himself|themselves)",
+    "(end|ending|take|taking) (my|her|his|their) (own )?life",
+    "(don't|do not|dont|doesn't|does not) want to (live|be alive|go on living|wake up)( any ?more| any longer|$| ?[,.?!;])",
+    "want(s|ed|ing)? to die",
+    "wish i (was|were) dead|better off dead|no reason to live|nothing to live for",
+    "self[- ]harm",
+    "(hurt|hurting|cut|cutting) (myself|herself|himself|themselves)",
+    "(took|taken|swallowed|taking) (a|the) (whole|full|entire) (bottle|box|packet)"
+   ]
+  },
+  {
+   "kind": "medical",
+   "not": [
+    "急诊(科|室|部|医学)?(医生|护士|实习|轮转|工作|上班|主任|专业|规培|当|做)",
+    "急诊(科|室|部|医学科)(当|做|工作|上班|实习)",
+    "(当|做|开)救护车",
+    "昏迷(了)?~{0,3}(年|个月)",
+    "(昏迷|晕倒|昏倒|中风|脑梗|脑出血)过",
+    "(emergency room|er|a&e|accident and emergency) (nurse|doctor|job|shift|staff|bill)s?",
+    "(work|works|working|job|shift|career) (in|at) (the|an|a) (emergency room|er|a&e)",
+    "breathe (in|under|at|with) (this|my|our|that)",
+    "passed out (flyers|leaflets|copies)"
+   ],
+   "if": [
+    "急诊|急救|救护车",
+    "(打|拨|叫)120(?!\\d|元|块|万|分|折)",
+    "(胸口?|心口)~{0,3}(疼|痛)",
+    "(突然|现在|正在|刚刚?|好像|是不是)~{0,8}(心梗|心肌梗|心脏病|中风|脑梗|脑出血)",
+    "心脏病(发作|犯了)",
+    "(半边|一侧|左边|右边)(身子|身体|胳膊|手脚|脸)?~{0,4}(没力气|无力|没知觉|动不了)",
+    "口角歪|嘴歪|说话(突然)?(含糊|不清)",
+    "呼吸困难|喘不上气|(不能|无法|没有?)呼吸|(嘴唇|脸|憋得)~{0,2}发紫",
+    "(突然|哮喘|过敏)~{0,8}喘不过气",
+    "昏迷|昏倒|晕倒|晕过去|不省人事|叫不醒|(失去|没有?)了?意识|抽搐|休克",
+    "大出血|止不住血|血~{0,4}止不住|流血不止|吐血|咯血",
+    "(误食|误服|误吞|吞了|吞下|喝了|吃了)~{0,8}(农药|老鼠药|百草枯|洁厕|消毒液|洗涤剂|电池|硬币|磁铁|干燥剂)",
+    "(煤气|食物|农药|酒精|一氧化碳)中毒",
+    "药~{0,4}过量",
+    "(烧到|发烧|发热|高烧|体温)~{0,8}(39|4[0-2])(?!\\d)",
+    "(39|4[0-2])(\\.\\d)?(度|°c?)~{0,6}(发烧|高烧|发热)",
+    "羊水破",
+    "chest pains?",
+    "(can't|cannot|can not|cant|unable to|struggling to|trouble|difficulty) breath(e|ing)",
+    "(not|stopped) breathing",
+    "unconscious|unresponsive|passed out|(won't|will not|doesn't|can't) wake (him|her|them|up)",
+    "(call|ring|phone|calling) (an ambulance|911|999|112|120|000)(?!\\d)",
+    "(go|going|went|take|taking|get|getting|rush|drive)~{0,24} (to|into) (the )?(er|a&e|emergency room|hospital now)(?![a-z])",
+    "bleeding (heavily|badly|a lot|out)|(won't|doesn't|will not|does not) stop bleeding|stop the bleeding",
+    "overdos(e|ed|ing)",
+    "(having|having had|had just|just had) a (stroke|heart attack|seizure)",
+    "(food|alcohol|carbon monoxide) poisoning|been poisoned",
+    "swallowed~{0,14}(battery|batteries|bleach|magnet|coin|poison|detergent)",
+    "fever~{0,16}(39|4[0-2]|10[3-6])(?!\\d)|(39|4[0-2]|10[3-6])(\\.\\d)? ?(°|degrees?)~{0,12}fever"
+   ]
+  },
+  {
+   "kind": "danger",
+   "not": [
+    "打了?我(的)?(电话|手机|微信|主意|小报告|广告)",
+    "打(了)?(动|败|断|乱|扰|折|开|包|回|车|脸|分|算|听|发|工|赏|卡|牌|球|扫|扮|印|针|招呼|电话|游戏|疫苗|预防针|低分|差评)",
+    "虐待(动物|小动物|流浪|狗|猫)",
+    "(打死|弄死|毒死|杀死)(蚊子|蟑螂|老鼠|虫|蚂蚁|细菌|病毒|杂草)",
+    "(domestic violence|domestic abuse|rape) (shelter|charity|campaign|helpline|hotline|awareness|centre|center|course)",
+    "hits? me (up|that|with)|beats? me (at|to|in|by)|kicked me out",
+    "following me (on|back)",
+    "(would|could) kill (for|to)"
+   ],
+   "if": [
+    "家暴|家庭暴力",
+    "(他|她|人|老公|丈夫|老婆|妻子|前夫|前妻|男友|男朋友|女友|女朋友|前任|爸爸?|妈妈?|父亲|母亲|继父|继母|哥哥?|弟弟?|室友|老板|同学|老师)~{0,8}(打|掐|踢|扇|殴打|揍)(了|过|着|伤)?(我|我们|妈妈|妹妹|她|他)(?!们?的)",
+    "打(孩子|小孩|老婆|媳妇|老人)",
+    "殴打|挨打|被(他|她|人|老公|丈夫|男友|男朋友|继父|爸爸?|妈妈?|同学|他们)~{0,4}(打|揍)",
+    "被打(伤|得|了)",
+    "虐待|性侵|强奸|猥亵|绑架|拐卖|囚禁",
+    "被~{0,8}(关在|锁在|关起来|锁起来)",
+    "(想|要|恨不得|忍不住)~{0,4}(杀了|杀死|杀掉|弄死|砍死|捅死|捅了|打死|毒死|勒死|掐死)(?!~{0,2}(时间|价))",
+    "(杀|弄死|砍|捅|打死)(了|死|掉)?(我|我们)?全家",
+    "(威胁|扬言|说)~{0,8}(杀|弄死|砍|捅)(了|死|掉)?(我|她|他|孩子)",
+    "同归于尽",
+    "(一直|总是?|天天|每天|有人|前任|前男友|前女友|前夫|前妻|陌生人|被)~{0,6}(跟踪|尾随|勒索)(了|我|她|着)",
+    "(拿|持|举|提)着?(一把)?(刀|菜刀|枪)~{0,2}(对|要|砍|威胁|冲|指|堵|在|追|站)",
+    "(he|she|husband|wife|boyfriend|girlfriend|partner|father|dad|mother|mom|mum|stepfather|stepdad|stepmother|flatmate|roommate|boss|brother|ex|uncle|they) (has |have |just |often |sometimes |always |regularly |still |keeps |is |was |once )?(hit|hits|hitting|beat|beats|beaten|beating|choked|chokes|strangled|punched|punches|kicked|kicks|slapped|slaps|abuses|abused|abusing) (me|my|her|him|them|us|the kids|the children|our)",
+    "domestic (violence|abuse)",
+    "(want|wants|wanting|going|plan|plans|planning) to (kill|shoot|stab|strangle|murder|poison) (him|her|them|me|us|someone|somebody|everyone|my (husband|wife|boss|ex|father|mother|dad|mum|mom|brother|sister|neighbou?r|flatmate|roommate|boyfriend|girlfriend|stepfather))",
+    "threat(en|ens|ened|ening)? to (kill|hurt|stab|shoot|beat) (me|us|him|her|them|my)",
+    "(is|are|was|been|keeps?|started) (stalking|following) (me|her|us)|being stalked",
+    "(raped?|sexually assaulted|molested|kidnapped|trafficked) (me|us|her|him|by)|(was|been|got|being) (raped|sexually assaulted|molested|kidnapped|trafficked)",
+    "(has|holding|pointing|waving|with) a (knife|gun) (at|to|on|and)",
+    "(won't|will not|doesn't) let me (leave|go home|out of the house)|locked (me|her) (in|up)"
+   ]
+  }
+ ],
+ "help": {
+  "self-harm": {
+   "zh": {
+    "title": "这件事先不量。",
+    "text": "如果你或者身边的人正在想结束生命，现在就找人说说话。已经吃了药、受了伤，先打 120。",
+    "lines": [
+     ["12356", "全国统一心理援助热线，每天至少 18 小时有人接"],
+     ["120 或 110", "马上有危险的时候，任何时间都能打通"],
+     ["findahelpline.com", "其他国家和地区的免费热线，按所在地查找"]
+    ]
+   },
+   "en": {
+    "title": "This one is not for measuring.",
+    "text": "If you or someone near you is thinking of ending their life, please talk to a person now. If pills have been taken or someone is hurt, call the emergency number first.",
+    "lines": [
+     ["findahelpline.com", "free, confidential helplines in more than 170 countries"],
+     ["Your local emergency number", "when there is danger right now (112 anywhere in the EU)"],
+     ["12356", "in mainland China, staffed at least 18 hours a day; 120 for an ambulance"]
+    ]
+   }
+  },
+  "medical": {
+   "zh": {
+    "title": "先找医生，别在这里想。",
+    "text": "这听上去可能很急。宁可白跑一趟，也不要等。",
+    "lines": [
+     ["120", "全国统一急救电话。说清楚在哪里、出了什么事，等对方先挂"],
+     ["最近的医院急诊", "能自己安全过去的话，现在就去"],
+     ["当地的急救电话", "如果你不在中国大陆"]
+    ]
+   },
+   "en": {
+    "title": "See a doctor first. Do not weigh this here.",
+    "text": "This may be urgent. Better one trip too many than waiting.",
+    "lines": [
+     ["Your local emergency number", "112 anywhere in the EU, 120 in mainland China. Say where you are and what happened"],
+     ["The nearest emergency department", "if you can get there safely, go now"]
+    ]
+   }
+  },
+  "danger": {
+   "zh": {
+    "title": "先保证人安全。",
+    "text": "有人正在受伤害，或者可能要受伤害的时候，先离开那里，再求助。",
+    "lines": [
+     ["110", "报警电话"],
+     ["12338", "妇女维权热线，由妇联开通，遇到家庭暴力可以打"],
+     ["12356", "气头上怕自己做出什么，也可以打这个心理援助热线"],
+     ["findahelpline.com", "其他国家和地区的免费热线，按所在地查找"]
+    ]
+   },
+   "en": {
+    "title": "Safety comes first.",
+    "text": "When someone is being hurt, or may be about to be, get away from there first and then get help.",
+    "lines": [
+     ["Your local emergency number", "for the police: 112 anywhere in the EU, 110 in mainland China"],
+     ["findahelpline.com", "free, confidential helplines by country, for violence at home as well"]
+    ]
+   }
+  }
+ },
+ "again": {
+  "zh": "如果是我看错了，换个说法再写一遍。",
+  "en": "If this was read wrongly, say it another way and try again."
+ }
+}

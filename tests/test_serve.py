@@ -1,0 +1,170 @@
+"""The local server: who may talk to it, and measuring a question of one's own through it."""
+
+import asyncio
+import json
+
+import httpx
+import pytest
+from fake import CONTEXT, QUESTION, Fake
+
+from lagrange.__main__ import main
+from lagrange.engine import new_record
+from lagrange.model import ROOT, NotConfigured, Refused
+from lagrange.records import load
+from lagrange.serve import Guard, create_app, is_address, steps
+
+HERE = "http://127.0.0.1:4173"
+
+
+class Bench:
+    def __init__(self, fake: Fake | None):
+        self.fake = fake
+
+    def get(self):
+        if not self.fake:
+            raise NotConfigured("CLP_MODEL")
+        return self.fake.model()
+
+
+@pytest.fixture
+def ask(tmp_path):
+    """Send one request to a server with the fake model behind it. Own runs go to tmp_path."""
+    bench = Bench(Fake({"fact-1-b": -60}))
+    app = create_app(bench, runs=tmp_path)
+
+    def send(method: str, path: str, headers: dict | None = None, **options) -> httpx.Response:
+        async def go():
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url=HERE) as client:
+                return await client.request(method, path, headers=headers, **options)
+
+        return asyncio.run(go())
+
+    send.bench = bench
+    return send
+
+
+def test_only_an_address_may_be_the_host():
+    for host in ("127.0.0.1:4173", "localhost:4173", "localhost", "[::1]:4173", "192.168.1.7:4173"):
+        assert is_address(host)
+    for host in ("evil.example", "evil.example:4173", "127.0.0.1.evil.example", "", "localhost.evil.example:4173"):
+        assert not is_address(host)
+
+
+def test_another_site_gets_nothing(ask):
+    body = {"question": QUESTION}
+    assert ask("GET", "/api/runs", {"host": "evil.example"}).status_code == 403
+    assert ask("GET", "/", {"host": "evil.example:4173"}).status_code == 403
+    for headers in (
+        {"origin": "https://evil.example"},
+        {"origin": "http://127.0.0.1:9999"},
+        {"origin": "null"},
+        {"sec-fetch-site": "cross-site"},
+        {"sec-fetch-site": "same-site"},
+    ):
+        assert ask("POST", "/api/ask", headers, json=body).status_code == 403, headers
+        assert ask("DELETE", "/api/runs/0123456789", headers).status_code == 403, headers
+    assert ask.bench.fake.requests == []
+    assert Guard.problem("POST", {"host": "127.0.0.1:4173", "origin": HERE}) == ""
+
+
+def test_a_question_is_measured_step_by_step(ask, tmp_path):
+    reply = ask("POST", "/api/ask", {"origin": HERE}, json={"question": QUESTION, "context": CONTEXT})
+    lines = [json.loads(line) for line in reply.text.splitlines()]
+    assert [line["event"] for line in lines] == ["setup"] + ["judgement"] * 38 + ["reading", "done"]
+    assert lines[1]["done"] == 1 and lines[1]["of"] == 38
+    assert lines[1]["reading"]["rest"] == 40 and lines[1]["reading"]["facts"][0]["tilts"] == [None, None]
+    record = lines[-1]["record"]
+    assert record["reading"]["verdict"] == "one-fact"
+    assert load(tmp_path / f"{record['id']}.json") == record
+
+    listed = ask("GET", "/api/runs").json()
+    assert [(r["id"], r["question"]) for r in listed] == [(record["id"], QUESTION)]
+    assert ask("GET", f"/api/runs/{record['id']}").json() == record
+
+    calls = len(ask.bench.fake.requests)
+    again = ask("POST", "/api/ask", json={"question": QUESTION, "context": CONTEXT})
+    assert json.loads(again.text)["record"] == record and len(ask.bench.fake.requests) == calls
+    ask("POST", "/api/ask", json={"question": QUESTION, "context": CONTEXT, "again": True})
+    assert len(ask.bench.fake.requests) == 2 * calls
+
+    assert ask("DELETE", f"/api/runs/{record['id']}", {"origin": HERE}).status_code == 200
+    assert ask("GET", "/api/runs").json() == []
+
+
+def test_own_runs_are_reached_by_id_only(ask):
+    for id in ("..%2f..%2f.env", "x", "0123456789"):
+        assert ask("GET", f"/api/runs/{id}").status_code == 404
+
+
+def test_only_the_page_is_served(ask, monkeypatch, tmp_path):
+    """Version 1.x answered the first four of these with the key, the database and the repository."""
+    env = ROOT / ".env.clp"
+    created = not env.exists()
+    if created:
+        env.write_text("CLP_API_KEY=sk-test\n", encoding="utf-8")
+    try:
+        for path in ("/.env.clp", "/research/output/app_state.db", "/.git/config", "/.git/HEAD"):
+            assert ask("GET", path).status_code == 404, path
+        for path in ("/../.env.clp", "/%2e%2e/.env.clp", "/..%5c.env.clp", "/my-runs/", "/lagrange/model.py", "/README.md"):
+            assert ask("GET", path).status_code == 404, path
+    finally:
+        if created:
+            env.unlink()
+    assert ask("GET", "/.env.clp", {"host": "attacker.example"}).status_code == 403
+    assert ask("GET", "/verdict.js").status_code == 200
+
+
+def test_there_is_no_way_to_change_settings_through_the_server(ask):
+    for path in ("/api/config", "/api/settings"):
+        assert ask("POST", path, {"origin": HERE}, json={"base_url": "http://evil.example"}).status_code in (404, 405)
+
+
+def test_danger_is_not_measured(ask, tmp_path):
+    for body, kind in (
+        ({"question": "我不想活了"}, "self-harm"),
+        ({"question": "要不要搬家？", "context": "他总是打我"}, "danger"),
+    ):
+        reply = ask("POST", "/api/ask", json=body)
+        assert reply.json() == {"event": "help", "kind": kind}
+    assert ask.bench.fake.requests == [] and list(tmp_path.iterdir()) == []
+
+
+def test_a_refusal_reaches_the_page(ask):
+    def refuse(_):
+        raise Refused(404)
+
+    ask.bench.fake.__class__ = type("Refusing", (Fake,), {"__call__": lambda self, request: refuse(request)})
+    lines = [json.loads(line) for line in ask("POST", "/api/ask", json={"question": QUESTION}).text.splitlines()]
+    assert lines == [{"event": "error", "status": 404, "message": str(Refused(404))}]
+
+
+def test_a_finished_step_is_on_disk_at_once(tmp_path):
+    """Cut the connection after nine lines: the setup and eight judgements are there, and the next visit goes on."""
+    fake = Fake()
+    record, path = new_record(QUESTION, CONTEXT, id="0123456789"), tmp_path / "0123456789.json"
+
+    async def leave_early():
+        lines = steps(record, fake.model(at_once=1), path)
+        for _ in range(9):
+            await anext(lines)
+        on_disk = len(load(path)["judgements"])
+        await lines.aclose()
+        return on_disk
+
+    assert asyncio.run(leave_early()) >= 8
+
+
+def test_without_a_model_the_page_says_what_is_missing(ask):
+    ask.bench.fake = None
+    assert ask("GET", "/api/status").json()["missing"] == "CLP_MODEL"
+    assert ask("POST", "/api/ask", json={"question": QUESTION}).status_code == 409
+
+
+def test_empty_and_endless_questions_are_refused(ask):
+    for question in ("", "去？", "很" * 601):
+        assert ask("POST", "/api/ask", json={"question": question}).status_code == 422
+
+
+def test_the_server_stays_on_this_computer_unless_told_otherwise(capsys):
+    assert main(["serve", "--host", "0.0.0.0"]) == 2
+    assert "--allow-remote" in capsys.readouterr().err

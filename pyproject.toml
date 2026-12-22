@@ -1,23 +1,27 @@
 [project]
 name = "cognitive-lagrange-point"
 version = "2.0.0"
-description = "Dual-engine AI decision breakthrough & Cognitive Lagrange Point simulator"
+description = "Push a hard choice and watch whether it crosses the line"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
+pythonpath = [".", "tests"]
 
 [tool.ruff]
 target-version = "py311"
-line-length = 120
-exclude = ["dist", "node_modules", "research/output"]
+line-length = 128
+extend-exclude = ["classic"]
 
 [tool.ruff.lint]
-select = ["E", "F", "B", "ISC"]
-ignore = ["E501"]
+select = ["E", "F", "B", "I", "UP", "SIM", "ISC", "RUF"]
+ignore = [
+  "RUF001", # full-width punctuation belongs in Chinese text
+  "RUF002",
+  "RUF003",
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/pipeline_recheck_guard.py" = ["E402"]
+"lagrange/prompts.py" = ["E501"] # sentences, not code

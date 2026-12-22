@@ -1,0 +1,145 @@
+"""The recorded runs in web/runs, their format, their English twins and the index made from them."""
+
+import asyncio
+import copy
+import json
+
+import pytest
+from fake import CONTEXT, QUESTION, Fake
+from jsonschema import Draft202012Validator
+
+from lagrange import catalogue, prompts
+from lagrange.engine import measure, new_record
+from lagrange.model import ROOT
+from lagrange.records import finished, load, problems, save
+from lagrange.verdict import ORDER
+
+SCHEMA = json.loads((ROOT / "schema" / "record.schema.json").read_text(encoding="utf-8"))
+SHIPPED = sorted(p for p in catalogue.RUNS.rglob("*.json") if p.name != "index.json")
+
+
+def errors(record: dict) -> list[str]:
+    return [f"{e.json_path}: {e.message}" for e in Draft202012Validator(SCHEMA).iter_errors(record)]
+
+
+@pytest.fixture
+def record() -> dict:
+    return asyncio.run(measure(new_record(QUESTION, CONTEXT, id="sea"), Fake({"fact-1-b": -60}).model()))
+
+
+def test_a_run_fits_the_schema(record):
+    assert errors(record) == []
+    lost = asyncio.run(measure(new_record(QUESTION), Fake(wrong={"rest": ["?"] * 10}).model()))
+    assert [lost["reading"][name] for name in ("rest", "verdict", "missing")] == [None, None, 5]
+    assert errors(lost) == []
+
+
+def test_the_schema_knows_the_same_names_as_the_code():
+    assert set(SCHEMA["$defs"]["verdict"]["enum"]) == set(ORDER["facts"]) == set(ORDER["conditions"])
+    for lang in ("zh", "en"):
+        assert set(prompts.NAMES[lang]) == set(prompts.MEANING[lang]) == set(ORDER["facts"])
+
+
+def test_verify_notices_any_change(record):
+    assert problems(record) == []
+    for change in (
+        lambda r: r["reading"].update(rest=41),
+        lambda r: r["reading"].update(verdict="settled"),
+        lambda r: r["judgements"][7].update(tilt=-100),
+        lambda r: r["judgements"][7].update(tilt=45),
+        lambda r: r["judgements"].pop(),
+        lambda r: [r["judgements"].pop() for _ in range(2)],
+        lambda r: r["judgements"].append({"push": "fact-9-a", "tilt": 0, "reason": ""}),
+    ):
+        changed = copy.deepcopy(record)
+        change(changed)
+        assert problems(changed), "a changed record passed"
+
+
+def test_saving_is_all_or_nothing(record, tmp_path):
+    path = tmp_path / "deep" / "sea.json"
+    save(record, path)
+    assert load(path) == record and [p.name for p in path.parent.iterdir()] == ["sea.json"]
+    path.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load(path)
+
+
+@pytest.mark.parametrize("path", SHIPPED, ids=lambda p: p.relative_to(catalogue.RUNS).as_posix())
+def test_shipped_runs_hold_up(path):
+    record = load(path)
+    assert errors(record) == [] and problems(record) == []
+    assert record["id"] == path.stem
+
+
+def test_shipped_index_is_current():
+    index = json.loads((catalogue.RUNS / "index.json").read_text(encoding="utf-8"))
+    assert index == json.loads(json.dumps(catalogue.index())), "run: python -m lagrange index"
+
+
+def test_twins_and_second_runs_belong_to_their_originals():
+    for path in SHIPPED:
+        original = catalogue.RUNS / path.name
+        if path.parent == catalogue.TWINS:
+            assert load(path)["lang"] == "en" and catalogue.same_run(load(path), load(original))
+        if path.parent == catalogue.SECOND:
+            one, other = load(original), load(path)
+            assert one["made"]["model"] != other["made"]["model"]
+            assert all(one[name] == other[name] for name in ("question", "choices", "facts", "wordings"))
+
+
+def test_the_catalogue_is_complete_in_both_languages():
+    whole = catalogue.catalogue()
+    assert len(whole["questions"]) == 24 == len({q["id"] for q in whole["questions"]})
+    for q in whole["questions"]:
+        assert q["group"] in {g["id"] for g in whole["groups"]}
+        assert all(q[lang][name] for lang in ("zh", "en") for name in ("title", "question"))
+        assert prompts.language_of(q["en"]["question"] + q["en"]["title"] + q["en"]["context"]) == "en"
+
+
+def test_running_the_catalogue_twice_asks_nothing_twice(tmp_path, monkeypatch):
+    first, lines = Fake(wrong={"belief-1": ["?", "?"]}), []
+    ids = ["trolley", "old-dog"]
+    assert asyncio.run(catalogue.run(first.model(), tmp_path, None, ids, lines.append)) != []
+    again = Fake()
+    assert asyncio.run(catalogue.run(again.model(), tmp_path, None, ids, lines.append)) == []
+    assert len(again.requests) == 2, "the lost judgement and the words that depend on it"
+    third = Fake()
+    assert asyncio.run(catalogue.run(third.model(), tmp_path, None, ids, lines.append)) == []
+    assert third.requests == []
+
+    other = Fake({"rest": -50}).model()
+    other.name = "second"
+    asyncio.run(catalogue.run(other, tmp_path / "second", tmp_path, ids, lines.append))
+    one, two = load(tmp_path / "trolley.json"), load(tmp_path / "second" / "trolley.json")
+    assert one["kind"] == two["kind"] == "conditions" and one["facts"] == two["facts"]
+    assert finished(two) and two["reading"]["rest"] == -50
+
+
+def test_an_english_twin_changes_texts_only(record):
+    calls = []
+
+    def answer(request):
+        import httpx
+
+        body = json.loads(request.content)["messages"][1]["content"]
+        calls.append(body)
+        count = int(body.rsplit("from 1 to ", 1)[1].split(".")[0])
+        texts = {str(i): f"text {i}" for i in range(1, count + 1)}
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(texts)}}]})
+
+    fake = Fake()
+    fake.__class__ = type("Translator", (Fake,), {"__call__": lambda self, request: answer(request)})
+    english = asyncio.run(catalogue.twin(record, {"question": "Move to the sea?", "context": ""}, fake.model()))
+    assert catalogue.same_run(english, record) and problems(english) == [] and errors(english) == []
+    assert prompts.language_of(json.dumps(english, ensure_ascii=False)) == "en"
+
+
+def test_the_map_puts_a_question_past_the_line_exactly_when_the_verdict_says_so(record):
+    carried, split = catalogue.place(record["reading"])
+    assert carried == 60 and split == -40
+    for entry in catalogue.index()["questions"]:
+        r = entry["reading"]
+        carried, split = entry["place"]
+        assert (carried >= 10 and carried > r["wobble"]) == any(any(f["crosses"]) for f in r["facts"])
+        assert (split >= 10 and split > r["wobble"]) == ("beliefs" in [r["verdict"], *r["also"]])
