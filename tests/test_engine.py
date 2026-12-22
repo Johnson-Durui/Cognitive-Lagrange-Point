@@ -88,6 +88,9 @@ def test_quotes_are_set_as_printers_set_them():
     assert tidy(' 他说"不想去"，具体"不想"的是什么？ ') == "他说“不想去”，具体“不想”的是什么？"
     assert tidy("""It's "the girls' room", isn't it?""") == "It’s “the girls' room”, isn’t it?"
     assert tidy('6" wide') == '6" wide' and tidy(None) == ""
+    assert tidy("他不想去,先请人上门;不行再说,好吗?") == "他不想去，先请人上门；不行再说，好吗？"
+    assert tidy('月租 5,200 元,3:30 看房, 他说"行",就定了') == "月租 5,200 元，3:30 看房，他说“行”，就定了"
+    assert tidy("“Yes”, he said: 5,200 a month, wait!") == "“Yes”, he said: 5,200 a month, wait!"
 
 
 def test_twice_broken_counts_as_missing_and_is_tried_again_on_resume():

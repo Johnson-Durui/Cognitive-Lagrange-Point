@@ -124,9 +124,11 @@ async def measure(record: dict, model: Model, tell: Callable[[str, dict], None] 
 
 
 def tidy(text: object) -> str:
-    """The text without space around it, and with quotes as printers set them."""
+    """The text without space around it, with quotes and Chinese stops as printers set them."""
     text = re.sub(r'"([^"]*)"', r"“\1”", str(text or "").strip())
-    return re.sub(r"(?<=\w)'(?=\w)", "’", text)
+    text = re.sub(r"(?<=\w)'(?=\w)", "’", text)
+    beside = r"(?<=[\u4e00-\u9fff])[,;:?!] ?|[,;:?!] ?(?=[\u4e00-\u9fff])"
+    return re.sub(beside, lambda stop: chr(ord(stop[0][0]) + 0xFEE0), text)
 
 
 def check_judgement(answer: dict) -> dict:
