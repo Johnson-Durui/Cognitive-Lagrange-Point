@@ -1,17 +1,19 @@
 """The local server: who may talk to it, and measuring a question of one's own through it."""
 
 import asyncio
+import itertools
 import json
+import os
 
 import httpx
 import pytest
 from fake import CONTEXT, QUESTION, Fake
 
-from lagrange import ROOT
+from lagrange import ROOT, records
 from lagrange.__main__ import main
 from lagrange.engine import new_record
 from lagrange.model import NotConfigured, Refused
-from lagrange.records import load
+from lagrange.records import keeper, load
 from lagrange.serve import Guard, create_app, is_address, steps
 
 HERE = "http://127.0.0.1:4173"
@@ -174,7 +176,7 @@ def test_a_refusal_reaches_the_page(ask):
 
     ask.bench.fake.__class__ = type("Refusing", (Fake,), {"__call__": lambda self, request: refuse(request)})
     lines = [json.loads(line) for line in ask("POST", "/api/ask", json={"question": QUESTION}).text.splitlines()]
-    assert lines == [{"event": "error", "status": 404, "message": str(Refused(404))}]
+    assert lines == [{"event": "failed", "status": 404, "message": str(Refused(404))}]
 
 
 def test_a_dead_endpoint_reaches_the_page_as_a_failure_in_its_own_words(ask):
@@ -187,25 +189,96 @@ def test_a_dead_endpoint_reaches_the_page_as_a_failure_in_its_own_words(ask):
 
     fake.__class__ = type("Dying", (Fake,), {"__call__": dies})
     lines = [json.loads(line) for line in ask("POST", "/api/ask", json={"question": QUESTION}).text.splitlines()]
-    assert lines[-1]["event"] == "error" and "the model has gone home" in lines[-1]["message"]
+    assert lines[-1]["event"] == "failed" and "the model has gone home" in lines[-1]["message"]
     assert "done" not in {line["event"] for line in lines}
     assert [run["reading"] for run in ask("GET", "/api/runs").json()] == [None]
 
 
 def test_a_finished_step_is_on_disk_at_once(tmp_path):
-    """Cut the connection after nine lines: the setup and eight judgements are there, and the next visit goes on."""
+    """Cut the connection after nine lines: eight judgements are there, and nothing more is asked of the model."""
     fake = Fake()
     record, path = new_record(QUESTION, CONTEXT, id="0123456789"), tmp_path / "0123456789.json"
 
     async def leave_early():
-        lines = steps(record, fake.model(at_once=1), path)
+        lines = steps(record, fake.model(at_once=1), keeper(path, path))
         for _ in range(9):
             await anext(lines)
         on_disk = len(load(path)["judgements"])
         await lines.aclose()
+        await asyncio.sleep(0)
+        asked = len(fake.requests)
+        await asyncio.sleep(0.1)
+        assert len(fake.requests) == asked < 40, "it still measures for a page that was closed"
         return on_disk
 
     assert asyncio.run(leave_early()) >= 8
+
+
+def last_line(reply):
+    return json.loads(reply.text.splitlines()[-1])
+
+
+def dying(self, request):
+    if len(self.requests) >= 1 + 12:
+        return httpx.Response(503, text="the model has gone home")
+    return Fake.__call__(self, request)
+
+
+@pytest.mark.parametrize("other", [{"again": True}, {"kind": "conditions"}])
+def test_a_finished_record_stays_until_the_new_one_is_finished_too(ask, tmp_path, other):
+    first = last_line(ask("POST", "/api/ask", json={"question": QUESTION}))["record"]
+    working, ask.bench.fake = ask.bench.fake, type("Dying", (Fake,), {"__call__": dying})()
+    assert last_line(ask("POST", "/api/ask", json={"question": QUESTION} | other))["event"] == "failed"
+    assert ask("GET", f"/api/runs/{first['id']}").json() == first
+    assert [run["reading"]["verdict"] for run in ask("GET", "/api/runs").json()] == ["one-fact"]
+
+    ask.bench.fake = working  # the same request carries on with the 12 judgements that are there
+    working.requests.clear()
+    working.tilts = {}
+    second = last_line(ask("POST", "/api/ask", json={"question": QUESTION} | other))["record"]
+    assert len(working.requests) == 40 - 1 - 12
+    assert second["reading"]["verdict"] != first["reading"]["verdict"]
+    assert ask("GET", f"/api/runs/{first['id']}").json() == second
+    assert [path.name for path in tmp_path.iterdir()] == [f"{first['id']}.json"]
+
+
+def test_a_file_held_by_another_program_does_not_end_a_run(ask, monkeypatch):
+    """A virus scanner may hold a file for a moment. Only when it never lets go, the run ends, with a sentence."""
+    replace, held = os.replace, itertools.count()
+
+    def sometimes(*paths):
+        if next(held) % 5 == 0:
+            raise PermissionError(13, "access denied")
+        replace(*paths)
+
+    monkeypatch.setattr(os, "replace", sometimes)
+    assert last_line(ask("POST", "/api/ask", json={"question": QUESTION}))["event"] == "done"
+
+    monkeypatch.setattr(records, "PATIENCE", 0.02)
+    monkeypatch.setattr(os, "replace", lambda *_: (_ for _ in ()).throw(PermissionError(13, "access denied")))
+    end = last_line(ask("POST", "/api/ask", json={"question": "这个能不能存下来？"}))
+    assert end["event"] == "failed" and "could not be written, access denied" in end["message"]
+
+
+def test_whatever_happens_the_last_line_says_that_it_is_over(ask, monkeypatch, capsys):
+    monkeypatch.setattr("lagrange.serve.measure", lambda *_: 1 / 0)
+    end = last_line(ask("POST", "/api/ask", json={"question": QUESTION}))
+    assert end["event"] == "failed" and "ZeroDivisionError" in end["message"]
+    assert "Traceback" in capsys.readouterr().err
+
+
+def test_other_files_in_the_folder_disturb_nobody(ask, tmp_path):
+    record = last_line(ask("POST", "/api/ask", json={"question": QUESTION}))["record"]
+    whole = (tmp_path / f"{record['id']}.json").read_text("utf-8")
+    for name, content in {
+        "notes.json": "{}",
+        "sea.json": whole,
+        "0123456789.json": "{}",
+        "aaaaaaaaaa.json": "not JSON",
+    }.items():
+        (tmp_path / name).write_text(content, encoding="utf-8")
+    (tmp_path / "bbbbbbbbbb.json").write_text('{"format": "lagrange/1"}', encoding="utf-8")
+    assert [run["id"] for run in ask("GET", "/api/runs").json()] == [record["id"]]
 
 
 def test_without_a_model_the_page_says_what_is_missing(ask):
@@ -215,7 +288,7 @@ def test_without_a_model_the_page_says_what_is_missing(ask):
 
 
 def test_empty_and_endless_questions_are_refused(ask):
-    for question in ("", "去？", "很" * 601):
+    for question in ("", "去？", "去？      ", " " * 9, "很" * 601):
         assert ask("POST", "/api/ask", json={"question": question}).status_code == 422
 
 

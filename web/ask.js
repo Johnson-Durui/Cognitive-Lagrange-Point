@@ -7,6 +7,8 @@ import { ticksOf } from "./record.js";
 import { Stage } from "./stage.js";
 
 const CODE = "https://github.com/Johnson-Durui/Cognitive-Lagrange-Point";
+const SHORTEST = 4; // characters in a question, as in lagrange/serve.py
+const ENDS = ["help", "done", "failed"];
 
 /** The part of the first screen. status is null on the public page. start(question) begins to measure. */
 export function askPart({ t, status, start }) {
@@ -23,7 +25,9 @@ export function askPart({ t, status, start }) {
   }
 
   function askForm() {
-    const question = h("textarea", { rows: 2, required: true, minlength: 4, maxlength: 600, placeholder: w.questionHint });
+    const check = () => question.setCustomValidity(question.value.trim().length < SHORTEST ? w.short : "");
+    const question = h("textarea", { rows: 2, required: true, maxlength: 600, placeholder: w.questionHint, oninput: check });
+    check();
     const context = h("textarea", { rows: 2, maxlength: 2000 });
     const submit = (event) => {
       event.preventDefault();
@@ -53,7 +57,9 @@ export function measureView({ t, lang, gate, body, done, leave, again }) {
   const calls = h("p", { class: "calls" }, button(w.stop, leave));
   const element = h("article", { class: "plate live" }, stage.element, h("section", { class: "panel" }, line, bar, reason, calls));
 
+  let over = false; // the last line of a run says how it ended
   function hear(event) {
+    over = ENDS.includes(event.event);
     if (event.event === "help") {
       const help = helpView(gate.helpFor(event.kind, lang), t.home, leave);
       element.replaceWith(help);
@@ -67,7 +73,7 @@ export function measureView({ t, lang, gate, body, done, leave, again }) {
       line.textContent = event.done < event.of ? w.done(event.done, event.of) : w.words;
       reason.textContent = event.judgement.reason;
     } else if (event.event === "done") done(event.record);
-    else if (event.event === "error") failed(event.message);
+    else if (event.event === "failed") failed(event.message);
   }
 
   function failed(message) {
@@ -80,13 +86,17 @@ export function measureView({ t, lang, gate, body, done, leave, again }) {
 
   (async () => {
     const reply = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: stop.signal });
-    if (!reply.ok) return failed((await reply.json().catch(() => null))?.detail ?? `HTTP ${reply.status}`);
+    if (!reply.ok) {
+      const { detail } = await reply.json().catch(() => ({}));
+      return failed(typeof detail === "string" ? detail : `HTTP ${reply.status}`);
+    }
     let text = "";
     for await (const piece of reply.body.pipeThrough(new TextDecoderStream())) {
       const lines = (text + piece).split("\n");
       text = lines.pop();
       for (const l of lines) if (l) hear(JSON.parse(l));
     }
+    if (!over) failed(w.cut);
   })().catch((problem) => stop.signal.aborted || failed(problem.message));
 
   return { element, destroy: () => { stop.abort(); stage.destroy(); } };

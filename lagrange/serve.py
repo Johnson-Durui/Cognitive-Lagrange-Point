@@ -6,24 +6,26 @@ import asyncio
 import ipaddress
 import json
 import re
-from collections.abc import AsyncIterator
+import traceback
+from collections.abc import AsyncIterator, Callable
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import ROOT, __version__
-from .engine import measure, new_record, plan
+from .engine import measure, plan
 from .gate import alarm
 from .model import Model, ModelError, NotConfigured, Refused, settings
-from .records import finished, load, own_id, pick_up, save
+from .records import NotSaved, begin, finished, keeper, load, own_id, patiently
 from .verdict import read
 
 PAGE = ROOT / "web"  # the only folder that is ever served
 OWN_RUNS = ROOT / "my-runs"  # private: listed in .gitignore
+ID = re.compile(r"[0-9a-f]{10}")
 
 
 class Guard:
@@ -73,10 +75,11 @@ def is_address(host: str) -> bool:
 
 
 class Question(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=4, max_length=600)
     context: str = Field(default="", max_length=2000)
     kind: Literal["", "facts", "conditions"] = ""  # empty: the setup call decides
-    again: bool = False  # measure afresh even if there is a finished run
+    again: bool = False  # measure afresh, or carry on doing so, even if there is a finished run
 
 
 class Bench:
@@ -101,7 +104,7 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
 
     def own(id: str) -> Path:
         path = runs / f"{id}.json"
-        if not re.fullmatch(r"[0-9a-f]{10}", id) or not path.exists():
+        if not ID.fullmatch(id) or not path.exists():
             raise HTTPException(404, "no such run")
         return path
 
@@ -114,12 +117,17 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
 
     @app.get("/api/runs")
     def list_runs() -> list[dict]:
-        records = [load(path) for path in sorted(runs.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)]
-        return [
-            {name: r[name] for name in ("id", "lang", "kind", "question", "context")}
-            | {"reading": r["reading"] if finished(r) else None}
-            for r in records
-        ]
+        found = []
+        for path in runs.glob("*.json"):
+            if not ID.fullmatch(path.stem):
+                continue  # not one of ours, or a second measurement that is not finished
+            try:
+                r, when = load(path), path.stat().st_mtime
+                entry = {name: r[name] for name in ("lang", "kind", "question", "context")}
+                found.append((when, {"id": path.stem, **entry, "reading": r["reading"] if finished(r) else None}))
+            except (OSError, ValueError, KeyError):
+                continue  # deleted a moment ago, or not a record
+        return [entry for _, entry in sorted(found, key=lambda pair: pair[0], reverse=True)]
 
     @app.get("/api/runs/{id}")
     def get_run(id: str) -> dict:
@@ -127,7 +135,9 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
 
     @app.delete("/api/runs/{id}")
     def delete_run(id: str) -> dict:
-        own(id).unlink()
+        path = own(id)
+        for file in (path, path.with_name(f"{id}.new.json")):
+            patiently(lambda file=file: file.unlink(missing_ok=True))
         return {"deleted": id}
 
     @app.post("/api/ask")
@@ -141,10 +151,6 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
         id = own_id(q.question, q.context)
         path = runs / f"{id}.json"
 
-        def record() -> dict:
-            old = None if q.again else pick_up(path, q.question, q.context, q.kind, model.name)
-            return old or new_record(q.question, q.context, kind=q.kind, id=id)
-
         async def answer() -> AsyncIterator[str]:
             if danger:
                 yield as_line({"event": "help", "kind": danger})
@@ -154,12 +160,16 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
                     break
                 await asyncio.sleep(0.1)
             else:
-                yield as_line({"event": "error", "status": 409, "message": "this question is being measured right now"})
+                yield as_line({"event": "failed", "status": 409, "message": "this question is being measured right now"})
                 return
             running.add(id)
             try:
-                async for line in steps(record(), model, path):
+                asked = {"kind": q.kind, "model": model.name, "again": q.again, "id": id}
+                record, meanwhile = begin(path, q.question, q.context, **asked)
+                async for line in steps(record, model, keeper(path, meanwhile)):
                     yield line
+            except Exception as problem:
+                yield as_line(failed(problem))
             finally:
                 running.discard(id)
 
@@ -179,11 +189,22 @@ def as_line(event: dict) -> str:
     return json.dumps(event, ensure_ascii=False) + "\n"
 
 
-async def steps(record: dict, model: Model, path: Path) -> AsyncIterator[str]:
+def failed(problem: Exception) -> dict:
+    """The last line of a run that did not get to its end: what happened, in one sentence."""
+    if isinstance(problem, (ModelError, NotSaved)):
+        message = str(problem)
+    else:
+        traceback.print_exception(problem)  # a fault of this program: all of it goes to the terminal
+        message = f"this program stopped at a {type(problem).__name__}, its terminal says where"
+    return {"event": "failed", "status": problem.status if isinstance(problem, Refused) else None, "message": message}
+
+
+async def steps(record: dict, model: Model, keep: Callable[[str, dict], None]) -> AsyncIterator[str]:
+    """Measure, and report every step. The last line is always "done" or "failed"."""
     lines: asyncio.Queue[dict | None] = asyncio.Queue()
 
     def tell(event: str, record: dict) -> None:
-        save(record, path)  # a finished step is on disk before anybody hears of it
+        keep(event, record)  # a finished step is on disk before anybody hears of it
         line = {"event": event, "record": record}
         if event == "judgement":
             line = {"event": event, "judgement": record["judgements"][-1], "reading": read(record)}
@@ -198,9 +219,8 @@ async def steps(record: dict, model: Model, path: Path) -> AsyncIterator[str]:
                 if record["choices"]:
                     tell("setup", record)  # carrying on: show what is already there
                 await measure(record, model, tell)
-        except ModelError as problem:
-            status = problem.status if isinstance(problem, Refused) else None
-            lines.put_nowait({"event": "error", "status": status, "message": str(problem)})
+        except Exception as problem:
+            lines.put_nowait(failed(problem))
         finally:
             lines.put_nowait(None)
 

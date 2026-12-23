@@ -15,14 +15,15 @@ from __future__ import annotations
 import argparse
 import asyncio
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from . import catalogue
-from .engine import measure, new_record, plan
+from .engine import measure, plan
 from .gate import alarm, help_for
 from .model import Model, ModelError, NotConfigured
 from .prompts import language_of
-from .records import load, own_id, pick_up, problems, save
+from .records import NotSaved, begin, keeper, load, own_id, pick_up, problems
 from .serve import OWN_RUNS, Bench, serve
 from .terminal import draw
 
@@ -40,12 +41,18 @@ SETUP = """No model is set up yet ({missing}).
 NOT_FINISHED = "Not finished. What was measured is saved, and the same command carries on from there."
 
 
+def positive(text: str) -> int:
+    if not text.isdigit() or int(text) < 1:
+        raise argparse.ArgumentTypeError("at least 1")
+    return int(text)
+
+
 def read(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="python -m lagrange")
     model = argparse.ArgumentParser(add_help=False)
     model.add_argument("--base-url", default="", help="instead of CLP_BASE_URL")
     model.add_argument("--model", default="", help="instead of CLP_MODEL")
-    model.add_argument("--at-once", type=int, default=10, help="requests in flight at the same time (default 10)")
+    model.add_argument("--at-once", type=positive, default=10, help="requests in flight at the same time (default 10)")
     model.add_argument("--timeout", type=float, help="seconds one request may take (CLP_TIMEOUT_SECONDS, or 240)")
     commands = parser.add_subparsers(dest="command")
 
@@ -88,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         return globals()[f"do_{args.command}"](args)
     except NotConfigured as problem:
         print(SETUP.format(missing=problem), file=sys.stderr)
-    except ModelError as problem:
+    except (ModelError, NotSaved) as problem:
         print(f"\n  {problem}\n\n  {NOT_FINISHED}", file=sys.stderr)
     except (OSError, ValueError) as problem:
         print(problem, file=sys.stderr)
@@ -108,12 +115,11 @@ def do_ask(args: argparse.Namespace) -> int:
         return 2
     id = own_id(args.question, args.context)
     path = args.save or OWN_RUNS / f"{id}.json"
-    asked = (args.question, args.context, args.kind)
-    record = pick_up(path, *asked)
+    record = pick_up(path, args.question, args.context, args.kind)  # a finished one needs no model
     if not record:
         model = the_model(args)
-        record = pick_up(path, *asked, model.name) or new_record(args.question, args.context, kind=args.kind, id=id)
-        record = asyncio.run(measure(record, model, progress(path)))
+        record, meanwhile = begin(path, args.question, args.context, kind=args.kind, model=model.name, id=id)
+        record = asyncio.run(measure(record, model, progress(keeper(path, meanwhile))))
         print("\r" + " " * 40 + "\r", end="", file=sys.stderr)
     print(draw(record))
     print(f"  {path}\n")
@@ -125,9 +131,9 @@ def say_help(help: dict) -> str:
     return "\n".join(["", f"  {help['title']}", f"  {help['text']}", "", *lines, "", f"  {help['again']}", ""])
 
 
-def progress(path: Path):
+def progress(keep: Callable[[str, dict], None]) -> Callable[[str, dict], None]:
     def tell(event: str, record: dict) -> None:
-        save(record, path)
+        keep(event, record)
         done, of = len(record["judgements"]), len(plan(record))
         print(f"\r  {done}/{of} ", end="", file=sys.stderr, flush=True)
 

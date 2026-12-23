@@ -111,11 +111,14 @@ class Model:
     def from_settings(cls, base_url: str = "", name: str = "", timeout: float | None = None, **options) -> Model:
         s = settings(base_url, name)
         missing = []
-        if not s["base_url"] or "your-openai-compatible-proxy.example" in s["base_url"]:
+        malformed = s["base_url"] and not re.match("https?://", s["base_url"])
+        if malformed:
+            missing.append("CLP_BASE_URL with http:// or https:// in front")
+        elif not s["base_url"] or "your-openai-compatible-proxy.example" in s["base_url"]:
             missing.append("CLP_BASE_URL")
         if not s["name"]:
             missing.append("CLP_MODEL")
-        if not s["key"] and not is_local(s["base_url"]):
+        if not s["key"] and not malformed and not is_local(s["base_url"]):
             missing.append("CLP_API_KEY")
         if missing:
             raise NotConfigured(", ".join(missing))

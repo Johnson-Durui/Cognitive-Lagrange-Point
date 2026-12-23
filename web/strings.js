@@ -117,12 +117,15 @@ export const STRINGS = {
       done: (done, of) => `${done} / ${of}`,
       words: "正在把结果说成人话",
       failed: "没有量完。",
+      cut: "和这台电脑上的程序断了联系，看看终端里它还在不在运行。",
+      short: "再多写几个字。",
       saved: "已经量过的都存着，接着量不会重来。",
       resume: "接着量",
     },
 
     file: { open: "打开一张存过的图", bad: "这个文件不是这里存出来的图。" },
     none: "没有这张图。", home: "回到开头",
+    unread: "这一页没能读出来，可能是网络断了。", retry: "再试一次",
     foot: {
       model: "这里的数字是语言模型的判断，不是关于你生活的事实。看病、打官司、动用一大笔钱之前，请问专业的人。",
       you: "这里的数字都是你自己放的，只留在这个浏览器里。看病、打官司、动用一大笔钱之前，请问专业的人。",
@@ -242,12 +245,15 @@ export const STRINGS = {
       done: (done, of) => `${done} of ${of}`,
       words: "Putting the result into plain words",
       failed: "Not finished.",
+      cut: "The program on this computer stopped answering. Is it still running in the terminal?",
+      short: "Please write a little more.",
       saved: "Everything measured so far is saved and will not be measured again.",
       resume: "Go on",
     },
 
     file: { open: "Open a saved plate", bad: "This file was not saved from here." },
     none: "There is no such plate.", home: "Back to the start",
+    unread: "This page could not be loaded. The connection may be down.", retry: "Try again",
     foot: {
       model: "These numbers are the judgements of a language model, not facts about your life. Before anything medical, legal or a large sum of money, ask a professional.",
       you: "These numbers are all your own, and they stay in this browser. Before anything medical, legal or a large sum of money, ask a professional.",

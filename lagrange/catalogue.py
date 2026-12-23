@@ -18,7 +18,7 @@ from statistics import median
 from . import ROOT, prompts
 from .engine import measure, new_record, tidy
 from .model import Model, ModelError, Refused, together
-from .records import finished, load, save
+from .records import NotSaved, finished, load, save
 from .verdict import ORDER, side
 
 QUESTIONS = ROOT / "catalogue" / "questions.json"
@@ -54,7 +54,7 @@ async def run(model: Model, out: Path, setup_from: Path | None, only: list[str],
             await measure(record, model, lambda _, so_far: save(so_far, path))
         except Refused:
             raise
-        except ModelError as problem:
+        except (ModelError, NotSaved) as problem:
             say(f"{q['id']:20} stopped: {problem}")
             return False
         reading = record["reading"]

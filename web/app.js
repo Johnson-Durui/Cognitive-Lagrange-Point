@@ -38,7 +38,8 @@ let loading = null;
 let opened = null; // a record from a file
 let body = null; // the question being measured
 
-const once = (load) => { let result; return () => (result ??= load()); };
+/** Load something once. What could not be loaded is not kept, so that the next try asks for it again. */
+const once = (load) => { let result; return () => (result ??= load().catch((problem) => { result = undefined; throw problem; })); };
 const index = once(() => json("runs/index.json"));
 const verdicts = once(() => json("verdicts.json"));
 const gate = once(async () => new Gate(await json("gate.json")));
@@ -48,8 +49,8 @@ const status = once(async () => ("served" in document.documentElement.dataset ? 
 const records = new Map();
 function recordOf({ id, twin }) {
   const path = lang === "en" && twin ? `runs/en/${id}.json` : `runs/${id}.json`;
-  if (!records.has(path)) records.set(path, json(path));
-  return records.get(path);
+  if (!records.has(path)) records.set(path, once(() => json(path)));
+  return records.get(path)();
 }
 
 const PARTS = ["", "all", "map", "ask"];
@@ -74,10 +75,10 @@ async function show() {
 /** Put a page on the screen, unless another one was asked for while this one was being made. */
 async function load(make) {
   const turn = ++asked;
-  const next = await make().catch(() => null);
+  const next = await make().catch((problem) => failed(problem, make));
   if (turn !== asked) return next?.destroy?.();
   view?.destroy?.();
-  view = next ?? nothing();
+  view = next;
   document.documentElement.lang = t().html;
   document.title = view.name ? `${view.name} · ${t().name}` : `${t().name} · ${t().line}`;
   document.body.className = make === start ? "first" : "";
@@ -124,8 +125,7 @@ async function open(page) {
   }
   if (page === "measure") {
     const asked = body;
-    body = { ...asked, again: false }; // from here on it is carried on, never begun again
-    const ends = { done: (r) => location.replace(`#run/${r.id}`), leave: () => (location.hash = "ask"), again: () => measure(body) };
+    const ends = { done: (r) => { body = null; location.replace(`#run/${r.id}`); }, leave: () => (location.hash = "ask"), again: () => measure(body) };
     return { ...measureView({ t: t(), lang, gate: await gate(), body: asked, ...ends }), name: asked.question };
   }
   if (page === "file") return make(opened, "file");
@@ -133,6 +133,7 @@ async function open(page) {
   const [name, id] = page.split("/");
   if (name === "mine") {
     const record = mine.find(id);
+    if (!record) return nothing();
     const changed = (day) => { record.made.ask_by = day || undefined; mine.put(record); };
     return make(record, page, { by: byWhen(record, t(), changed), remove: () => { mine.remove(id); location.hash = "all"; } });
   }
@@ -151,6 +152,7 @@ async function open(page) {
   }
   const { questions } = await index();
   const at = questions.findIndex((q) => q.id === page);
+  if (at < 0) return nothing();
   const { [at]: entry, [(at + 1) % questions.length]: after } = questions;
   return {
     ...make(await recordOf(entry), page, {
@@ -163,7 +165,16 @@ async function open(page) {
   };
 }
 
-const nothing = () => ({ element: h("section", { class: "none" }, h("h1", {}, t().none), h("p", {}, h("a", { href: "#" }, t().home))) });
+const empty = (title, ...ways) => ({ element: h("section", { class: "none" }, h("h1", {}, title), h("p", {}, ways)) });
+const homeward = () => h("a", { href: "#" }, t().home);
+const nothing = () => empty(t().none, homeward());
+
+/** Something did not load. That is not the same as something that does not exist, and it may work the next time. */
+function failed(problem, make) {
+  if (problem.status === 404) return nothing();
+  console.warn(problem);
+  return empty(t().unread, h("button", { type: "button", class: "button", onclick: () => (loading = load(make)) }, t().retry), homeward());
+}
 
 /** Open a plate that was saved as a file. It is checked like any other and stays on this computer. */
 async function openFile(file) {

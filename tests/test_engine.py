@@ -8,6 +8,7 @@ import pytest
 from fake import CONTEXT, QUESTION, SETUP, WORDS, Fake
 
 from lagrange import prompts
+from lagrange.__main__ import main
 from lagrange.engine import check_judgement, check_words, measure, new_record, number, plan, tidy
 from lagrange.model import REFUSALS, Model, ModelError, NotConfigured, Refused, parse, settings
 from lagrange.records import finished, problems
@@ -301,6 +302,29 @@ def test_what_is_missing_is_named(stored):
     with pytest.raises(NotConfigured, match=r"^CLP_API_KEY$"):
         Model.from_settings()
     assert Model.from_settings("http://127.0.0.1:11434/v1").name == "m"  # a local model needs no key
+    with pytest.raises(NotConfigured, match=r"^CLP_BASE_URL with http:// or https:// in front$"):
+        Model.from_settings("localhost:11434/v1")
+
+
+def test_a_local_model_is_never_reached_through_a_proxy(monkeypatch):
+    async def go():
+        async def answer(reader, writer):
+            await reader.readuntil(b"\r\n\r\n")
+            body = json.dumps({"choices": [{"message": {"content": '{"tilt": 10}'}}]}).encode()
+            writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % len(body) + body)
+            await writer.drain()
+            writer.close()
+
+        async with await asyncio.start_server(answer, "127.0.0.1", 0) as server:
+            port = server.sockets[0].getsockname()[1]
+            model = Model(f"http://127.0.0.1:{port}/v1", "m", pause=0, timeout=5)
+            return await model.ask([{"role": "user", "content": "?"}], lambda answer: answer)
+
+    for name in ("HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
+        monkeypatch.setenv(name, "http://127.0.0.1:1")  # nobody there
+    for name in ("NO_PROXY", "no_proxy"):
+        monkeypatch.delenv(name, raising=False)
+    assert asyncio.run(go()) == {"tilt": 10}
 
 
 def test_the_configured_model_is_the_one_that_is_called(stored):
@@ -342,3 +366,11 @@ def test_conditions_and_english():
 
 def test_errors_are_one_family():
     assert issubclass(Refused, ModelError) and issubclass(NotConfigured, ModelError)
+
+
+@pytest.mark.parametrize("number", ["0", "-3", "ten"])
+def test_no_requests_at_all_is_not_a_number_to_choose(number, capsys):
+    """With 0 every request would wait for ever."""
+    with pytest.raises(SystemExit):
+        main(["catalogue", "--at-once", number])
+    assert "at least 1" in capsys.readouterr().err

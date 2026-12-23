@@ -29,6 +29,6 @@ export const whole = (text) => text.split(/(\w+(?:-\w+)+[^\w\s]?)/).map((part, i
 
 export async function json(path) {
   const reply = await fetch(path);
-  if (!reply.ok) throw new Error(`${path}: ${reply.status}`);
+  if (!reply.ok) throw Object.assign(new Error(`${path}: ${reply.status}`), { status: reply.status });
   return reply.json();
 }
