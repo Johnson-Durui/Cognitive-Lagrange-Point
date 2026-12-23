@@ -1,6 +1,6 @@
 // One question on one plate: the instrument, the verdict, and every push as a row beneath.
 
-import { h, phrases } from "./dom.js";
+import { h, phrases, whole } from "./dom.js";
 import { calendarDay, imprint, placeOf, saveFile, sentence, ticksOf, toMarkdown, verdictOf } from "./record.js";
 import { factRow, reading, reasons, singleRow } from "./sheet.js";
 import { Stage } from "./stage.js";
@@ -163,9 +163,9 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
     return h(
       "footer",
       { class: "imprint" },
-      extra.second && h("p", {}, secondOpinion(extra.second)),
+      extra.second && h("p", {}, whole(secondOpinion(extra.second))),
       missing ? h("p", {}, t.plate.gaps(missing)) : null,
-      h("p", {}, imprint(record, t), " ", t.plate.made2),
+      h("p", {}, whole(imprint(record, t)), " ", t.plate.made2),
       extra.note && h("p", {}, extra.note),
       h(
         "p",

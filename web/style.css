@@ -81,6 +81,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   -webkit-box-decoration-break: clone;
   padding: 0.13em 0.45em;
 }
+.whole { display: inline-block; }
 :is(h1, .context, .motto, .choice) .phrase { max-width: calc(100% - 0.9em); }
 
 .choice { position: absolute; width: min(280px, 27cqw); bottom: calc(100% - var(--axis) + 34px); translate: -50%; font-size: 20px; line-height: 1.4; text-align: center; text-wrap: balance; }
@@ -153,7 +154,8 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .mark.red { border-color: var(--red); }
 .mark.on { background: var(--line); scale: 1.18; }
 .mark.red.on { background: var(--red); }
-.row .bar { top: 40px; }
+.row .bar { top: 40px; z-index: 0; }
+.row .mark { z-index: 1; } /* over the dashed ring of the resting place */
 .row .bar::after { content: ""; position: absolute; left: calc(50% + 50% * var(--rest)); top: 0; width: 13px; height: 13px; border: 1.5px dashed var(--line); border-radius: 50%; background: var(--paper); translate: -50% -50%; }
 
 /* the reading stands above its mark, its words beneath it, and neither ever on top of the other's */
@@ -162,8 +164,8 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .answer.right { margin-left: clamp(var(--edge) + var(--gap) + var(--wide), max(var(--to) - var(--wide) / 2, var(--mid) + var(--gap) / 2), 100cqw - var(--edge) - var(--wide)); }
 .answer .says { padding: 9px 14px; border: 1px solid var(--line); background: var(--paper); line-height: 1.5; text-wrap: pretty; transition: background 0.15s, color 0.15s; }
 .answer b { position: absolute; top: 0; font-size: 26px; line-height: 1; translate: -50%; }
-.answer.left b { left: min(var(--from), var(--mid) - 0.8em); }
-.answer.right b { left: max(var(--to), var(--mid) + 0.8em); }
+.answer.left b { left: min(var(--from), var(--mid) - 0.95em); }
+.answer.right b { left: max(var(--to), var(--mid) + 0.95em); }
 .answer.red b { color: var(--red); }
 .answer:hover .says { background: color-mix(in srgb, var(--line) 9%, var(--paper)); }
 .answer[aria-pressed="true"] .says { background: var(--line); color: var(--paper); }
@@ -173,7 +175,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .tag { padding-bottom: 6px; text-align: center; font-size: 16px; font-weight: 700; }
 .tag > span { background: var(--line); color: var(--paper); padding: 0.3em 0.8em 0.14em; }
 .fact.first h3 { font-size: 27px; }
-.how, .by { max-width: 800px; margin: 0 auto; padding: 12px 20px 0; text-align: center; }
+.how, .by { max-width: 800px; margin: 0 auto; padding: 12px 20px 0; text-align: center; text-wrap: balance; }
 .by input { width: auto; padding: 5px 10px; margin: 0 6px; }
 .by button { text-decoration: underline; text-underline-offset: 0.25em; }
 
@@ -243,7 +245,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
 .list { padding-bottom: 60px; }
 .list h3 { margin: 26px 0 4px; padding: 0 28px; font-size: 19px; font-weight: 700; }
-.entry { position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 28px; text-decoration: none; }
+.entry { --unit: min(27.5cqw, 520px); /* shorter than the ruler: the names stand on the left */ position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 28px; text-decoration: none; }
 .entry .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .entry .name i { display: inline-block; width: 1.9em; color: var(--soft); }
 .entry .says { margin-left: 16px; font-size: 15.5px; color: var(--soft); white-space: nowrap; }
@@ -335,7 +337,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
 @container (max-width: 1120px) {
   /* the title of a question no longer fits beside its row, so it goes above it */
-  .entry { height: 64px; align-items: start; padding-top: 6px; }
+  .entry { --unit: 36cqw; height: 64px; align-items: start; padding-top: 6px; }
   .entry .bar { top: auto; bottom: 14px; }
   .entry .name, .entry .says { background: var(--paper); padding: 0 5px; }
 }
@@ -399,6 +401,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   .prices { padding-top: 40px; }
   .prices > div { padding: 0 16px; }
   .prices h3 { font-size: 18px; }
+  .prices > div .phrase:not(:only-child) { display: inline; } /* the columns are too narrow for a line to each clause */
 
   .example { padding: 8px 0 18px; }
   .between { padding: 26px 0; }
@@ -408,7 +411,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   .idea { padding: 6px 20px; font-size: 17.5px; }
   .list h3 { padding: 0 18px; }
   /* a long name and a long verdict take two lines each */
-  .entry { height: auto; min-height: 64px; padding: 6px 13px 32px; line-height: 1.35; }
+  .entry { --unit: 40cqw; height: auto; min-height: 64px; padding: 6px 13px 32px; line-height: 1.35; }
   .entry .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; padding-left: calc(1.9em + 5px); text-indent: -1.9em; text-wrap: pretty; white-space: normal; }
   .entry .name i { text-indent: 0; }
   .entry .says { flex: 1 0 8.4em; text-align: right; text-wrap: balance; white-space: normal; }

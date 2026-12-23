@@ -92,6 +92,32 @@ export async function inView(page, selector) {
   return (await page.locator(selector).count()) > 0;
 }
 
+/** Everything on the page that is written over something else, or squeezed into a column. */
+export const clashes = (page) =>
+  page.evaluate(() => {
+    const found = [];
+    const box = (node) => {
+      if (!node.firstChild || node.matches(".says")) return node.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect(); // only the words, not the room around them
+    };
+    const apart = (part, upper, lower) => {
+      const [these, those] = [upper, lower].map((names) => [...part.querySelectorAll(names)].map((node) => [node, box(node)]));
+      for (const [one, a] of these) {
+        for (const [other, b] of those) {
+          const meet = a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+          if (one !== other && meet) found.push(`${one.textContent || one.className} / ${other.textContent || other.className}`);
+        }
+      }
+    };
+    for (const face of document.querySelectorAll(".face.large")) apart(face, ".choice > span", ".title h1 .phrase, .title .context .phrase, .cursor b, .choice > span");
+    for (const row of document.querySelectorAll(".row")) apart(row, ".answer b, .answer .says", ".answer b, .answer .says, .mark");
+    for (const entry of document.querySelectorAll(".entry")) apart(entry, ".name, .says", ".name, .says, .cut, .home");
+    for (const words of document.querySelectorAll(".answer .says")) if (box(words).height > 190) found.push(`a column: ${words.textContent}`);
+    return found;
+  });
+
 export const wider = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 export const number = (page) => page.locator(".face.large .cursor b").textContent();
 

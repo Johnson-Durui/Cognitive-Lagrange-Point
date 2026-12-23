@@ -24,6 +24,9 @@ export function phrases(text) {
   });
 }
 
+/** Names and dates with hyphens in them, each kept on one line with the stop that follows. */
+export const whole = (text) => text.split(/(\w+(?:-\w+)+[^\w\s]?)/).map((part, i) => (i % 2 ? h("span", { class: "whole" }, part) : part));
+
 export async function json(path) {
   const reply = await fetch(path);
   if (!reply.ok) throw new Error(`${path}: ${reply.status}`);

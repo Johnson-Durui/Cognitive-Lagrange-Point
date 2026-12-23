@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { read } from "../../web/verdict.js";
-import { DESKTOP, LAPTOP, PHONE, inView, number, pushOwn, stand, wider } from "./stand.mjs";
+import { DESKTOP, LAPTOP, PHONE, clashes, inView, number, pushOwn, stand, wider } from "./stand.mjs";
 
 let at;
 before(async () => (at = await stand()));
@@ -44,6 +44,22 @@ test("the public page asks for nothing that is not there", async () => {
   assert.ok(asked.some((path) => path.endsWith("/runs/index.json")), "the requests are seen");
   assert.deepEqual(asked.filter((path) => path.includes("/api/")), []);
   await page.close_(); // fails on every answer of 400 or more, too
+});
+
+test("nothing is written over anything else, in any question", async () => {
+  for (const screen of [DESKTOP, { viewport: { width: 1130, height: 800 } }, PHONE]) {
+    for (const lang of ["zh", "en"]) {
+      const page = await at.open(`${at.public}?lang=${lang}`, screen);
+      assert.equal(await page.locator(".entry").count(), run("index").questions.length);
+      assert.deepEqual(await clashes(page), []);
+      for (const { id } of run("index").questions) {
+        await page.goto(`${at.public}?lang=${lang}#${id}`);
+        await page.waitForSelector(".plate .verdict");
+        assert.deepEqual(await clashes(page), [], id);
+      }
+      await page.close_();
+    }
+  }
 });
 
 test("no page is wider than the window", async () => {

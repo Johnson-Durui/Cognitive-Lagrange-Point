@@ -60,7 +60,7 @@ function listOf(index, t, lang, verdicts, own) {
   return h(
     "section",
     { class: "sheet list", id: "all" },
-    h("h2", {}, t.list.title(index.questions.length, index.questions.filter(turned).length)),
+    h("h2", {}, phrases(t.list.title(index.questions.length, index.questions.filter(turned).length))),
     h("p", { class: "note" }, phrases(t.list.how)),
     own.length ? [h("h3", {}, t.list.own), own.map((r) => entry({ ...r, number: "" }, verdicts, t, lang))] : null,
     index.groups.map((group) => {
