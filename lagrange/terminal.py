@@ -144,7 +144,8 @@ def draw(record: dict, columns: int = 0, colour: bool | None = None) -> str:
                 prose(f"{answer} → {record['choices'][tilt > 0]} {abs(tilt):g}")
     if record["words"]:
         out.append("")
-        prose(record["words"]["headline"] + (" " if lang == "en" else "") + record["words"]["why"])
+        prose(record["words"]["headline"])
+        prose(record["words"]["why"])
         for choice, price in zip(record["choices"], record["words"]["prices"], strict=True):
             prose(f"{choice}{'。' if lang == 'zh' else '. '}{t['price']}{price}")
     if reading["missing"]:

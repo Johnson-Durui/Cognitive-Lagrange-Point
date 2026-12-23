@@ -60,6 +60,9 @@ export const ticksOf = ({ facts, beliefs, wordings }) => [
   ...facts.flatMap((f) => f.tilts.map((tilt, k) => [tilt, f.crosses[k], true])),
 ];
 
+/** Models like to leave the full stop off a headline. */
+export const sentence = (text) => (/[。？！.?!][”’」]?$/.test(text) ? text : text + (/[\u4e00-\u9fff]/.test(text) ? "。" : "."));
+
 /** The record as Markdown, for a note or a message to somebody. */
 export function toMarkdown(record, verdicts, t, lang) {
   const { reading, choices } = record;
@@ -67,7 +70,7 @@ export function toMarkdown(record, verdicts, t, lang) {
   const verdict = verdictOf(record, verdicts, lang);
   const out = [`# ${record.question}`, "", ...(record.context ? [record.context, ""] : [])];
   out.push(`**${verdict.name}** ${verdict.means}${verdict.ask ? ` ${verdict.ask}` : ""}`, "");
-  if (record.words) out.push(record.words.headline, "", record.words.why, "");
+  if (record.words) out.push(sentence(record.words.headline), "", record.words.why, "");
   out.push(`${t.plate.rest}: ${says(reading.rest)} (±${reading.wobble})`, "", `## ${t.plate[record.kind]}`, "");
   record.facts.forEach((fact, i) => {
     out.push(`${i + 1}. ${fact.ask}${i === reading.ask_first ? ` **(${t.plate[record.kind === "facts" ? "first" : "strongest"]})**` : ""}`);

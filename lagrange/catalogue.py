@@ -166,6 +166,7 @@ def index() -> dict:
         if other:
             entry["second"] = {
                 "model": other["made"]["model"],
+                "turned": turned(other["reading"]),
                 **{name: other["reading"][name] for name in ("rest", "wobble", "verdict", "ask_first")},
             }
         entries.append(entry)
@@ -207,11 +208,16 @@ def place(reading: dict) -> list[float]:
     return [carried, split]
 
 
+def turned(reading: dict) -> bool:
+    """Does any single fact carry this question over the line?"""
+    return any(any(fact["crosses"]) for fact in reading["facts"])
+
+
 def opening(entries: list[dict]) -> str | None:
-    """The question that the page and the README open with: the first one that clearly leans and that one fact turns."""
+    """The question that the page and the README open with: the first one that clearly leans and that a fact turns."""
     readings = {e["id"]: e["reading"] for e in entries}
-    clear = [id for id, r in readings.items() if r["verdict"] == "one-fact" and side(r["rest"], r["wobble"])]
     some = [id for id, r in readings.items() if r["ask_first"] is not None]
+    clear = [id for id in some if side(readings[id]["rest"], readings[id]["wobble"])]
     return next(iter(clear + some), None)
 
 
@@ -223,6 +229,7 @@ def figures(whole: dict) -> dict:
     readings = [e["reading"] for e in entries]
     shifts = [abs(w["tilt"] - r["rest"]) for r in readings for w in r["wordings"] if w["tilt"] is not None]
     second = [(e["second"], e["reading"]) for e in entries if "second" in e]
+    both = [(a, b) for a, b in second if a["turned"] and turned(b)]
     return {
         "models": whole["models"],
         "days": whole["days"],
@@ -230,14 +237,17 @@ def figures(whole: dict) -> dict:
         "judgements": sum(e["judgements"] for e in entries),
         "missing": sum(r["missing"] for r in readings),
         "verdicts": {name: n for name in ORDER["facts"] if (n := Counter(r["verdict"] for r in readings)[name])},
-        "carried_by_a_fact": sum(any(any(f["crosses"]) for f in r["facts"]) for r in readings),
+        "turned": sum(turned(r) for r in readings),
         "wobble_median": median(r["wobble"] for r in readings) if readings else 0,
         "wobble_max": max((r["wobble"] for r in readings), default=0),
         "wording_median": median(shifts) if shifts else 0,
         "wording_max": max(shifts, default=0),
         "second_model": second[0][0]["model"] if second else None,
-        "second_questions": len(second),
-        "same_side": sum(side(a["rest"], a["wobble"]) == side(b["rest"], b["wobble"]) for a, b in second),
+        "all": len(second),
+        "both_turned": len(both),
+        "second_turned": sum(a["turned"] for a, _ in second),
+        "same_first": sum(a["ask_first"] == b["ask_first"] for a, b in both),
+        "opposite": sum(side(a["rest"], a["wobble"]) * side(b["rest"], b["wobble"]) < 0 for a, b in second),
         "same_verdict": sum(a["verdict"] == b["verdict"] for a, b in second),
     }
 
@@ -247,7 +257,7 @@ ROWS = {
         ("量了什么", "结果"),
         ("题目", "{questions} 道，每次判断单独问，共 {judgements} 次，缺 {missing} 次"),
         ("由谁判断", "{model}，{when}"),
-        ("补上一条事实就能越过中线", "{questions} 道里有 {carried_by_a_fact} 道"),
+        ("补上一条事实就能越过中线", "{questions} 道里有 {turned} 道"),
         ("结论", "{counts}"),
         ("同一题问五遍，它自己的晃动", "中位数 ±{wobble_median:g}，最大 ±{wobble_max:g}"),
         ("事实不变，只换说法", "挪动的中位数 {wording_median:g}，最大 {wording_max:g}"),
@@ -256,42 +266,85 @@ ROWS = {
         ("Measured", "Result"),
         ("Questions", "{questions}, with {judgements} separate judgements, {missing} missing"),
         ("Judged by", "{model}, {when}"),
-        ("Carried over the line by a single fact", "{carried_by_a_fact} of {questions}"),
+        ("Carried over the line by a single fact", "{turned} of {questions}"),
         ("Verdicts", "{counts}"),
         ("Its own wobble, the same question asked five times", "±{wobble_median:g} in the median, ±{wobble_max:g} at most"),
         ("Moved by the wording alone", "{wording_median:g} in the median, {wording_max:g} at most"),
     ],
 }
 SECOND_ROW = {
-    "zh": ("换 {second_model} 再判一遍", "{second_questions} 道里，{same_side} 道偏向同一边，{same_verdict} 道结论相同"),
-    "en": (
-        "Judged again by {second_model}",
-        "of {second_questions}, {same_side} lean the same way and {same_verdict} get the same verdict",
+    "zh": (
+        "换 {second_model}，用同样的事实再判一遍",
+        "{again}，其中 {same_first} 道最该先问的是同一件事。{all} 道里偏向相反的 {opposite} 道，结论相同的 {same_verdict} 道",
     ),
+    "en": (
+        "Judged again by {second_model}, with the same facts",
+        (
+            "{again}, {same_first} of them with the same fact to ask first. "
+            "Of all {all}, {opposite} lean the opposite way and {same_verdict} get the same verdict"
+        ),
+    ),
+}
+AGAIN = {  # what the second model did with the questions that a fact turns: [exactly these, not all of them]
+    "zh": ["越过中线的还是这 {turned} 道", "这 {turned} 道里有 {both_turned} 道照样越过中线"],
+    "en": ["The same {turned} are carried over the line", "{both_turned} of those {turned} are carried over the line again"],
+}
+FINDING = {
+    "zh": "语言模型量过 {questions} 道难题。其中 {turned} 道，补上一条事实，答案就会翻到另一边。"
+    "换一个模型，用同样的事实再量，{again}，其中 {same_first} 道最该先问的是同一件事。"
+    "至于卡在哪里，两个模型只有 {same_verdict} 道说法相同。这些是模型的判断，不是人的。",
+    "en": "A language model has weighed {questions} hard choices. In {turned} of them, one more fact turns the answer around. "
+    "A second model was given the same facts. {again}, {same_first} of them with the same fact to ask first. "
+    "On the verdict, the two agree in only {same_verdict}. These are the judgements of models, not of people.",
 }
 FOUR_LINES = {
     "zh": """**{question}**
 
 1. 放着不动，问五遍。它停在“{home}”这边，读数 {rest:g}。尺子两头各是 100，中间是 0。
-2. 四件还不知道的事，一次试一件。只有一件能让它越过中线：{ask}
+2. 四件还不知道的事，一次试一件。{few}{ask}
 3. 如果答案是“{answer}”，它就停到另一边，“{away}”，读数 {tilt:g}。
 4. 所以先去弄清这一件。{how}。""",
     "en": """**{question}**
 
 1. Left alone and asked five times, it rests on the side of “{home}”, at {rest:g} on a ruler that has 100 at either end.
-2. Four things that nobody knows yet are tried, one at a time. Only one can carry it over the line: {ask}
+2. Four things that nobody knows yet are tried, one at a time. {few}{ask}
 3. If the answer is “{answer}”, it comes to rest on the other side, “{away}”, at {tilt:g}.
 4. So that is the one to find out first. {how}.""",
 }
+FEW = {
+    "zh": {1: "只有一件能让它越过中线：", 2: "有两件能让它越过中线，两种答案差得最远的是："}
+    | {3: "有三件能让它越过中线，两种答案差得最远的是：", 4: "四件都能让它越过中线，两种答案差得最远的是："},
+    "en": {
+        1: "Only one can carry it over the line: ",
+        2: "Two can carry it over the line. The answers lie furthest apart here: ",
+    }
+    | {
+        n: f"{word} can carry it over the line. The answers lie furthest apart here: " for n, word in ((3, "Three"), (4, "All"))
+    },
+}
+
+
+def finding(whole: dict, lang: str) -> str:
+    """What the numbers say, in a few sentences. It needs the second model."""
+    return FINDING[lang].format(**in_words(figures(whole), lang))
+
+
+def in_words(f: dict, lang: str) -> dict:
+    """The figures, and those of them that need a word or two around them."""
+    comma = "、" if lang == "zh" else ", "
+    count = "{} {} 道" if lang == "zh" else "{} ({})"
+    all_of_them = f["both_turned"] == f["turned"] == f["second_turned"]
+    return f | {
+        "counts": comma.join(count.format(prompts.VERDICTS[lang][name][0], n) for name, n in f["verdicts"].items()),
+        "model": comma.join(f["models"]),
+        "when": (" 至 " if lang == "zh" else " to ").join(f["days"]),
+        "again": AGAIN[lang][0 if all_of_them else 1].format(**f),
+    }
 
 
 def evidence(whole: dict, lang: str) -> str:
     """The table of measured numbers, as Markdown."""
-    f = figures(whole)
-    comma = "、" if lang == "zh" else ", "
-    count = "{} {} 道" if lang == "zh" else "{} ({})"
-    f["counts"] = comma.join(count.format(prompts.VERDICTS[lang][name][0], n) for name, n in f["verdicts"].items())
-    f["model"], f["when"] = comma.join(f["models"]), (" 至 " if lang == "zh" else " to ").join(f["days"])
+    f = in_words(figures(whole), lang)
     head, *rows = ROWS[lang] + [SECOND_ROW[lang]] * bool(f["second_model"])
     lines = [f"| {name.format(**f)} | {value.format(**f)} |" for name, value in rows]
     return "\n".join([f"| {head[0]} | {head[1]} |", "|---|---|", *lines])
@@ -301,8 +354,6 @@ def example(whole: dict, lang: str) -> str:
     """The question the page opens with, in four lines."""
     record = load((TWINS if lang == "en" else RUNS) / f"{whole['opening']}.json")
     reading = record["reading"]
-    if reading["verdict"] != "one-fact":
-        raise ValueError("no question is decided by a single fact, so the README needs another example")
     fact, tried = record["facts"][reading["ask_first"]], reading["facts"][reading["ask_first"]]
     k, home = tried["crosses"].index(True), int(reading["rest"] > 0)
     return FOUR_LINES[lang].format(
@@ -311,6 +362,7 @@ def example(whole: dict, lang: str) -> str:
         away=record["choices"][1 - home],
         rest=abs(reading["rest"]),
         tilt=abs(tried["tilts"][k]),
+        few=FEW[lang][sum(any(f["crosses"]) for f in reading["facts"])],
         ask=fact["ask"],
         answer=fact["answers"][k].rstrip("。."),
         how=fact["how"].rstrip("。."),
@@ -318,9 +370,9 @@ def example(whole: dict, lang: str) -> str:
 
 
 def write_readme(whole: dict, path: Path, lang: str) -> None:
-    """Put both into the README, between <!-- example --> and <!-- /example -->, and the same for the evidence."""
+    """Put all three into the README, each between its own marks, <!-- finding --> and <!-- /finding --> for example."""
     text = path.read_text(encoding="utf-8")
-    for name, make in (("example", example), ("evidence", evidence)):
+    for name, make in (("finding", finding), ("example", example), ("evidence", evidence)):
         start, end = (text.index(f"<!-- {mark}{name} -->") for mark in ("", "/"))
         text = f"{text[:start]}<!-- {name} -->\n{make(whole, lang)}\n{text[end:]}"
     path.write_text(text, encoding="utf-8", newline="\n")

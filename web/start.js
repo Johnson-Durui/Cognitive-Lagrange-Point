@@ -51,13 +51,16 @@ export function startView({ t, lang, index, example, verdicts, own, ask, openFil
   return { element, press: pusher.press, pushed: () => pusher.push !== null, destroy: () => pusher.stage.destroy() };
 }
 
+/** Does any single fact carry this question over the line? */
+const turned = ({ reading }) => reading.facts.some((fact) => fact.crosses.includes(true));
+
 /** All questions as rows on the ruler's axis, so that they can be compared at a glance. */
 function listOf(index, t, lang, verdicts, own) {
   const number = new Map(index.questions.map((q, i) => [q.id, i + 1]));
   return h(
     "section",
     { class: "sheet list", id: "all" },
-    h("h2", {}, t.list.title(index.questions.length)),
+    h("h2", {}, t.list.title(index.questions.length, index.questions.filter(turned).length)),
     h("p", { class: "note" }, phrases(t.list.how)),
     own.length ? [h("h3", {}, t.list.own), own.map((r) => entry({ ...r, number: "" }, verdicts, t, lang))] : null,
     index.groups.map((group) => {

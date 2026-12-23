@@ -7,7 +7,7 @@ export const STRINGS = {
   zh: {
     html: "zh-CN",
     name: "认知拉格朗日点",
-    line: "你纠结的，往往只差一件没问清楚的事。",
+    line: "问清一件事，答案就可能翻过来。",
 
     nav: { home: ["", "认知拉格朗日点"], all: "量过的题", map: "地图", self: "自己推一次", other: "English", night: "夜间", day: "白天" },
 
@@ -32,8 +32,8 @@ export const STRINGS = {
     },
 
     list: {
-      title: (count) => `${count} 道题，都推过了`,
-      how: "圆圈是静置的位置，横线是一条事实能把它推多远。红色的一段越过了中线。",
+      title: (count, turned) => `${count} 道难题，${turned} 道补一条事实就会翻`,
+      how: "判断来自语言模型，不是人。圆圈是静置的位置，横线是一条事实能把它推多远，红色的一段越过了中线。",
       own: "你推过的",
       unfinished: "没有量完，接着量",
     },
@@ -43,7 +43,7 @@ export const STRINGS = {
       how: "往右，一条事实就能改变决定。往上，不同的信念站到了两边。",
       x: "一条事实能把它推多远",
       y: "不同的信念分得多开",
-      regions: ["看你信什么", "事实和信念都推得动", "你已经有答案了", "差一条事实"],
+      regions: ["看你信什么", "事实和信念都推得动", "你已经有答案了", "一条事实就能翻"],
     },
 
     plate: {
@@ -133,7 +133,7 @@ export const STRINGS = {
   en: {
     html: "en",
     name: "Cognitive Lagrange Point",
-    line: "Most hard choices are one unasked question away.",
+    line: "One fact can turn a hard choice around.",
 
     nav: { home: ["Cognitive ", "Lagrange Point"], all: "Measured questions", map: "Map", self: "Push your own", other: "中文", night: "Night", day: "Day" },
 
@@ -157,8 +157,8 @@ export const STRINGS = {
     },
 
     list: {
-      title: (count) => `${count} questions, pushed already`,
-      how: "The circle is where a question rests. The bar shows how far a single fact can carry it. Red is what crosses the line.",
+      title: (count, turned) => `${count} hard choices. One fact turns ${turned} of them around`,
+      how: "Judged by a language model, not by people. The circle is where a question rests. The bar shows how far a single fact can carry it. Red is what crosses the line.",
       own: "Your own",
       unfinished: "Not finished. Go on",
     },
@@ -168,7 +168,7 @@ export const STRINGS = {
       how: "Further right, a single fact can change the decision. Further up, the beliefs stand on both sides.",
       x: "how far one fact can carry it",
       y: "how far the beliefs part",
-      regions: ["Depends on what you believe", "Both facts and beliefs move it", "You already have your answer", "One fact away"],
+      regions: ["Depends on what you believe", "Both facts and beliefs move it", "You already have your answer", "One fact turns it"],
     },
 
     plate: {
