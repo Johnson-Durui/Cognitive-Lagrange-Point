@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import PlainTextResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -164,6 +164,12 @@ def create_app(bench: Bench, runs: Path = OWN_RUNS) -> FastAPI:
                 running.discard(id)
 
         return StreamingResponse(answer(), media_type="application/x-ndjson")
+
+    @app.get("/")
+    @app.get("/index.html")
+    def page() -> HTMLResponse:
+        """The same page as the public one, with a mark: only a marked page asks for anything under /api."""
+        return HTMLResponse((PAGE / "index.html").read_text("utf-8").replace("<html ", "<html data-served ", 1))
 
     app.mount("/", StaticFiles(directory=PAGE, html=True))
     return app

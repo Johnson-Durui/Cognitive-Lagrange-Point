@@ -139,6 +139,18 @@ def test_only_the_page_is_served(ask, monkeypatch, tmp_path):
     assert ask("GET", "/verdict.js").status_code == 200
 
 
+def test_the_page_of_this_server_carries_a_mark_and_the_public_one_does_not(ask):
+    """Only a marked page asks for /api/status, so a visitor of the public page never causes a 404."""
+    public = (ROOT / "web/index.html").read_text("utf-8")
+    assert "data-served" not in public
+    for path in ("/", "/index.html"):
+        page = ask("GET", path)
+        assert page.headers["content-type"].startswith("text/html")
+        assert page.text.count(" data-served") == 1
+        assert page.text.replace(" data-served", "") == public
+    assert ask("HEAD", "/").status_code == 200
+
+
 def test_there_is_no_way_to_change_settings_through_the_server(ask):
     for path in ("/api/config", "/api/settings"):
         assert ask("POST", path, {"origin": HERE}, json={"base_url": "http://evil.example"}).status_code in (404, 405)

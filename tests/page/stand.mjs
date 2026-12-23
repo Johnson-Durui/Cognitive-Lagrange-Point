@@ -52,20 +52,20 @@ export async function stand() {
   return {
     public: `http://127.0.0.1:${pages.address().port}${FOLDER}`,
     served,
-    /** A page in a fresh browser profile. It fails the test on any error and on any request to another host. */
+    /** A page in a fresh browser profile. It fails the test on any error, any failed request and any request to another host. */
     async open(url, { errors = [], ...options } = {}) {
       const context = await browser.newContext({ locale: "zh-CN", reducedMotion: "reduce", ...DESKTOP, ...options });
       const page = await context.newPage();
       const wrong = [];
       page.on("pageerror", (error) => wrong.push(error.stack));
       page.on("console", (message) => message.type() === "error" && wrong.push(`${message.text()} ${message.location().url}`));
+      page.on("response", (answer) => answer.status() >= 400 && wrong.push(`${answer.status()} ${answer.url()}`));
       page.on("request", (request) => {
         const asked = new URL(request.url());
         if (!["data:", "blob:"].includes(asked.protocol) && asked.origin !== new URL(url).origin) wrong.push(`asked ${asked}`);
       });
       page.close_ = async () => {
-        // the public page asks once whether a local server is there; the answer is a 404
-        const left = wrong.filter((text) => !/api\/status/.test(text) && !errors.some((known) => known.test(text)));
+        const left = wrong.filter((text) => !errors.some((known) => known.test(text)));
         await context.close();
         assert.deepEqual(left, []);
       };

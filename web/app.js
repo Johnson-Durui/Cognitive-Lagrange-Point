@@ -42,8 +42,8 @@ const once = (load) => { let result; return () => (result ??= load()); };
 const index = once(() => json("runs/index.json"));
 const verdicts = once(() => json("verdicts.json"));
 const gate = once(async () => new Gate(await json("gate.json")));
-/** The server on this computer, if there is one. The public page never asks. */
-const status = once(async () => (/^(localhost|\[::1\]|[\d.]+)$/.test(location.hostname) ? json("api/status").catch(() => null) : null));
+/** The server on this computer marks the page it hands out. Without the mark there is nobody to ask. */
+const status = once(async () => ("served" in document.documentElement.dataset ? json("api/status").catch(() => null) : null));
 
 const records = new Map();
 function recordOf({ id, twin }) {

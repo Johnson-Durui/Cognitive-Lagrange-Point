@@ -33,6 +33,19 @@ for (const [name, screen] of Object.entries({ desktop: DESKTOP, laptop: LAPTOP, 
   }
 }
 
+test("the public page asks for nothing that is not there", async () => {
+  const page = await at.open(`${at.public}#self`);
+  const asked = [];
+  page.on("request", (request) => asked.push(new URL(request.url()).pathname));
+  for (const hash of ["ask", "map", "trolley", "mine/none", ""]) {
+    await page.goto(`${at.public}?again=${hash}#${hash}`);
+    await page.waitForSelector("main > *");
+  }
+  assert.ok(asked.some((path) => path.endsWith("/runs/index.json")), "the requests are seen");
+  assert.deepEqual(asked.filter((path) => path.includes("/api/")), []);
+  await page.close_(); // fails on every answer of 400 or more, too
+});
+
 test("no page is wider than the window", async () => {
   for (const width of [360, 768, 1100, 1440]) {
     for (const lang of ["zh", "en"]) {
