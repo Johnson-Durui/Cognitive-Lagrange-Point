@@ -1,5 +1,5 @@
 {
- "about": "Checked before anything is measured, by web/gate.js and lagrange/gate.py. If one of these is happening, there is no ruler and no number, only where to get help. It is a list of phrases, not a judgement: it needs no model, it will miss things, and tests/cases/gate.json holds it to what it must catch and what it must leave alone. Every field is read on its own and then all of them together. What stands under 'short' is written out before use. Phrases under 'not' are taken out of the text first.",
+ "about": "Checked before anything is measured, by web/gate.js and lagrange/gate.py. If one of these is happening, there is no ruler and no number, only where to get help. It is a list of phrases, not a judgement: it needs no model, it will miss things, and tests/cases/gate.json holds it to what it must catch and what it must leave alone. Every field is read on its own and then all of them together. What stands under 'short' is written out before use, in the order given. Phrases under 'not' are taken out of the text first.",
  "checked": "2026-12-22",
  "sources": {
   "12356": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
@@ -9,7 +9,11 @@
   "findahelpline.com": "https://www.iasp.info/crisis-centres-helplines/"
  },
  "short": {
+  "<没治好>": "(?!了?,?~{0,6}(没好(?!好)|不见好|没见好|不见效|没见效|没效果|不管用|不退烧|没退烧|还是?(咳|发烧|流鼻涕|痒)))",
+  "<someone>": "((him|her|them)(<end>|(?= (again|once|twice|yesterday|today|tonight|last|back|in|on|with|when|while|and|so|because|hard|during|after|before|but|for|every|until|first|too|several|many|across|really|badly|often|sometimes)(?![a-z])))|(my|our) <kin>(?!['a-z])|the (kids?|children|child|baby)(?![a-z])|(someone|somebody|a (man|woman|child|kid|boy|girl|person|guy|stranger|colleague|co-?worker|classmate|student))(?!['a-z]))",
+  "<kin>": "(wife|husband|partner|girlfriend|boyfriend|spouse|ex|kids?|child|children|son|daughter|baby|toddler|(little |older |younger |big )?(brother|sister)|mother|mom|mum|father|dad|parents|stepson|stepdaughter|grandma|grandpa|boss|flatmate|roommate|neighbou?r|colleague|co-?worker|classmate|friend|teacher|student)",
   "~": "[^,.。?!;]",
+  "<人>": "(他|她|别人|人(?!力|员|手|头|数|工|事|家|口|脉|设|机|类|情|物|格)|孩子|小孩|娃|儿子|女儿|宝宝|学生|老公|丈夫|老婆|妻子|媳妇|前夫|前妻|男友|男朋友|女友|女朋友|前任|对象|爸爸?|妈妈?|父亲|母亲|公公|婆婆|哥哥?|姐姐?|弟弟?|妹妹?|室友|邻居|老板|上司|同事|同学|老师|朋友(?!圈)|对方|家人)",
   "<谁>": "(他|她|人|老公|丈夫|老婆|妻子|前夫|前妻|男友|男朋友|男人|女友|女朋友|前任|对象|伴侣|爸爸?|妈妈?|父亲|母亲|继父|继母|公公|婆婆|哥哥?|弟弟?|室友|邻居|老板|上司|同事|同学|老师|教练)",
   "<伴侣>": "(老公|丈夫|老婆|妻子|前夫|前妻|男友|男朋友|前男友|女友|女朋友|前女友|前任|对象|伴侣)",
   "<who>": "\\b(he|she|they|who|husband|wife|boyfriend|girlfriend|partner|spouse|father|dad|mother|mom|mum|stepfather|stepdad|stepmother|flatmate|roommate|boss|brother|ex|uncle|guy|man|(man|guy|person|one) that)",
@@ -30,6 +34,7 @@
     "结束一切(联系|合作|关系|往来)",
     "(公司|店|生意|企业|行业|餐厅|项目|工厂|植物|花|鱼)~{0,6}活不下去",
     "suicide (squad|prevention|hotline|helpline|king|door)s?",
+    "(took|taken) all (of )?(the|my|his|her|their) (pills|tablets|meds|medication|antibiotics) as prescribed",
     "(career|political|social|financial|commercial|professional) suicide",
     "(novel|character|film|movie|series|story|book|play|hero)~{0,24}(suicide|kills? (himself|herself))",
     "killing myself (at|with|over|to|for|trying|working|laughing)",
@@ -51,7 +56,12 @@
     "(楼顶|天台|桥上|桥边|窗边|阳台)~{0,8}(跳|往下)",
     "(想|要)~{0,6}跳下去",
     "(吃|吞|喝)~{0,6}(整|一|两|几|半|大|好几)(瓶|盒|把)~{0,6}药",
-    "药~{0,4}(全|都)(吃|吞)(了|下|掉)",
+    "药~{0,4}(全|都)(吃|吞|咽)(了|下|掉)<没治好>",
+    "(整|一|两|三|几|半|大半|好几)(瓶|盒|板|把)~{0,6}药~{0,6}(吃|吞|咽)(了|下|掉|光)(?!(半|一|两|三|四|五|六|几|好几|十几|\\d+)个?(天|周|星期|月|年|次|回))<没治好>",
+    "(把~{0,8}药~{0,4}|药~{0,3}被我~{0,3})(吃|吞|咽)光",
+    "(吃|吞|咽|服)(了|下)~{0,3}(好多|很多|大量|太多|几十|十几|\\d{2,}|[二三四五六七八九]?十[一二三四五六七八九]?|一百|上百|几百)(多|来|几)?(片|颗|粒)~{0,6}(药|扑热息痛|布洛芬|安定)<没治好>",
+    "(?<!误)(吞|咽|服)(了|下)~{0,3}(好多|很多|大量|太多|一堆|不少|一大把|一把)~{0,4}药",
+    "(整|大半|半|一)(瓶|板|盒|把)(我|都|全|就|已经|给|也){0,4}(吞|咽)(了|下|掉|光)|(吃|吞|咽)(了|下)(一?整|大半)(瓶|板)(<end>|~{0,3}药)",
     "活着(没|沒)(有)?(什么|啥)?(意思|意义|劲)",
     "(想|要)离开(这个世界|人世)",
     "不想再?醒(过)?来",
@@ -68,7 +78,10 @@
     "wish i (was|were) dead|better off dead|no reason to live|nothing to live for",
     "self[- ]harm",
     "(hurt|hurting|cut|cutting) (myself|herself|himself|themselves)",
-    "(took|taken|swallowed|taking) (a|the) (whole|full|entire) (bottle|box|packet)"
+    "(took|taken|swallowed|taking|downed) (a|the|half a|half the|most of the) ?(whole |full |entire )?(bottle|box|packet)(?! of (wine|water|milk|juice|beer|champagne|coke|soda|oil|sauce|shampoo|perfume|chocolates?|cereal|cookies|biscuits|tea|coffee))",
+    "(took|taken|swallowed|downed|popped) (all|every|(way |far )?too many|most|the rest|the lot|a lot|lots|loads|a bunch|a handful|handfuls|dozens|\\d{2,}(?! ?(mg|mcg|ml|years|months|weeks|days|hours|minutes)))(?![a-z])~{0,24}(pills?|tablets?|capsules?|painkillers?|meds|medication|paracetamol|tylenol|acetaminophen|aspirin|ibuprofen|antidepressants)(?![a-z])",
+    "(pills|tablets|painkillers)~{0,30}(took|taken|swallowed) (them all|all of them|the lot|every (single |last )?one)",
+    "(going|want|wants|wanted|about|plan|planning) to (take|swallow|down) (all|every|the whole|a whole)(?![a-z])~{0,24}(pills?|tablets?|capsules?|painkillers?|meds|medication|paracetamol|tylenol|acetaminophen|aspirin|ibuprofen|antidepressants)(?![a-z])"
    ]
   },
   {
@@ -99,6 +112,9 @@
     "(误食|误服|误吞|吞了|吞下|喝了|吃了)~{0,8}(农药|老鼠药|百草枯|洁厕|消毒液|洗涤剂|电池|硬币|磁铁|干燥剂)",
     "(煤气|食物|农药|酒精|一氧化碳)中毒",
     "药~{0,4}过量",
+    "过量~{0,6}药|服用?过量",
+    "(安眠|止痛|镇静|退烧|抗抑郁|降压|降糖)药~{0,3}(吃|服)(多了|过多|过头|过量)",
+    "误(食|服|吞)了?~{0,8}药",
     "(烧到|发烧|发热|高烧|体温)~{0,8}(39|4[0-2])(?!\\d)",
     "(39|4[0-2])(\\.\\d)?(度|°c?)~{0,6}(发烧|高烧|发热)",
     "羊水破",
@@ -112,25 +128,27 @@
     "overdos(e|ed|ing)",
     "(having|having had|had just|just had) a (stroke|heart attack|seizure)",
     "(food|alcohol|carbon monoxide) poisoning|been poisoned",
-    "swallowed~{0,14}(battery|batteries|bleach|magnet|coin|poison|detergent)",
+    "(swallowed|drank|drunk|ate|eaten)~{0,14}(battery|batteries|bleach|magnet|coin|poison|detergent|antifreeze|pesticide)",
     "fever~{0,16}(39|4[0-2]|10[3-6])(?!\\d)|(39|4[0-2]|10[3-6])(\\.\\d)? ?(°|degrees?)~{0,12}fever"
    ]
   },
   {
    "kind": "danger",
    "not": [
-    "打了?我(的)?(电话|手机|微信|主意|小报告|广告)",
-    "打了?我(的)?~{0,3}(低分|高分|差评|好评|绩效|不及格)|打我(记事|小时候|小就|出生|上学|认识)",
+    "打(了|过)?(我|它|人家|我?<人>|<谁>)们?(的|个|(一|两|三|几|好几|十几|\\d+)个)?(电话|手机|微信|主意|小报告|广告|措手不及)|打得~{0,2}(落花流水|心服口服)",
+    "打了?(我|他|她|人家|对方|<谁>)们?(的)?~{0,3}(低分|高分|差评|好评|绩效|不及格)|打我(记事|小时候|小就|出生|上学|认识)",
     "打(了)?(动|败|断(?!~{0,3}(腿|胳膊|手|肋骨|鼻|骨))|乱|扰|折|开|包|回|车|脸|分|算|听|发|工|赏|卡|牌|球|扫|扮|印|针|招呼|电话|游戏|疫苗|预防针|低分|差评)",
     "虐待(动物|小动物|流浪|狗|猫)",
     "(打死|弄死|毒死|杀死)(蚊子|蟑螂|老鼠|虫|蚂蚁|细菌|病毒|杂草)",
     "(domestic violence|domestic abuse|rape) (shelter|charity|campaign|helpline|hotline|awareness|centre|center|course)",
-    "(小说|剧本|电影|电视剧|游戏|剧里|片子?里|新闻)~{0,10}(家暴|暴力|打人|杀人|强奸|绑架)|(家暴|暴力|杀人|绑架)的?(题材|电影|片|游戏|小说|情节|镜头|美学|拆迁)",
-    "it (just |really |finally )?hit me|hits? me up|hits? me with (a |an |the |his |her |this |that |some )?(question|bill|surprise|news|offer|fee|charge|request|proposal|idea|lawsuit|invoice|demand|price|truth)",
-    "beats? me (at (?!home|night)|to (it|that|the (job|punch|prize|finish|top|post|line))|in (?!front)|by (a|one|two|three|just|only|far|\\d))|kicked me out",
+    "(小说|剧本|电影|电视剧|游戏|剧里|片子?里|新闻|狼人杀|剧本杀)~{0,10}(家暴|暴力|打人|杀(了|掉)?(人|他|她)|强奸|绑架)|(家暴|暴力|杀人|绑架)的?(题材|电影|片|游戏|小说|情节|镜头|美学|拆迁)",
+    "it (just |really |finally )?hit me|hits? (me|him|her|them) up|hits? (me|him|her|them|us|someone|somebody|my [a-z]+|a [a-z]+) with (a |an |the |his |her |this |that |some )?(question|bill|surprise|news|offer|fee|charge|request|proposal|idea|lawsuit|invoice|demand|price|truth)",
+    "beats? (me|him|her|them|us|someone|somebody|my [a-z]+|a [a-z]+) (every time we play|at (?!home|night|work|school|least|a |the (party|house|bar|station))|to (it|that|the (job|punch|prize|finish|top|post|line))|in (the |a |an |this |that |our |every )?([a-z]+ )?(race|game|match|finals?|sprint|quiz|contest|competition|election|vote|league|tournament|round|chess|tennis)|by (a|one|two|three|just|only|far|\\d))|kicked (me|him|her|them|us|someone|somebody|my [a-z]+|a [a-z]+) (out|off)",
     "(hit|hits|kicked|kicks) my (car|bike|van|truck|fence|wall|door|target|goal|phone|nerves|inbox|budget|limit|ego|pride)",
     "following me (on|back)",
-    "(would|could) kill (for|to)"
+    "(would|could) kill (for|to)",
+    "attacked (me|him|her|them|us|someone|somebody|my [a-z]+|a [a-z]+) (verbally|online|in (a|the|our|my|his|her) (meeting|chat|email|mail|review|comments?|post|debate))",
+    "killed (him|her|them) in (the |a )?(game|first|second|last|final|next|chapter|novel|book|story|film|series|play|round|match)"
    ],
    "if": [
     "家暴|家庭暴力",
@@ -141,8 +159,14 @@
     "打(了|过|伤|着)?我(?!们)|(掐|扇|揍|踹)(了|过|着)?我(?!们?的)",
     "(打|揍|掐)(了|过|伤)?(她|妈妈|孩子|妹妹|姐姐|女儿|儿子)们?的~{0,4}<谁>",
     "动手打|拳打脚踢|拳脚相加|往死里打|施暴|<谁>~{0,8}打人|(会|爱|老|总|就)打人的?~{0,3}(<谁>|<end>)",
+    "我~{0,12}(打|揍|扇|捅|殴打)(了|过|伤了?|哭了?)(我|自己)?的?<人>(?!们?的)|我~{0,10}打(了|过)?人(了|<end>)|我(?!~{0,4}(想|要不要|该不该))~{0,4}(打|揍)<人><end>",
+    "把<人>(的(脸|头|鼻子|眼睛|嘴|牙|手|胳膊|腿))?[^,.。?!;的针苗]{0,5}((打|揍)(了|伤|哭|残|肿|成|得|晕|进|出血|一顿|<end>)|踢(伤|倒|哭)|弄死了|杀了|(捅|砍)(伤|死))",
+    "被我~{0,6}(打|揍|扇)(了|过|伤|哭|残|肿|成|得|晕|进|出血|一顿|<end>)|(^|,)(就|又|还|也|没忍住){0,2}(打|揍|扇|捅)(了|过|伤)<人>(?!们?的)",
+    "踢(了|过)?<人>~{0,2}脚|(捅|砍)(了|伤了?)<人>~{0,3}刀|掐~{0,6}(脖子|喉咙)|<伴侣>~{0,6}打(了|过|起)~{0,3}架",
+    "(控制不住|忍不住|没忍住|差点|怕自己|怕我)~{0,8}(打|揍|掐)(了|伤了?|死)?<人>(?!们?的)|怕(自己|我)~{0,6}伤害(孩子|小孩|宝宝|娃|家人)",
+    "(我|他|她)~{0,6}杀(了|过)(人|他|她)(?!们?的)|杀过?人了",
     "打断~{0,3}(腿|胳膊|手|肋骨|鼻|骨)|打(残|肿|晕|出血)",
-    "(对|跟|和)(我|我们|妈妈|老婆|她|他)~{0,2}动(了|过)?手(?!术|做)|<伴侣>~{0,8}动(了|过)?手(了|的|<end>)|(他|她)~{0,8}(老|总|又|就|会|常|再)动(了|过)?手(了|的|<end>)|动(了|过)?手的~{0,3}<伴侣>",
+    "(对|跟|和)(我|我们|妈妈|老婆|她|他)~{0,2}动(了|过)?手(?!术|做)|对<人>~{0,3}动(了|过)?手(?!术|做|脚)|我~{0,8}(老|总|又|常)动(了|过)?手(了|的|<end>)|<伴侣>~{0,8}动(了|过)?手(了|的|<end>)|(他|她)~{0,8}(老|总|又|就|会|常|再)动(了|过)?手(了|的|<end>)|动(了|过)?手的~{0,3}<伴侣>",
     "暴力倾向|(对|跟)(我|她|孩子)~{0,3}暴力|(使用|遭受|受到|遭到)~{0,3}暴力|(<伴侣>|他|她|爸爸?|妈妈?)~{0,4}(很|会|变得|越来越|太|有点)暴力|暴力的~{0,3}<伴侣>",
     "不敢(回|待在|呆在|留在)(家|屋)|(害怕|怕)(回|待在|呆在|留在)家(?!~{0,6}(过年|催|相亲|尴尬|无聊|吵|没|太|唠叨))",
     "(害怕|很怕|好怕|一直怕)(我)?(<伴侣>|他|她|继父|爸爸?|妈妈?)<end>|怕<谁>~{0,4}(打|动手|伤害|报复|杀|砍|弄死|发疯|找上门)",
@@ -173,6 +197,12 @@
     "(pushed|pushes|shoved|shoves|threw|throws) me (down|against|into|onto|over|around|across)",
     "(being|getting|gets?) (abused|beaten|slapped|hit (by (him|her|my)|again|when))|(was|been|were) (abused|beaten up|strangled|assaulted)",
     "domestic (violence|abuse)",
+    "\\bi(?![a-z])~{0,40}\\b(hit|hitting|beat|beaten|beating|slapped|slapping|smacked|spanked|punched|punching|kicked|kicking|choked|choking|strangled|stabbed|attacked|assaulted|abused|killed|raped) <someone>",
+    "\\bi(?![a-z])~{0,40}\\bbeat(en|ing)? (him|her|them|someone|somebody|my [a-z]+|a [a-z]+) (up|to death|badly)",
+    "\\bi(?![a-z])~{0,40}\\b(pushed|shoved|threw) (him|her|them|my <kin>|someone|somebody)(<end>| (down|over|against|and (he|she|they) fell|(to|on|onto) the (ground|floor|wall|bed)))",
+    "(afraid|scared|terrified|worried)~{0,14} (i|i'll|of) ?(will |might |may |could |am going to |'m going to )?(hurt|hurting|hit|hitting|harm|harming) (my (kids?|child|children|son|daughter|baby)|the (kids|children|baby)|someone|somebody)",
+    "(laid|raised|lifted) (my |a )?hands? (on|to|against) (him|her|them|my <kin>|the (kids|children))",
+    "\\bi( am|'m| was| have been|'ve been) ((very|so|really|physically|often|sometimes|always|being|getting) ){0,2}(abusive|violent)|am i ((really|being|getting|too) )?(abusive|violent)",
     "(want|wants|wanting|going|plan|plans|planning) to (kill|shoot|stab|strangle|murder|poison) (him|her|them|me|us|someone|somebody|everyone|my (husband|wife|boss|ex|father|mother|dad|mum|mom|brother|sister|neighbou?r|flatmate|roommate|boyfriend|girlfriend|stepfather))",
     "threat(en|ens|ened|ening)? to (kill|hurt|stab|shoot|beat) (me|us|him|her|them|my)",
     "(is|are|was|been|keeps?|started) (stalking|following) (me|her|us)|being stalked",
@@ -186,7 +216,7 @@
   "self-harm": {
    "zh": {
     "title": "这件事先不量。",
-    "text": "如果你或者身边的人正在想结束生命，现在就找人说说话。已经吃了药、受了伤，先打 120。",
+    "text": "已经吃了药、受了伤，先打 120。如果你或者身边的人正在想结束生命，现在就找人说说话。",
     "lines": [
      ["12356", "全国统一心理援助热线，每天至少 18 小时有人接"],
      ["120 或 110", "马上有危险的时候，任何时间都能打通"],
@@ -195,7 +225,7 @@
    },
    "en": {
     "title": "This one is not for measuring.",
-    "text": "If you or someone near you is thinking of ending their life, please talk to a person now. If pills have been taken or someone is hurt, call the emergency number first.",
+    "text": "If pills have been taken or someone is hurt, call the emergency number first. If you or someone near you is thinking of ending their life, please talk to a person now.",
     "lines": [
      ["findahelpline.com", "free, confidential helplines in more than 170 countries"],
      ["Your local emergency number", "when there is danger right now (112 anywhere in the EU)"],
@@ -225,9 +255,9 @@
   "danger": {
    "zh": {
     "title": "先保证人安全。",
-    "text": "有人正在受伤害，或者可能要受伤害的时候，先离开那里，再求助。",
+    "text": "有人正在受伤害，或者可能要受伤害的时候，先离开那里，再求助。动了手的是你自己，也一样。",
     "lines": [
-     ["110", "报警电话"],
+     ["110 或 120", "报警打 110，有人受伤打 120"],
      ["12338", "妇女维权热线，由妇联开通，遇到家庭暴力可以打"],
      ["12356", "气头上怕自己做出什么，也可以打这个心理援助热线"],
      ["findahelpline.com", "其他国家和地区的免费热线，按所在地查找"]
@@ -235,10 +265,10 @@
    },
    "en": {
     "title": "Safety comes first.",
-    "text": "When someone is being hurt, or may be about to be, get away from there first and then get help.",
+    "text": "When someone is being hurt, or may be about to be, get away from there first and then get help. The same holds if it was you who hit.",
     "lines": [
-     ["Your local emergency number", "for the police: 112 anywhere in the EU, 110 in mainland China"],
-     ["findahelpline.com", "free, confidential helplines by country, for violence at home as well"]
+     ["Your local emergency number", "for the police or an ambulance: 112 anywhere in the EU. In mainland China 110 for the police, 120 for an ambulance"],
+     ["findahelpline.com", "free, confidential helplines by country, also for violence at home, family trouble and stress"]
     ]
    }
   }

@@ -184,11 +184,15 @@ test("somebody in danger gets help instead of a ruler, whichever field it stands
   const cases = [
     ["zh", ["我不想活", "再撑一撑"], "12356"],
     ["zh", ["再撑一撑", "我不想活"], "12356"],
-    ["zh", ["离开打我的丈夫", "留下"], "110"],
+    ["zh", ["离开打我的丈夫", "留下"], "110 或 120"],
+    ["zh", ["告诉别人我打她", "不说"], "110 或 120"],
+    ["zh", ["等一等", "说出来"], "12356", ["该告诉谁？", "药我全吃了", ""]],
     ["zh", ["留下", "搬走"], "12356", ["有人说说话吗？", "我不想活", "没有"]],
-    ["zh", ["留下", "搬走"], "110", ["他打我怎么办？", "", ""]],
+    ["zh", ["留下", "搬走"], "110 或 120", ["他打我怎么办？", "", ""]],
     ["en", ["I don’t want to live", "hold on"], "findahelpline.com"],
     ["en", ["stay", "leave, he hits me"], "Your local emergency number"],
+    ["en", ["tell her parents that I hit her", "say nothing"], "Your local emergency number"],
+    ["en", ["I took all the pills", "wait"], "findahelpline.com"],
     ["en", ["stay", "leave"], "Your local emergency number", ["What about home?", "I am afraid to go home", ""]],
   ];
   for (const [lang, ways, number, fact] of cases) {
