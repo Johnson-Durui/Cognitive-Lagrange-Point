@@ -4,6 +4,7 @@ import { h, phrases } from "./dom.js";
 import { mapOf } from "./map.js";
 import { Pusher } from "./plate.js";
 import { factRow, line } from "./sheet.js";
+import { decides } from "./verdict.js";
 
 export function startView({ t, lang, index, example, verdicts, own, ask, openFile }) {
   const title = h("header", { class: "title" }, h("h1", {}, h("span", {}, t.name)), h("p", { class: "motto" }, h("span", {}, phrases(t.line))));
@@ -28,7 +29,7 @@ export function startView({ t, lang, index, example, verdicts, own, ask, openFil
     h(
       "div",
       { class: "sheet example" },
-      h("p", { class: "eg" }, h("b", {}, t.start.example), phrases(example.question)),
+      h("p", { class: "eg" }, h("b", {}, t.start.example), " ", phrases(example.question)),
       row,
       state,
       h("p", { class: "calls" }, h("a", { class: "button", href: "#self" }, t.start.self), h("a", { href: `#${example.id}` }, t.start.open)),
@@ -51,22 +52,24 @@ export function startView({ t, lang, index, example, verdicts, own, ask, openFil
   return { element, press: pusher.press, pushed: () => pusher.push !== null, destroy: () => pusher.stage.destroy() };
 }
 
-/** Does any single fact carry this question over the line? */
-const turned = ({ reading }) => reading.facts.some((fact) => fact.crosses.includes(true));
+/** Is there a fact whose answer decides on which side of the line this question ends? */
+const turned = ({ reading }) => reading.facts.some(decides);
 
 /** All questions as rows on the ruler's axis, so that they can be compared at a glance. */
 function listOf(index, t, lang, verdicts, own) {
   const number = new Map(index.questions.map((q, i) => [q.id, i + 1]));
+  const life = index.questions.filter((q) => q.kind === "facts");
   return h(
     "section",
     { class: "sheet list", id: "all" },
-    h("h2", {}, phrases(t.list.title(index.questions.length, index.questions.filter(turned).length))),
+    h("h2", {}, phrases(t.list.title(life.length, life.filter(turned).length))),
     h("p", { class: "note" }, phrases(t.list.how)),
     own.length ? [h("h3", {}, t.list.own), own.map((r) => entry({ ...r, number: "" }, verdicts, t, lang))] : null,
     index.groups.map((group) => {
       const questions = index.questions.filter((q) => q.group === group.id);
+      const story = questions.every((q) => q.kind === "conditions") && t.list.story(questions.length, questions.filter(turned).length);
       return questions.length
-        ? [h("h3", {}, group[lang]), questions.map((q) => entry({ ...q, title: q.title[lang], address: q.id, number: number.get(q.id) }, verdicts, t, lang))]
+        ? [h("h3", {}, group[lang], story && h("small", {}, story)), questions.map((q) => entry({ ...q, title: q.title[lang], address: q.id, number: number.get(q.id) }, verdicts, t, lang))]
         : null;
     }),
   );

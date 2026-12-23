@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { calendarDay, isWhole, ownRecord, placeOf, sentence, ticksOf, toMarkdown, verdictOf } from "../../web/record.js";
+import { calendarDay, isWhole, ownRecord, placeOf, sentence, split, ticksOf, told, toMarkdown, verdictOf } from "../../web/record.js";
 import { STRINGS } from "../../web/strings.js";
 import { DRAFTS } from "./drafts.mjs";
 
@@ -31,6 +31,14 @@ test("a file is only opened when its numbers follow from its judgements", () => 
     (r) => (r.facts = []),
     (r) => delete r.reading,
     (r) => (r.format = "something else"),
+    (r) => delete r.made,
+    (r) => delete r.made.at,
+    (r) => delete r.words,
+    (r) => delete r.words.prices,
+    (r) => r.words.prices.pop(),
+    (r) => (r.words.why = null),
+    (r) => delete r.beliefs[2].view,
+    (r) => (r.wordings[0].text = 7),
   ];
   for (const change of spoil) {
     const record = structuredClone(shipped);
@@ -56,6 +64,29 @@ test("a push is found by the name it has in the address", () => {
   assert.equal(placeOf(shipped, "rest").tilt, rest);
   for (const wrong of ["fact-9-a", "fact-1-c", "belief-8", "wording-0", "constructor", "", "fact"]) assert.equal(placeOf(shipped, wrong), null, wrong);
   assert.equal(ticksOf(shipped.reading).length, 4 * 2 + 7 + 5);
+});
+
+test("where a push leads is said as the rules see it", () => {
+  const say = (push, record = shipped) => told(record, push, placeOf(record, push), STRINGS.zh);
+  assert.match(say("fact-2-b"), /^越过中线了/);
+  assert.match(say("fact-1-a"), /^还在这一边/);
+  assert.ok(split(shipped, "fact-3-b") && !split(shipped, "fact-2-b"));
+  assert.match(say("fact-3-b"), /^两次判断一左一右，说不准。合在一起偏向“送爸爸去养老院住”，10。$/);
+  assert.match(say("rest"), /^偏向“让爸爸继续住在自己家”，48$/);
+  const near = ownRecord({ left: "左", right: "右", rests: [40, 40], facts: [{ ask: "？", answers: ["是", "不是"], tilts: [-5, 50] }] }, "zh");
+  assert.match(say("fact-1-a", near), /^还算不上换边/);
+  const gap = structuredClone(shipped);
+  gap.judgements.find((j) => j.push === "fact-3-b").tilt = null;
+  assert.equal(split(gap, "fact-3-b"), false, "a missing one is on no side");
+});
+
+test("words written for another verdict are not shown as if they were for this one", () => {
+  assert.equal(shipped.made.before, "too-early");
+  const text = toMarkdown(shipped, verdicts, STRINGS.zh, "zh");
+  assert.ok(!text.includes(shipped.words.why) && text.includes("先去问清楚：") && text.includes(shipped.words.prices[0]));
+  const other = structuredClone(shipped);
+  delete other.made.before;
+  assert.ok(toMarkdown(other, verdicts, STRINGS.zh, "zh").includes(shipped.words.why));
 });
 
 test("the text for a note says the same as the page", () => {

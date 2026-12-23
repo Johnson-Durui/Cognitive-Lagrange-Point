@@ -1,9 +1,10 @@
 // One question on one plate: the instrument, the verdict, and every push as a row beneath.
 
 import { h, phrases, whole } from "./dom.js";
-import { calendarDay, imprint, placeOf, saveFile, sentence, ticksOf, toMarkdown, verdictOf } from "./record.js";
+import { calendarDay, imprint, placeOf, saveFile, sentence, split, ticksOf, told, toMarkdown, verdictOf, wordsOf } from "./record.js";
 import { factRow, reading, reasons, singleRow } from "./sheet.js";
 import { Stage } from "./stage.js";
+import { side } from "./verdict.js";
 
 /**
  * Lets one push at a time act on a stage. Used by the plate and by the example on the first
@@ -58,10 +59,10 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
   const root = { element: h("article", { class: `plate ${record.judge}` }), title };
   const live = h("p", { class: "unseen", role: "status" });
 
-  const pusher = new Pusher(record, root, (push, { tilt, crosses }) => {
+  const pusher = new Pusher(record, root, (push, place) => {
     root.element.querySelector(".why")?.remove();
     if (push) open(push);
-    live.textContent = tilt === null ? t.missing : (crosses ? t.crossed : t.stayed)(record.choices, tilt);
+    live.textContent = told(record, push ?? "rest", place, t);
     if (address) history.replaceState(null, "", `#${address}${push ? `/${push}` : ""}`);
   });
 
@@ -73,7 +74,7 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
     const how = group === "fact" && number - 1 !== record.reading.ask_first && record.facts[number - 1].how;
     if (record.judge === "you" && !text) return;
     (row.closest(".row") ?? row).after(
-      h("div", { class: "why" }, text && h("p", { class: "text" }, text), reasons(record, push, t), how && howTo(how)),
+      h("div", { class: "why" }, text && h("p", { class: "text" }, text), reasons(record, push, t), split(record, push) && h("p", { class: "both" }, t.both), how && howTo(how)),
     );
   }
   const howTo = (how) => h("p", { class: "how" }, h("strong", {}, t.plate.how), " ", how);
@@ -92,6 +93,7 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
   function body() {
     const { verdict, ask_first: first, rest, wobble, missing } = record.reading;
     const said = verdictOf(record, verdicts, lang);
+    const words = wordsOf(record);
     const facts = section(
       t.plate[record.kind],
       record.judge === "you" ? null : t.plate[`${record.kind}Note`],
@@ -113,7 +115,7 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
         ? section(
             t.plate[group],
             t.plate[`${group}Note`],
-            record[group].map((item, i) => singleRow(item.name, `${push}-${i + 1}`, record.reading[group][i], t, pusher.press)),
+            record[group].map((item, i) => singleRow(item.name, `${push}-${i + 1}`, record.reading[group][i], split(record, `${push}-${i + 1}`), t, pusher.press)),
           )
         : null;
     const beliefs = singles("beliefs", "belief");
@@ -125,8 +127,8 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
         "section",
         { class: "verdict" },
         h("h2", {}, said.name),
-        h("p", {}, phrases(record.words ? sentence(record.words.headline) : said.means)),
-        record.words || said.ask ? h("p", { class: "more" }, phrases(record.words?.why ?? said.ask)) : null,
+        h("p", {}, phrases(words ? sentence(words.headline) : said.means)),
+        words || said.ask ? h("p", { class: "more" }, phrases(words?.why ?? said.ask)) : null,
         h("p", { class: "calm" }, phrases(t.plate.rests(reading(rest)) + (record.judge === "you" ? t.plate.restYou(wobble) : t.plate.restNote(5, wobble)))),
       ),
       h("div", { class: "sheet" }, ...(order[verdict] ?? [facts, beliefs, wordings, prices()])),
@@ -148,8 +150,8 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
   }
 
   function secondOpinion(second) {
-    const [here, there] = [record.reading, second].map((r) => Math.sign(r.rest));
-    return t.plate.second(second.model, second.rest, here === there, second.verdict === record.reading.verdict);
+    const both = side(record.reading.rest, record.reading.wobble) * side(second.rest, second.wobble); // 0: one of them leans nowhere
+    return t.plate.second(second.model, second.rest, both, second.verdict === record.reading.verdict);
   }
 
   function foot(missing) {
@@ -166,6 +168,8 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
       extra.second && h("p", {}, whole(secondOpinion(extra.second))),
       missing ? h("p", {}, t.plate.gaps(missing)) : null,
       h("p", {}, whole(imprint(record, t)), " ", t.plate.made2),
+      record.made.translated_by && h("p", {}, whole(t.plate.translated(record.made.translated_by))),
+      record.made.before && h("p", {}, phrases(t.plate.before(verdictOf(record, verdicts, lang, record.made.before).name))),
       extra.note && h("p", {}, extra.note),
       h(
         "p",

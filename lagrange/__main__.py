@@ -4,10 +4,10 @@ python -m lagrange "手上有份稳定的工作，小公司多给三成工资，
 python -m lagrange serve                    the page, with your own questions, on this computer only
 python -m lagrange show my-runs/3f9a….json  draw a saved run again
 python -m lagrange verify web/runs          recompute every reading and verdict from the single judgements
-python -m lagrange catalogue                measure the 24 questions of the page; run it again to resume
+python -m lagrange catalogue                measure the 24 questions with your own model, into my-runs/catalogue
 python -m lagrange translate                write the English twins of the recorded runs
-python -m lagrange index                    rebuild web/runs/index.json
-python -m lagrange evidence                 the numbers quoted in the README
+python -m lagrange index                    read every record of the page again by the present rules, and list them
+python -m lagrange evidence                 the numbers quoted in the README; --runs my-runs/catalogue for your own
 """
 
 from __future__ import annotations
@@ -71,13 +71,14 @@ def read(argv: list[str]) -> argparse.Namespace:
         commands.add_parser(name).add_argument("files", nargs="+", type=Path)
 
     all24 = commands.add_parser("catalogue", parents=[model])
-    all24.add_argument("--out", type=Path, default=catalogue.RUNS)
+    all24.add_argument("--out", type=Path, default=OWN_RUNS / "catalogue", help="web/runs holds those of the page")
     all24.add_argument("--same-setup", type=Path, help="take choices, facts and wordings from the runs in this folder")
     all24.add_argument("--only", nargs="+", default=[], metavar="ID")
     commands.add_parser("translate", parents=[model])
     commands.add_parser("index")
     numbers = commands.add_parser("evidence")
     numbers.add_argument("--lang", choices=["zh", "en"], default="zh")
+    numbers.add_argument("--runs", type=Path, default=catalogue.RUNS, help="a folder with other runs of the 24 questions")
     numbers.add_argument("--write", action="store_true", help="put them into README.md and README.en.md")
 
     return parser.parse_args(argv if argv[0] in COMMANDS else ["ask", *argv])
@@ -175,8 +176,9 @@ def do_verify(args: argparse.Namespace) -> int:
 
 def do_catalogue(args: argparse.Namespace) -> int:
     gaps = asyncio.run(catalogue.run(the_model(args), args.out, args.same_setup, args.only, say))
-    whole = catalogue.write_index()
-    print(f"{len(whole['questions'])} questions in the index.")
+    if args.out.resolve().is_relative_to(catalogue.RUNS):
+        catalogue.write_index()
+    print(f"\n{catalogue.evidence(catalogue.index(args.out), 'zh')}\n\nIn {args.out}.")
     if gaps:
         print(f"Not complete: {', '.join(gaps)}. Run the same command again to fill the gaps.")
     return 1 if gaps else 0
@@ -189,15 +191,17 @@ def do_translate(args: argparse.Namespace) -> int:
 
 
 def do_index(args: argparse.Namespace) -> int:
+    for line in catalogue.reread():
+        print(line)
     whole = catalogue.write_index()
     print(f"{len(whole['questions'])} questions")
     return 0
 
 
 def do_evidence(args: argparse.Namespace) -> int:
-    whole = catalogue.index()
-    print(catalogue.evidence(whole, args.lang))
+    print(catalogue.evidence(catalogue.index(args.runs), args.lang))
     if args.write:
+        whole = catalogue.index()
         catalogue.write_readme(whole, catalogue.ROOT / "README.md", "zh")
         catalogue.write_readme(whole, catalogue.ROOT / "README.en.md", "en")
     return 0

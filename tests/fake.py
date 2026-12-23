@@ -73,7 +73,9 @@ class Fake:
             content = json.dumps(WORDS, ensure_ascii=False)
         else:
             usual = -self.rest if push == "wording-3" else self.rest  # it sees the choices the other way round
-            answer = {"tilt": self.tilts.get(push, usual), "reason": f"理由{len(self.requests)}"}
+            tilt = self.tilts.get(push, usual)
+            tilt = tilt.pop(0) if isinstance(tilt, list) else tilt  # a list: another answer every time
+            answer = {"tilt": tilt, "reason": f"理由{len(self.requests)}"}
             content = json.dumps(answer, ensure_ascii=False)
         return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
 

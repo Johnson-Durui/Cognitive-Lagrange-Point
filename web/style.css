@@ -80,6 +80,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   padding: 0.13em 0.45em;
+  box-shadow: 0 0.25em var(--paper); /* no crumbs of lines between two rows of letters */
 }
 .whole { display: inline-block; }
 :is(h1, .context, .motto, .choice) .phrase { max-width: calc(100% - 0.9em); }
@@ -90,6 +91,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .choice.on { font-weight: 700; }
 .cursor { position: absolute; left: calc(50% + var(--unit) * var(--t, 0)); top: calc(var(--axis) + 17px); bottom: 0; border-left: 1px solid var(--line); pointer-events: none; }
 .cursor b { position: absolute; bottom: 18px; left: 7px; padding: 0 5px; font-size: 30px; line-height: 1; background: var(--paper); }
+.cursor.left b { left: auto; right: 7px; }
 .cursor.red { color: var(--red); border-color: var(--red); }
 
 /* a native slider, unseen, lies over the ball */
@@ -152,6 +154,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .line.red { border-color: var(--red); }
 .mark { position: absolute; left: calc(50% + 50% * var(--t)); top: 0; width: 17px; height: 17px; border: 2px solid var(--line); border-radius: 50%; background: var(--paper); translate: -50% -50%; transition: background 0.2s, scale 0.2s; }
 .mark.red { border-color: var(--red); }
+.mark.open { border: 2px dotted var(--soft); } /* its two judgements do not agree on a side */
 .mark.on { background: var(--line); scale: 1.18; }
 .mark.red.on { background: var(--red); }
 .row .bar { top: 40px; z-index: 0; }
@@ -171,6 +174,9 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .answer[aria-pressed="true"] .says { background: var(--line); color: var(--paper); }
 .answer.red[aria-pressed="true"] .says { background: var(--red); border-color: var(--red); color: var(--paper); }
 .gone { color: var(--soft); font-size: 15px; white-space: nowrap; }
+.answer.open b { color: var(--soft); }
+.answer .says em { display: block; margin-top: 2px; font-size: 15px; }
+.answer.open:not([aria-pressed="true"]) .says em { color: var(--soft); }
 
 .tag { padding-bottom: 6px; text-align: center; font-size: 16px; font-weight: 700; }
 .tag > span { background: var(--line); color: var(--paper); padding: 0.3em 0.8em 0.14em; }
@@ -189,6 +195,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .single.right b { translate: 18px -50%; }
 .single.left b { translate: calc(-100% - 18px) -50%; }
 .single.red b { color: var(--red); }
+.single em { margin: 0 6px; font-size: 15px; color: var(--soft); }
 .single:hover .name { text-decoration: underline; text-underline-offset: 0.3em; }
 .single[aria-pressed="true"] .name { font-weight: 700; }
 
@@ -200,6 +207,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .reasons li { display: flex; gap: 18px; padding: 4px 0; }
 .reasons li span { flex: 1; }
 .reasons li b { white-space: nowrap; color: var(--soft); }
+.why .both { padding-top: 6px; border-top: 1px solid var(--line); }
 
 .prices { display: grid; grid-template-columns: 1fr 1fr; padding-top: 54px; }
 .prices > div { max-width: 440px; padding: 0 34px; }
@@ -245,6 +253,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
 .list { padding-bottom: 60px; }
 .list h3 { margin: 26px 0 4px; padding: 0 28px; font-size: 19px; font-weight: 700; }
+.list h3 small { margin-left: 1em; font-size: 15.5px; font-weight: 400; color: var(--soft); }
 .entry { --unit: min(27.5cqw, 520px); /* shorter than the ruler: the names stand on the left */ position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 28px; text-decoration: none; }
 .entry .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .entry .name i { display: inline-block; width: 1.9em; color: var(--soft); }
@@ -270,6 +279,10 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .point:is(:hover, :focus-visible) i { background: var(--line); color: var(--paper); }
 .point.red:is(:hover, :focus-visible) i { background: var(--red); color: var(--paper); }
 .point:is(:hover, :focus-visible) span { visibility: visible; text-decoration: underline; }
+.legend { width: fit-content; margin: 22px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 18px; list-style: none; }
+.legend[hidden] { display: none; }
+.legend a { display: block; padding: 7px 0; text-decoration: none; line-height: 1.35; }
+.legend i { display: inline-block; width: 1.9em; color: var(--soft); }
 .frame .x, .frame .y { font-size: 16px; color: var(--soft); text-align: center; }
 .frame .x { padding-top: 8px; }
 .map .plane .y { position: absolute; right: calc(100% + 16px); bottom: 0; top: 0; margin: 0; writing-mode: vertical-rl; }

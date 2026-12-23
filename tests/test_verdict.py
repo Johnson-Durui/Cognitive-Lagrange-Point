@@ -14,8 +14,12 @@ HERE = Path(__file__).parent
 CASES = json.loads((HERE / "cases" / "verdict.json").read_text(encoding="utf-8"))
 
 
+def said(push: str, tilt: float | list | None) -> list[dict]:
+    return [{"push": push, "tilt": t} for t in (tilt if isinstance(tilt, list) else [tilt])]
+
+
 def record_of(case: dict) -> dict:
-    """A record with these means. Whatever the case leaves out stays where the choice rests."""
+    """A record with these judgements, one for a push or a list of them. What is left out stays where the choice rests."""
     rest, wobble = case["rest"], case.get("wobble", 0)
     facts = case.get("facts", [])
     facts = facts + [[rest, rest]] * (4 - len(facts))
@@ -26,9 +30,10 @@ def record_of(case: dict) -> dict:
     marks = [None] if rest is None else [rest - wobble, rest, rest + wobble]
     judgements = [{"push": "rest", "tilt": t} for t in marks]
     for i, (a, b) in enumerate(facts, 1):
-        judgements += [{"push": f"fact-{i}-a", "tilt": a}, {"push": f"fact-{i}-b", "tilt": b}]
-    judgements += [{"push": f"belief-{i}", "tilt": t} for i, t in enumerate(beliefs, 1)]
-    judgements += [{"push": f"wording-{i}", "tilt": t} for i, t in enumerate(wordings, 1)]
+        judgements += said(f"fact-{i}-a", a) + said(f"fact-{i}-b", b)
+    for name, group in (("belief", beliefs), ("wording", wordings)):
+        for i, tilt in enumerate(group, 1):
+            judgements += said(f"{name}-{i}", tilt)
     kind = case.get("kind", "facts")
     return {"kind": kind, "facts": facts, "beliefs": beliefs, "wordings": wordings, "judgements": judgements}
 

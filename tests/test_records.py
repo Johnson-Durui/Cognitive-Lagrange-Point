@@ -135,14 +135,44 @@ def test_the_opening_question_leans_clearly_and_one_fact_turns_it():
 
 
 def test_the_same_questions_are_only_called_the_same_when_they_are():
-    f = catalogue.figures(catalogue.index()) | {"turned": 5}
+    f = catalogue.figures(catalogue.index()) | {"life_turned": 5}
 
     def again(both, second):
-        return catalogue.in_words(f | {"both_turned": both, "second_turned": second}, "en")["again"]
+        return catalogue.in_words(f | {"life_both": both, "life_again": second}, "en")["again"]
 
-    assert again(5, 5) == "The same 5 are carried over the line"
-    assert again(4, 5) == again(4, 4) == "4 of those 5 are carried over the line again"
-    assert again(5, 6) == "5 of those 5 are carried over the line again"
+    assert again(5, 5) == "The same 5 choices from everyday life turn"
+    assert again(4, 5) == again(4, 4) == "Of the 5 choices from everyday life, 4 turn again"
+    assert again(5, 6) == "Of the 5 choices from everyday life, 5 turn again"
+
+
+def test_life_and_thought_experiments_are_counted_apart_and_sides_only_where_there_are_two(record):
+    def entry(kind, rest, other, turned):
+        reading = copy.deepcopy(record["reading"]) | {"rest": rest, "wobble": 5, "ask_first": 0 if turned else None}
+        second = {"model": "m", "rest": other, "wobble": 5, "verdict": "settled", "ask_first": None, "turned": False}
+        return {"kind": kind, "judgements": 38, "reading": reading, "second": second}
+
+    questions = [
+        entry("facts", 40, 30, True),
+        entry("facts", 40, -30, False),
+        entry("facts", 40, 4, True),
+        entry("conditions", -40, -30, True),
+    ]
+    f = catalogue.figures({"questions": questions, "models": ["m"], "days": ["2026-01-01"]})
+    assert (f["life"], f["life_turned"], f["story"], f["story_turned"]) == (3, 2, 1, 1)
+    assert (f["clear"], f["opposite"]) == (3, 1), "a place on the line is on neither side"
+
+
+def test_reading_again_by_stricter_rules_changes_no_judgement_and_no_word(record, tmp_path):
+    assert catalogue.reread(tmp_path) == []
+    save(record, tmp_path / "same.json")
+    old = copy.deepcopy(record)
+    old["reading"]["verdict"] = "too-early"  # as if by earlier rules
+    save(old, tmp_path / "sea.json")
+    assert catalogue.reread(tmp_path) == ["sea.json: too-early -> one-fact"]
+    new = load(tmp_path / "sea.json")
+    assert new["reading"] == record["reading"] and new["made"] == old["made"] | {"before": "too-early"}
+    assert all(new[name] == old[name] for name in old if name not in ("reading", "made"))
+    assert errors(new) == [] and catalogue.reread(tmp_path) == []
 
 
 def test_twins_and_second_runs_belong_to_their_originals():
@@ -206,8 +236,11 @@ def test_an_english_twin_changes_texts_only(record):
 def test_the_map_puts_a_question_past_the_line_exactly_when_the_verdict_says_so(record):
     carried, split = catalogue.place(record["reading"])
     assert carried == 60 and split == -40
+    unsure = copy.deepcopy(record["reading"])
+    unsure["facts"][0]["crosses"] = [False, False]  # its judgements did not agree
+    assert catalogue.place(unsure)[0] == 0
     for entry in catalogue.index()["questions"]:
         r = entry["reading"]
         carried, split = entry["place"]
-        assert (carried >= 10 and carried > r["wobble"]) == any(any(f["crosses"]) for f in r["facts"])
+        assert (carried >= 10 and carried > r["wobble"]) == (carried > 0) == catalogue.turned(r)
         assert (split >= 10 and split > r["wobble"]) == ("beliefs" in [r["verdict"], *r["also"]])

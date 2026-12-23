@@ -13,6 +13,7 @@ const draft = (rests, ...tilts) => ({
 export const DRAFTS = {
   "one-fact": draft([30, 20], [60, -20], [40, 30]),
   "too-early": draft([30, 20], [60, -20], [-40, 30]),
+  "either-way": draft([20, 30], [-50, -50], [40, 30]),
   settled: draft([60, 50], [80, 30]),
   balance: draft([0, 10], [10, 0]),
   unsteady: draft([-20, 40], [20, 0]),

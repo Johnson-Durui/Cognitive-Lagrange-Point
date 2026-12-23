@@ -13,14 +13,12 @@ function recordOf({ kind = "facts", rest, wobble = 0, facts = [], beliefs = [], 
   const believed = pad(beliefs, 7, rest);
   const said = pad(wordings, 5, rest);
   const marks = rest === null ? [null] : [rest - wobble, rest, rest + wobble];
+  const said_ = (push, tilt) => [tilt].flat().map((t) => ({ push, tilt: t })); // one judgement, or a list of them
   const judgements = [
     ...marks.map((tilt) => ({ push: "rest", tilt })),
-    ...pairs.flatMap(([a, b], i) => [
-      { push: `fact-${i + 1}-a`, tilt: a },
-      { push: `fact-${i + 1}-b`, tilt: b },
-    ]),
-    ...believed.map((tilt, i) => ({ push: `belief-${i + 1}`, tilt })),
-    ...said.map((tilt, i) => ({ push: `wording-${i + 1}`, tilt })),
+    ...pairs.flatMap(([a, b], i) => [...said_(`fact-${i + 1}-a`, a), ...said_(`fact-${i + 1}-b`, b)]),
+    ...believed.flatMap((tilt, i) => said_(`belief-${i + 1}`, tilt)),
+    ...said.flatMap((tilt, i) => said_(`wording-${i + 1}`, tilt)),
   ];
   return { kind, facts: pairs, beliefs: believed, wordings: said, judgements };
 }

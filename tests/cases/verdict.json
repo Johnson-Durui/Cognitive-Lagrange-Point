@@ -35,5 +35,15 @@
  {"name": "a missing belief: no verdict either", "rest": 40, "beliefs": [null], "expect": [null, [], null]},
  {"name": "a missing rewording: no verdict either", "rest": 40, "wordings": [null], "expect": [null, [], null]},
  {"name": "the other answer crosses, but the missing one might turn out to be the stronger fact", "rest": 40, "facts": [[null, -30]], "expect": [null, [], null]},
+ {"name": "a pair of judgements that crosses only in the mean does not cross", "rest": 40, "facts": [[70, [-40, 20]]], "expect": ["settled", [], null]},
+ {"name": "one of the two is on the line itself: they do not agree either", "rest": 40, "facts": [[70, [-40, 0]]], "expect": ["settled", [], null]},
+ {"name": "both of them on the other side cross", "rest": 40, "facts": [[70, [-30, -10]]], "expect": ["one-fact", [], 0]},
+ {"name": "from the line, a pair that disagrees has no side", "rest": 0, "facts": [[60, [-60, 20]]], "expect": ["balance", [], null]},
+ {"name": "a rewording that crosses only in the mean", "rest": 20, "wordings": [[-30, 10]], "expect": ["settled", [], null]},
+ {"name": "a rewording that crosses twice", "rest": 20, "wordings": [[-10, -10]], "expect": ["wording", [], null]},
+ {"name": "both answers lead to the other side: nothing to find out", "rest": 40, "facts": [[-50, -60]], "expect": ["either-way", [], null]},
+ {"name": "the same from the left side", "rest": -25, "wobble": 5, "facts": [[50, 50]], "expect": ["either-way", [], null]},
+ {"name": "another fact decides, so that one is asked, although its answers lie closer together", "rest": 40, "facts": [[-90, -20], [70, 20], [40, -20]], "expect": ["one-fact", ["either-way"], 2]},
+ {"name": "both answers to the other side, in a thought experiment", "kind": "conditions", "rest": 40, "facts": [[-50, -60]], "beliefs": [-50, -50], "expect": ["beliefs", ["either-way"], null]},
  {"name": "nothing at rest, no verdict", "rest": null, "expect": [null, [], null]}
 ]

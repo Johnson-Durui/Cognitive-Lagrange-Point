@@ -50,6 +50,13 @@ def test_every_command_can_be_typed_as_it_stands(page):
         read(shlex.split(line, comments=True))
 
 
+def test_measuring_the_24_questions_oneself_does_not_run_into_the_finished_ones():
+    """With web/runs as the folder everything would be done already, and no model would be asked."""
+    for page in EVERY:
+        for line in re.findall(r"^python -m lagrange (catalogue.*)$", page.read_text(encoding="utf-8"), re.M):
+            assert not read(shlex.split(line, comments=True)).out.resolve().is_relative_to(catalogue.RUNS), page.name
+
+
 def test_pictures_stay_light_and_exist_in_every_version():
     pictures = ROOT / "docs" / "pictures"
     for name, most in {"hero": 500, "how": 500, "map": 500, "push": 1500}.items():

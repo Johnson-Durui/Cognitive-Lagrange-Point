@@ -330,6 +330,10 @@
         "engine": {
           "type": "string"
         },
+        "before": {
+          "$ref": "#/$defs/verdict",
+          "description": "The verdict these words were written for, where the rules became stricter after the recording and give another one."
+        },
         "translated_by": {
           "type": "string",
           "description": "Only in English twins: the model that translated the texts."
@@ -363,6 +367,7 @@
       "enum": [
         "one-fact",
         "too-early",
+        "either-way",
         "beliefs",
         "wording",
         "balance",

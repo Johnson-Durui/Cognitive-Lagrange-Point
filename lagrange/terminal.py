@@ -11,13 +11,15 @@ import shutil
 import sys
 import textwrap
 import unicodedata
+from collections.abc import Callable
 
 from .prompts import verdict_of
+from .verdict import split
 
 GUTTER = 16
 TEXT = {
     "zh": {
-        "rest": "静置",
+        "rest": "放着不动",
         "facts": "补一条事实",
         "conditions": "改一个条件",
         "beliefs": "换一种信念",
@@ -27,6 +29,9 @@ TEXT = {
         "how": "怎么问到：",
         "missing": "有 {n} 次判断没有拿到回答，按缺失处理。",
         "price": "选它的代价：",
+        "unsure": "说不准",
+        "split": "说不准（两次判断一左一右）：",
+        "before": "录完以后规则收严过一次，当时写的说明还在文件里。",
     },
     "en": {
         "rest": "At rest",
@@ -39,6 +44,9 @@ TEXT = {
         "how": "How to find out: ",
         "missing": "{n} judgements never got an answer and are treated as missing.",
         "price": "Its price: ",
+        "unsure": "undecided",
+        "split": "undecided (one judgement left, one right): ",
+        "before": "The rules were made stricter after the recording. The words written then are still in the file.",
     },
 }
 
@@ -94,8 +102,16 @@ def draw(record: dict, columns: int = 0, colour: bool | None = None) -> str:
     margin = " " * GUTTER
     out = [""]
 
-    def prose(text: str, indent: str = "  ") -> None:
-        out.extend(indent + line for line in wrap(text, min(columns, GUTTER + size) - len(indent)))
+    limit = min(columns, GUTTER + size) - 2
+
+    def prose(text: str, paint: Callable[[str], str] = str, note: str = "") -> None:
+        """Broken into lines first and coloured afterwards. The note stays in one piece."""
+        lines = [paint(line) for line in wrap(text, limit)]
+        if note and width(lines[-1]) + 2 + width(note) <= limit:
+            lines[-1] += "  " + ink.red(note)
+        elif note:
+            lines.append(ink.red(note))
+        out.extend("  " + line for line in lines)
 
     def row(name: str, marks: list, note: str = "", span: bool = False) -> None:
         out.append(f"  {pad(name, GUTTER - 2)}{axis(unit, marks, ink, span)}  {note}".rstrip())
@@ -114,22 +130,22 @@ def draw(record: dict, columns: int = 0, colour: bool | None = None) -> str:
 
     out += ["", "  " + ink.strong(t[record["kind"]])]
     for i, (fact, got) in enumerate(zip(record["facts"], reading["facts"], strict=True)):
-        first = i == reading["ask_first"]
-        note = "  ← " + t["ask" if record["kind"] == "facts" else "strongest"] if first else ""
-        prose(f"{i + 1}  {fact['ask']}" + (ink.red(note) if first else ""))
+        note = "← " + t["ask" if record["kind"] == "facts" else "strongest"]
+        prose(f"{i + 1}  {fact['ask']}", note=note if i == reading["ask_first"] else "")
         marks = list(zip(got["tilts"], got["crosses"], strict=True))
-        row(
-            "",
-            marks,
-            " / ".join("?" if v is None else f"{abs(v):g}" for v in sorted(got["tilts"], key=lambda v: (v is None, v))),
-            span=True,
-        )
+        numbers = ["?" if v is None else f"{abs(v):g}" for v in sorted(got["tilts"], key=lambda v: (v is None, v))]
+        row("", marks, " / ".join(numbers), span=True)
+        for answer, letter in zip(fact["answers"], "ab", strict=True):
+            if split(record, f"fact-{i + 1}-{letter}"):
+                prose(t["split"] + answer, ink.faint)
     for group in ("beliefs", "wordings"):
         if not record[group]:
             continue
         out += ["", "  " + ink.strong(t[group])]
-        for item, got in zip(record[group], reading[group], strict=True):
-            row(item["name"], [(got["tilt"], got["crosses"])], "?" if got["tilt"] is None else f"{abs(got['tilt']):g}")
+        for i, (item, got) in enumerate(zip(record[group], reading[group], strict=True), 1):
+            number = "?" if got["tilt"] is None else f"{abs(got['tilt']):g}"
+            unsure = t["unsure"] if split(record, f"{group[:-1]}-{i}") else ""
+            row(item["name"], [(got["tilt"], got["crosses"])], f"{number}  {unsure}")
 
     out.append("")
     first = record["facts"][reading["ask_first"]] if reading["ask_first"] is not None else None
@@ -144,13 +160,16 @@ def draw(record: dict, columns: int = 0, colour: bool | None = None) -> str:
                 prose(f"{answer} → {record['choices'][tilt > 0]} {abs(tilt):g}")
     if record["words"]:
         out.append("")
-        prose(record["words"]["headline"])
-        prose(record["words"]["why"])
+        if not record["made"].get("before"):  # else these two were written for another verdict
+            prose(record["words"]["headline"])
+            prose(record["words"]["why"])
         for choice, price in zip(record["choices"], record["words"]["prices"], strict=True):
             prose(f"{choice}{'。' if lang == 'zh' else '. '}{t['price']}{price}")
+    if record["made"].get("before"):
+        prose(t["before"], ink.faint)
     if reading["missing"]:
         out.append("")
-        prose(ink.faint(t["missing"].format(n=reading["missing"])))
+        prose(t["missing"].format(n=reading["missing"]), ink.faint)
     return "\n".join(out) + "\n"
 
 

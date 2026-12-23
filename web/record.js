@@ -1,7 +1,7 @@
 // What can be done with a record besides drawing it: make one from what a visitor has marked,
 // say its verdict, name a push, write it out as text or as a file, and check one from outside.
 
-import { read } from "./verdict.js";
+import { read, side } from "./verdict.js";
 
 /** The same record a model run leaves behind, with a person as the judge. */
 export function ownRecord({ left, right, facts, rests }, lang) {
@@ -30,14 +30,34 @@ export function ownRecord({ left, right, facts, rests }, lang) {
 }
 
 /** The verdict in words: { name, means, ask }. */
-export function verdictOf(record, verdicts, lang) {
+export function verdictOf(record, verdicts, lang, verdict = record.reading.verdict) {
   let texts = verdicts[lang];
   if (record.kind === "conditions") texts = { ...texts, ...verdicts.conditions[lang] };
   if (record.judge === "you") texts = { ...texts, ...verdicts.you[lang] };
-  const [name, means, ask = ""] = texts[record.reading.verdict];
+  const [name, means, ask = ""] = texts[verdict];
   const first = record.facts[record.reading.ask_first];
   return { name, means, ask: first ? ask.replace("{ask}", () => first.ask) : "" };
 }
+
+/** Do the judgements of one push lie on both sides of the line? Then they do not say which way it goes. */
+export function split(record, push) {
+  const tilts = record.judgements.filter((j) => j.push === push).map((j) => j.tilt);
+  return Math.min(...tilts) < 0 && Math.max(...tilts) > 0;
+}
+
+/** Where a push takes the choice, in one sentence. */
+export function told(record, push, { tilt, crosses }, t) {
+  const { rest, wobble } = record.reading;
+  const home = side(rest, wobble);
+  if (tilt === null) return t.missing;
+  if (crosses) return t.crossed(record.choices, tilt);
+  if (split(record, push)) return t.undecided(record.choices, tilt);
+  if (push === "rest" || !home) return t.says(record.choices, tilt);
+  return (tilt * home < 0 ? t.near : t.stayed)(record.choices, tilt);
+}
+
+/** The words of the last step, unless they were written for another verdict: see made.before in the schema. */
+export const wordsOf = (record) => (record.made.before ? null : record.words);
 
 /** Where a push takes the choice: { tilt, crosses }. */
 export function placeOf(record, push) {
@@ -70,7 +90,7 @@ export function toMarkdown(record, verdicts, t, lang) {
   const verdict = verdictOf(record, verdicts, lang);
   const out = [`# ${record.question}`, "", ...(record.context ? [record.context, ""] : [])];
   out.push(`**${verdict.name}** ${verdict.means}${verdict.ask ? ` ${verdict.ask}` : ""}`, "");
-  if (record.words) out.push(sentence(record.words.headline), "", record.words.why, "");
+  if (wordsOf(record)) out.push(sentence(record.words.headline), "", record.words.why, "");
   out.push(`${t.plate.rest}: ${says(reading.rest)} (±${reading.wobble})`, "", `## ${t.plate[record.kind]}`, "");
   record.facts.forEach((fact, i) => {
     out.push(`${i + 1}. ${fact.ask}${i === reading.ask_first ? ` **(${t.plate[record.kind === "facts" ? "first" : "strongest"]})**` : ""}`);
@@ -95,7 +115,10 @@ export function imprint(record, t) {
 /** Is this a finished record whose numbers follow from its judgements? Files come from anywhere. */
 export function isWhole(record) {
   try {
-    const texts = [record.question, ...record.choices, ...record.facts.flatMap((f) => [f.ask, ...f.answers])];
+    const { words, made } = record;
+    const texts = [record.question, ...record.choices, ...record.facts.flatMap((f) => [f.ask, ...f.answers]), made.at];
+    texts.push(...record.beliefs.flatMap((b) => [b.name, b.view]), ...record.wordings.flatMap((w) => [w.name, w.text]));
+    if (words !== null) texts.push(words.headline, words.why, words.prices[0], words.prices[1]);
     return (
       record.format === "lagrange/1" &&
       texts.every((text) => typeof text === "string") &&

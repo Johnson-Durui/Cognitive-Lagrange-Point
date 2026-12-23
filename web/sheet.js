@@ -3,6 +3,7 @@
 // what lies right of it for the second.
 
 import { h, phrases } from "./dom.js";
+import { split } from "./record.js";
 
 /** The number at a mark: how far from the middle, without a sign, since its side says the rest. */
 export const reading = (tilt) => (tilt === null ? "" : String(Math.round(Math.abs(tilt))));
@@ -20,14 +21,15 @@ export function factRow(record, i, t, press) {
   const at = tilts.map((tilt) => tilt ?? rest);
   const order = at[0] <= at[1] ? [0, 1] : [1, 0]; // the lower tilt stands on the left
   const [low, high] = [Math.min(...at, rest), Math.max(...at, rest)].map(place);
-  const mark = (k) =>
-    tilts[k] !== null && h("i", { class: `mark${crosses[k] ? " red" : ""}`, "--t": place(tilts[k]), "data-push": `fact-${i + 1}-${"ab"[k]}` });
+  const open = [0, 1].map((k) => split(record, `fact-${i + 1}-${"ab"[k]}`));
+  const look = (k) => (crosses[k] ? " red" : open[k] ? " open" : "");
+  const mark = (k) => tilts[k] !== null && h("i", { class: `mark${look(k)}`, "--t": place(tilts[k]), "data-push": `fact-${i + 1}-${"ab"[k]}` });
   const answer = (k, side) => {
     const push = `fact-${i + 1}-${"ab"[k]}`;
     return h(
       "button",
-      { type: "button", class: `answer ${side}${crosses[k] ? " red" : ""}`, "data-push": push, "aria-pressed": "false", onclick: () => press(push) },
-      h("span", { class: "says" }, fact.answers[k]),
+      { type: "button", class: `answer ${side}${look(k)}`, "data-push": push, "aria-pressed": "false", onclick: () => press(push) },
+      h("span", { class: "says" }, fact.answers[k], open[k] && h("em", {}, t.split)),
       tilts[k] === null ? h("em", { class: "gone" }, t.missing) : h("b", {}, reading(tilts[k])),
     );
   };
@@ -54,12 +56,14 @@ export function line(low, high, home) {
 }
 
 /** A belief or a wording: one mark, its name on the other side of the middle line. */
-export function singleRow(name, push, { tilt, crosses }, t, press) {
+export function singleRow(name, push, { tilt, crosses }, open, t, press) {
   const at = place(tilt ?? 0);
+  const look = crosses ? " red" : open ? " open" : "";
+  const number = [reading(tilt), open && h("em", {}, t.unsure)];
   return h(
     "button",
     {
-      type: "button", class: `single ${at < 0 ? "left" : "right"}${crosses ? " red" : ""}`, "--t": at,
+      type: "button", class: `single ${at < 0 ? "left" : "right"}${look}`, "--t": at,
       "data-push": push, "aria-pressed": "false", onclick: () => press(push),
     },
     h("span", { class: "name" }, name),
@@ -67,8 +71,8 @@ export function singleRow(name, push, { tilt, crosses }, t, press) {
       "span",
       { class: "bar" },
       h("i", { class: `line${crosses ? " red" : ""}`, "--low": Math.min(0, at), "--high": Math.max(0, at) }),
-      tilt === null ? null : h("i", { class: `mark${crosses ? " red" : ""}`, "--t": at, "data-push": push }),
-      h("b", { "--t": at }, tilt === null ? h("em", { class: "gone" }, t.missing) : reading(tilt)),
+      tilt === null ? null : h("i", { class: `mark${look}`, "--t": at, "data-push": push }),
+      h("b", { "--t": at }, tilt === null ? h("em", { class: "gone" }, t.missing) : at < 0 ? number.reverse() : number),
     ),
   );
 }
