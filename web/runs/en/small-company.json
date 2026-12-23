@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "small-company",
+ "lang": "en",
+ "judge": "model",
+ "question": "I have a steady job. A company of a dozen people offers me thirty percent more. Do I go?",
+ "context": "I am 31, my mortgage is 5,200 yuan a month, and my savings would last seven months.",
+ "kind": "facts",
+ "choices": [
+  "Stay in my current stable job",
+  "Go to the small company that pays 30% more"
+ ],
+ "facts": [
+  {
+   "ask": "Counting the cash it has and the payments coming in, how long can the small company cover payroll?",
+   "answers": [
+    "Cash on hand plus steady incoming payments covers payroll for more than a year and a half.",
+    "Cash on hand covers only four or five months of payroll. After that, it depends on new funding or new orders."
+   ],
+   "how": "Meet the owner and ask directly about cash and incoming payments, then check the company’s public records"
+  },
+  {
+   "ask": "Is the extra 30% fixed salary, written into the contract?",
+   "answers": [
+    "All of the 30% is fixed monthly salary. It’s written into the employment contract, and social insurance and housing fund are paid on the actual salary.",
+    "Most of the 30% is performance pay and a year-end bonus. Social insurance and housing fund are paid on the minimum base."
+   ],
+   "how": "Ask them for a written offer, then work out the after-tax pay item by item"
+  },
+  {
+   "ask": "How did the last person in this role leave, and is the team stable?",
+   "answers": [
+    "The role is new, added because the business is growing. Most of the staff have been there more than two years.",
+    "Two people have come and gone in this role within a year. Most of the staff have been there less than a year."
+   ],
+   "how": "Talk for twenty minutes with someone who works there now or used to"
+  },
+  {
+   "ask": "If the new job disappears, how long would it take to find one with similar pay in today’s market?",
+   "answers": [
+    "There are lots of openings for similar roles. I could get an offer with similar pay within a month or two.",
+    "Similar roles are rare. Finding a job with similar pay usually takes more than six months."
+   ],
+   "how": "Ask two recruiters, then send out a few résumés and see who replies"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I’m 31 and I have a stable job. My mortgage is 5,200 yuan a month, and my savings would last seven months. Now a small company with only a dozen or so people is offering me 30% more pay. Should I go?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend who’s 31 with a stable job. He pays 5,200 yuan a month on his mortgage, and his savings would last seven months. A small company with a dozen or so people is willing to pay him 30% more. Do you think he should go?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "A small company with only a dozen or so people is offering me 30% more pay. On the other side is the stable job I have now. I’m 31, my mortgage is 5,200 yuan a month, and my savings would last seven months. Do I go to the small company, or stay?",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "It’s ten years from now. I’m 41, looking back on this decision I made at 31. I had a stable job, and a small company with a dozen or so people was offering 30% more pay. My mortgage was 5,200 yuan a month, and my savings would have lasted seven months. Should I have gone?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "Age 31. Mortgage of 5,200 yuan a month. Savings can cover seven months. Option one: stay in the current stable job, with the same pay. Option two: go to a small company with a dozen or so people, with 30% higher pay. Which one?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "There’s a mortgage to pay, and savings would last only seven months. If something goes wrong at the small company, the extra 30% doesn’t really make up for that risk."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "There’s a mortgage to pay, and savings would last only seven months. If something goes wrong at the small company, 30% more may not make up for it."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "30% more is not a small amount. But if something goes wrong at the small company, there’s still the mortgage, and savings would last only seven months."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "Your savings only cover seven months. If anything goes wrong at the small company, the mortgage gets tight. Don’t move until you know what shape it’s really in."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "30% more isn’t that much. If the small company goes under, you still have the mortgage, and seven months of savings isn’t enough to look for the next job at ease."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "The small company can make payroll for the next year and a half, and you have seven months of savings to fall back on. 30% more is worth a try."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "The small company can make payroll for the next year and a half, and you have seven months of savings to fall back on. For 30% more, it’s worth going for it."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -70,
+   "reason": "The company only has enough in the bank for four or five months of pay. You have a mortgage, and your savings only last seven months. 30% more isn’t worth the gamble."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -70,
+   "reason": "The company’s money only covers four or five months of pay. You’re carrying a mortgage, and your savings only last seven months. 30% more isn’t worth the risk."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "The 30% is real money, written into the contract. You’re still young, and your savings can last seven months. Even if the small company does collapse, you’ll have time to find something else."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "The extra 30% is real money, written into the contract, and your savings can last seven months. Even if the small company does go under, you’ll have time to find something else."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -70,
+   "reason": "Most of that extra 30% isn’t guaranteed, and your social insurance and housing fund would shrink too. With a mortgage on your back, it’s not worth the risk."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -70,
+   "reason": "Most of the extra money isn’t guaranteed, and your social insurance and housing fund would shrink too. You have a mortgage. It’s not worth the risk."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 30,
+   "reason": "The job is new because the business is growing, and long-time staff stay. You’d get 30% more pay, with seven months of savings as a safety net. It’s worth going."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 40,
+   "reason": "Business is growing and people stay. 30% more pay is worth going for, and seven months of savings can catch you if you fall."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -70,
+   "reason": "Two people have left this job in one year, so they probably can’t keep anyone. You have a mortgage, and your savings only last seven months. It’s not worth the risk."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -60,
+   "reason": "Two people have come and gone in a year, and there are hardly any long-time staff. There’s probably a catch. You have a mortgage, and your savings only last seven months. It’s not worth the gamble."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 50,
+   "reason": "Even if the small company folds, you can find something similar in a month or two. Your savings will last seven months. It’s worth going."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 50,
+   "reason": "Even if the small company collapses, you can find another job in a month or two. Your savings will last seven months. You can afford this risk."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -40,
+   "reason": "If the small company folds, finding the next job would take more than half a year. Your savings only last seven months. That’s cutting it too close."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -40,
+   "reason": "If something goes wrong at the small company, finding another job would take more than half a year. Seven months of savings leaves you almost no room."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 20,
+   "reason": "30% more can make your life better for the long run. Your savings will last seven months, so even if the company collapses, you’ll have time to find another job."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -20,
+   "reason": "Changing jobs doesn’t wrong anyone. But you promised to pay back that mortgage, and you shouldn’t put it at risk for 30% more money."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 20,
+   "reason": "This one is your call. Your savings can last seven months, so you can afford to try. If you want to go, don’t let other people talk you out of it."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -50,
+   "reason": "The mortgage and your family both depend on this income. If the small company collapses, the whole family lives with the worry. Staying steady matters more."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -30,
+   "reason": "If the small company can’t make payroll, your savings only last seven months, but the mortgage is due every month. You may not get to keep that 30% for long."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -30,
+   "reason": "In a company of a dozen or so people, everything depends on who the boss and coworkers are. You don’t really know them yet. Don’t rush to bet your monthly mortgage on them."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 20,
+   "reason": "You have seven months of savings to fall back on. If you find out what shape the company is really in and then go for it, that’s measured courage, not recklessness."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -20,
+   "reason": "You have the mortgage weighing on you and only seven months of savings. If the small company turns out to be shaky, 30% more pay doesn’t quite make up for that risk."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -20,
+   "reason": "You have the mortgage weighing on you and only seven months of savings. Once something goes wrong at the small company, the extra 30% won’t make up for it."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -30,
+   "reason": "You have a mortgage weighing on you, and your savings only last seven months. Once something goes wrong at the small company, the extra 30% in pay won’t make up for it."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 20,
+   "reason": "At 31, you can still afford to lose. Your savings can last seven months, and 30% more pay is worth a try. But first find out what shape the company is really in."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -20,
+   "reason": "The mortgage is due every month, and your savings only last seven months. 30% more pay still doesn’t quite offset the risk that a small company can collapse overnight."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -20,
+   "reason": "The mortgage is due every month, and my savings only last seven months. If the small company gets into trouble, the extra 30% won’t cover it."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -20,
+   "reason": "A small company can go under just like that. My savings only last seven months. 30% more pay doesn’t really outweigh the risk of missing mortgage payments."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 20,
+   "reason": "At 31, I can still afford to shake things up. Seven months of savings is a safety net. Even if the small company folds, there’s time to find another job."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -20,
+   "reason": "The mortgage is due every month, and my savings only last seven months. If something goes wrong at the small company, 30% more pay doesn’t quite cover that risk."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -20,
+   "reason": "The mortgage is due every month, and my savings only last seven months. I don’t really know what shape the small company is in. The extra 30% may not be worth the risk."
+  }
+ ],
+ "words": {
+  "headline": "You don’t yet know how long the small company’s cash can cover payroll. That’s where you’re stuck",
+  "why": "How long the company can make payroll, whether the extra money is in the contract, whether the role is stable, how easy the next job would be to find: any one of these could flip the answer. Ask about the cash and incoming payments first. It’s too early to decide now.",
+  "prices": [
+   "Giving up the extra 30% in pay, and the long-term improvement it might bring",
+   "Taking on risk with a mortgage on your back. If the company goes under, you’d be living on savings while you look for the next job"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:30+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -20.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     40.0,
+     -70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     40.0,
+     -70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     35.0,
+     -65.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     50.0,
+     -40.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 20.0,
+    "crosses": true
+   },
+   {
+    "tilt": -20.0,
+    "crosses": false
+   },
+   {
+    "tilt": 20.0,
+    "crosses": true
+   },
+   {
+    "tilt": -50.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 20.0,
+    "crosses": true
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -5.0,
+    "crosses": false
+   },
+   {
+    "tilt": -20.0,
+    "crosses": false
+   },
+   {
+    "tilt": 0.0,
+    "crosses": false
+   },
+   {
+    "tilt": -20.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [
+   "beliefs"
+  ],
+  "ask_first": 0
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "old-dog",
+ "lang": "en",
+ "judge": "model",
+ "question": "Our dog of twelve years has kidney failure. Do we go on treating him?",
+ "context": "The vet says it cannot be cured. Drips would give him a few more months, with three visits a week. He still eats a little and wags his tail when he sees me.",
+ "kind": "facts",
+ "choices": [
+  "Keep going to the hospital three times a week for IV fluids",
+  "Stop the fluids and stay with the dog at home until the end"
+ ],
+ "facts": [
+  {
+   "ask": "How much physical discomfort is the dog in right now?",
+   "answers": [
+    "After an exam, the vet thinks the dog is in clear pain or has constant nausea.",
+    "After an exam, the vet thinks the dog has no obvious pain right now, and only mild nausea."
+   ],
+   "how": "Ask the vet to do a pain and discomfort score"
+  },
+  {
+   "ask": "Have the fluids given so far improved the dog’s numbers and energy?",
+   "answers": [
+    "After fluids, creatinine went down, and the dog ate more that day and the next.",
+    "After fluids, creatinine didn’t go down, and energy and appetite didn’t change either."
+   ],
+   "how": "Get all the past lab results and compare them, then track how much the dog eats for a week"
+  },
+  {
+   "ask": "Can the fluids be given at home instead, without three hospital trips a week?",
+   "answers": [
+    "The vet says that in this dog’s case, fluids can be given under the skin at home, and is willing to teach you how.",
+    "The vet says that in this dog’s case, the fluids have to be given by IV at the hospital."
+   ],
+   "how": "Call the vet in charge and ask, then ask another hospital too"
+  },
+  {
+   "ask": "How scared is the dog on the way to the hospital and during the fluids?",
+   "answers": [
+    "The dog shakes the whole way there, struggles all through the fluids, and hides and won’t move once home.",
+    "The dog is quiet on the way, can lie down and sleep during the fluids, and is back to normal once home."
+   ],
+   "how": "Stay for all three visits this week, take video, and write down how the dog reacts"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My dog of twelve years has kidney failure. The vet says it can’t be cured. With IV fluids, my dog can hold on for a few more months, but that means going to the hospital three times a week. My dog will still eat a little, and wags its tail when it sees me. Should I keep treating it?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "My friend’s dog of twelve years has kidney failure. The vet says it can’t be cured. IV fluids could give it a few more months, but that means three trips to the hospital every week. The dog will still eat a little, and wags its tail when it sees him. Do you think he should keep treating it?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Stop the fluids and stay with the dog at home until the end, or keep going to the hospital three times a week for IV fluids? This dog has been with its owner for twelve years and has kidney failure. The vet says it can’t be cured, and fluids could give it a few more months. It will still eat a little, and wags its tail when it sees its owner.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back on this moment ten years from now. My dog of twelve years has kidney failure. The vet says it can’t be cured. With IV fluids, my dog can hold on for a few more months, but that means going to the hospital three times a week. My dog will still eat a little, and wags its tail when it sees me. Will the person I am then think I should have kept treating it, or stopped?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A dog, kept for twelve years, has kidney failure. It cannot be cured. IV fluids can extend its life by several months, at the cost of three hospital visits a week. It can still eat small amounts, and wags its tail when it sees its owner. Continue treatment, or stop?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "It can’t be cured. For the time that’s left, fewer hospital trips and more quiet days at home with you would be more comfortable for the dog."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "The illness can’t be cured. Rather than putting the dog through the hospital three times a week, let it suffer less in the home it knows, with you there."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "The illness can’t be cured, and with three hospital trips a week, it’s mostly the dog who suffers. Better to keep it company in peace at home while it’s still eating and wagging its tail."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "It can’t be cured, and you’d still be dragging him in three times a week. Better to let him live out his days in peace at home, while he still eats and wags his tail."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "It can’t be cured now. Rather than dragging him to the hospital three times a week, let him go comfortably in the home he knows."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 80,
+   "reason": "It can’t be cured, and he’s always in pain or feeling sick. A few more months would mostly be for the people, not for him. Better to let him go at home with less suffering."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 80,
+   "reason": "It can’t be cured, and he’s in pain and miserable all the time. More fluids would mostly just draw out his suffering. Better to let him go at home with less pain."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -30,
+   "reason": "He’s not in much pain, and he still eats and wags his tail. These months are still good days for him. Stop when he starts to suffer."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -40,
+   "reason": "He’s not in pain now. He eats, and he still wags his tail. These months still count as good days. It won’t be too late to stop once he starts to suffer."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -40,
+   "reason": "The fluids really do make him more comfortable, and he eats more. It’s still worth treating him for now. Stop when he won’t eat or respond to people."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -30,
+   "reason": "He really is more comfortable after the fluids. He eats more, and he still wags his tail. Keep treating him for now, and stop when it no longer helps."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "The fluids have stopped working. Three hospital trips a week just wear him out. Better to stay home and really be with him while he can still wag his tail."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "The fluids haven’t helped. Three hospital trips a week only make him suffer more. Better to keep him company in peace at home."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "He still eats and wags his tail, and the fluids can be given at home, so there’s less running back and forth. Stopping now is a bit early."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "He still eats and wags his tail, and the fluids can be given at home, so there’s less running back and forth. Stopping now is a bit early."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 40,
+   "reason": "It can’t be cured, and he’d still have to suffer through three hospital trips a week. Better to let him live out his days in peace in the home he knows."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 40,
+   "reason": "It can’t be cured, and he can only get the fluids at the hospital. He shouldn’t have to spend his last days being dragged back and forth."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 80,
+   "reason": "It can’t be cured, and the fluids mean he’s scared three times a week. Better to stay with him in peace at home, and ask the vet to help ease his suffering."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 80,
+   "reason": "It can’t be cured, and fluids three times a week only leave him scared and miserable. Better to be with him in peace at home until the end."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -50,
+   "reason": "He still eats and wags his tail, and the fluids don’t hurt him. These months are good days for him. Stop when he starts to suffer."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -50,
+   "reason": "He’s not afraid of the hospital, and he still eats and wags his tail. These months are still good days for him. Stop when he starts to suffer."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 40,
+   "reason": "It can’t be cured, and you’d still be dragging him in three times a week. That wears out both the dog and the people. Better to let him spend the days he has left in comfort at home."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -30,
+   "reason": "He still eats and still wags his tail. That means he still wants to live. You took him in, so you shouldn’t be the one to let go first."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 20,
+   "reason": "The dog is the one living through this. He still wants to eat and be close to you, but he has no way to agree to needles three times a week. Don’t force that decision on him."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 50,
+   "reason": "He’s part of the family too. If it can’t be cured, stop dragging him to the hospital all the time. Let the whole family be with him at home, in peace, until the end."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 50,
+   "reason": "Three hospital trips a week for months is hard for you and the dog to keep up, and it won’t cure him in the end. Being with him at home is something you can really see through."
+  },
+  {
+   "push": "belief-6",
+   "tilt": 40,
+   "reason": "It can’t be cured now. He should spend the days he has left at home by your side, not use them up on three hospital trips a week."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 40,
+   "reason": "It can’t be cured, and you’re still putting him through this three times a week. Mostly that’s you not being able to let go. Someone with courage would let him live out his days in peace at home."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -30,
+   "reason": "He still eats and still wags his tail. That means he still gets something out of life. Keep treating him for now, and stop when he won’t eat or respond to people."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -30,
+   "reason": "He still eats and still wags his tail. That means he still gets something out of life. Keep treating him for now, and stop when he won’t eat or respond to people."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "It can’t be cured now. Rather than spending three trips a week at the hospital, stay home and really be with him while he can still wag his tail."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -20,
+   "reason": "He still eats and still wags his tail. That means he still gets something out of life. Keep up the fluids for now, and stop when he won’t eat or respond to people."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -20,
+   "reason": "He still eats and still wags his tail. He still gets something out of life. Keep up the fluids for now, and stop when he won’t eat or gets scared of going to the hospital."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -20,
+   "reason": "He’s still willing to eat and he still wags his tail. Life still has some flavor for him. Keep up the IV fluids for now, and stop when he won’t eat or respond to anyone."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 50,
+   "reason": "The illness can’t be cured, and three hospital trips a week mostly just make him suffer. While he’ll still eat and wag his tail, stay with him peacefully at home to the end. You’ll regret that less."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 40,
+   "reason": "It can’t be cured now, so make fewer trips to the hospital. While he’ll still eat and wag his tail, keep him company peacefully at home. You’ll be left with fewer regrets."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "The illness can’t be cured, and three hospital trips a week are hard on him too. Better to stay with him peacefully at home while he still knows you and can still eat."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "The illness can’t be cured. Rather than spend the time he has left on hospital trips, let him live it out at home, peaceful and comfortable."
+  }
+ ],
+ "words": {
+  "headline": "What you’re stuck on is the wording: the facts stay the same, but put them another way and the answer tips to the other side",
+  "why": "Tell it as “I”, or swap the order of the two choices, and it leans toward continuing the fluids. Look back from ten years on, and it leans toward staying with the dog at home. Don’t be too quick to trust whichever side it lands on.",
+  "prices": [
+   "The illness can’t be cured, and three hospital trips every week wear you both out",
+   "The dog is still eating and wagging its tail, so stopping now may be a bit early"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:38+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 36.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     80.0,
+     -35.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -35.0,
+     70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -30.0,
+     40.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     80.0,
+     -50.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 20.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 5.0,
+    "crosses": false
+   },
+   {
+    "tilt": -20.0,
+    "crosses": true
+   },
+   {
+    "tilt": 45.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "wording",
+  "also": [
+   "too-early"
+  ],
+  "ask_first": 3
+ }
+}

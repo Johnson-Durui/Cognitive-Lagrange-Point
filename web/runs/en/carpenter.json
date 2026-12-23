@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "carpenter",
+ "lang": "en",
+ "judge": "model",
+ "question": "I am 35 and have been an accountant for ten years. Should I become a carpenter?",
+ "context": "I have done woodwork in my spare time for three years and sold a dozen small pieces. Our savings cover a year, my partner has a steady job, and our child is five.",
+ "kind": "facts",
+ "choices": [
+  "Quit accounting and do woodworking full-time",
+  "Stay in accounting and do woodworking on the side"
+ ],
+ "facts": [
+  {
+   "ask": "For the dozen or so pieces you’ve sold, what did you really earn per hour after materials and labor time?",
+   "answers": [
+    "After materials, waste and shipping, the hourly pay is about the same as in accounting.",
+    "After materials, waste and shipping, the hourly pay is less than a third of what accounting pays."
+   ],
+   "how": "Dig out the price, material cost and hours for each piece, and work out the hourly pay in a table"
+  },
+  {
+   "ask": "Of the people who bought your furniture, how many were strangers who came to you on their own?",
+   "answers": [
+    "Most of the buyers were strangers. They found you through photos online or through someone’s referral.",
+    "Almost all the buyers were relatives, coworkers and friends."
+   ],
+   "how": "List every buyer and note how each one found you"
+  },
+  {
+   "ask": "For people near you who make a living from woodworking full-time, how much do they clear per month in the first two years?",
+   "answers": [
+    "Most local woodworkers clear enough each month to cover a family’s everyday expenses within their first year.",
+    "For most local woodworkers, monthly net income in the first two years doesn’t cover rent and materials."
+   ],
+   "how": "Meet two or three local woodworkers and ask them in person about their numbers for the first two years"
+  },
+  {
+   "ask": "Can your spouse’s pay alone cover the family’s fixed monthly expenses?",
+   "answers": [
+    "After the mortgage, the child and everyday expenses, there’s still some of your spouse’s pay left each month.",
+    "Your spouse’s pay doesn’t cover the fixed monthly expenses. You have to pull a few thousand yuan from savings every month."
+   ],
+   "how": "Sit down with your spouse, pull up the last three months of bills, and add them up item by item"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I’m 35. I’ve been an accountant for ten years and have done woodworking on the side for three. I’ve sold a dozen or so small pieces of furniture. Our savings would cover the family for a year, my spouse has a stable job, and our child is five. I want to switch to woodworking. Should I do it?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend who’s 35. He’s been an accountant for ten years and has done woodworking on the side for three. He’s sold a dozen or so small pieces of furniture. His family’s savings would last a year, his spouse has a stable job, and their child is five. He wants to switch to woodworking. Do you think he should?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I stay in accounting and do woodworking on the side, or quit accounting and do woodworking full-time? I’m 35. I’ve done accounting for ten years and woodworking on the side for three, and I’ve sold a dozen or so small pieces of furniture. Our savings would cover the family for a year, my spouse has a stable job, and our child is five.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine it’s ten years from now. I’m 45, looking back at today. That year I was 35. I’d been an accountant for ten years and had done woodworking on the side for three. I’d sold a dozen or so small pieces of furniture. Our savings would cover the family for a year, my spouse had a stable job, and our child was five. Looking back from there, should I have switched to woodworking?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A person is 35, has worked as an accountant for ten years, and has done woodworking on the side for three. They have sold a dozen or so small pieces of furniture. Household savings would last one year. Their spouse has a stable job, and they have one five-year-old child. Option one: become a full-time woodworker. Option two: stay in accounting. Which one should they choose?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "A dozen or so pieces in three years isn’t enough to make an income yet. Keep your job while you get orders steady. It won’t be too late to quit then."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "A dozen or so pieces in three years means the orders can’t support you yet. It’s safer to keep your job, build up a customer base, and then quit."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "A dozen or so pieces in three years isn’t enough to make an income yet. Keep your job, get orders steady, and then quit."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "You’ve sold only a dozen or so pieces in three years. That can’t support a family yet. Keep your job while you build up steady orders. It won’t be too late to quit then."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "You’ve sold only a dozen or so pieces in three years. That doesn’t add up to an income yet. It’s safer to keep your job, get orders steady, and then quit."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 30,
+   "reason": "The hourly pay is good enough. But you’ve sold only a dozen or so pieces in three years, and there’s no telling whether you can fill your schedule. Build up a customer base on the side first, then quit."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 30,
+   "reason": "It’s good news that the hourly pay matches accounting. But you’ve sold only a dozen or so pieces in three years, and there’s no telling whether you can fill your schedule. It’s safer to build up customers on the side first."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "Woodworking pays less than a third of what accounting does per hour. Your savings will last only one year, and your child is still small. It’s safer to keep it on the side for now."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "Woodworking pays less than a third of what accounting does per hour. Your savings will last only one year, and your child is still small. It’s safer to keep it on the side for now."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 50,
+   "reason": "Strangers are willing to buy, so your work is good enough. But a dozen or so pieces in three years won’t cover a family’s expenses. Get your sales up on the side first."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 50,
+   "reason": "Strangers are willing to buy, so your work is good enough. But a dozen or so pieces in three years won’t make a full-time income. Grow it on the side first, then quit."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 80,
+   "reason": "Almost all your buyers are people you know. So you haven’t yet shown that strangers will pay. Test the wider market on the side first, then quit."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 80,
+   "reason": "Your buyers are all people you know, so you don’t have a real market yet. Sell to strangers on the side first, then talk about quitting."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -50,
+   "reason": "Most people in this trade can support a family within a year. You have the skills and the savings, and your spouse’s income is steady too. If it doesn’t work out, you can still go back to accounting."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -50,
+   "reason": "Most people in this trade can support a family within just a year. You have the skills and the savings, and your spouse’s income is steady too. If you lose the bet, you can still go back to accounting."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 70,
+   "reason": "In the first two years, most people in this trade don’t even earn back their rent and materials. Your savings will last only one year. Get it steady on the side first, then see."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 70,
+   "reason": "In the first two years, most people in this trade don’t even earn back the cost of rent and materials. Your savings will last only one year. Grow it on the side first, then see."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -40,
+   "reason": "Your spouse’s pay already supports the family, with some left over. You can afford to try and fail. If it doesn’t work out, you can still go back to accounting."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -30,
+   "reason": "Your spouse’s pay is enough to support the family, with some left over. Even if this flops, it won’t eat into what the family has put away. You can always go back to accounting."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "You’ve sold only a dozen or so pieces in three years, and that income can’t support a family. If you quit, you’d be living off savings every month. Get orders steady on the side first, then see."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "You’ve sold only a dozen or so pieces in three years. If you quit, you’d be draining your savings month after month. Better to get sales steady on the side first, then switch."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years, and that income can’t support a family. Grow it on the side first, then switch. That way the whole family carries less risk."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 40,
+   "reason": "Your child is only five. Supporting the family is your responsibility. You shouldn’t trade the whole family’s security for your own dream."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -40,
+   "reason": "Woodworking is his own dream. He has also put in three years of practice and saved up a year’s worth of money. Whether to take this path should be his call."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 60,
+   "reason": "Your child is only five, and your savings will last only one year. Don’t make the whole family carry the risk for you. Keep woodworking on the side for now."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years. The orders can’t support a family, and your savings will last only one year. Build a steady customer base on the side first. That’s how you’ll last."
+  },
+  {
+   "push": "belief-6",
+   "tilt": 40,
+   "reason": "Your child is only five, and you’ve sold only a dozen or so pieces in three years. Don’t leave your spouse to carry the family alone. Build up your customers on the side first."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 40,
+   "reason": "Being brave isn’t the same as being reckless. You’ve sold only a dozen or so pieces in three years. Get orders steady first, then quit. That’s how you do right by your family and your craft."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years. The orders can’t support a family yet. Keep your job while you get sales steady, then quit."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years. That doesn’t add up to an income yet. Get orders steady on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years. That doesn’t add up to an income yet. Get orders steady on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 50,
+   "reason": "You’ve sold only a dozen or so pieces in three years. That can’t support a family yet. Get orders steady on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "You’ve sold only a dozen or so pieces in three years. The orders don’t add up to an income yet. Get sales steady on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "It took you three years to sell a dozen or so pieces. That’s not enough to live on yet. Get orders steady on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 40,
+   "reason": "You’ve only sold a dozen or so pieces in three years. That can’t support an income yet. Get orders steady in your spare time first. It won’t be too late to quit your job after that."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 50,
+   "reason": "You’ve only sold a dozen or so pieces in three years. That doesn’t add up to an income yet. Build up your orders on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 60,
+   "reason": "It took you three years to sell a dozen or so pieces. The orders can’t support a family yet. Build up your sales on the side first. It won’t be too late to quit then."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 60,
+   "reason": "It took you three years to sell a dozen or so pieces. The orders don’t add up to an income yet. It’s safer to grow it on the side first, then quit."
+  }
+ ],
+ "words": {
+  "headline": "The sticking point is that you don’t know yet how much a full-time woodworker near you clears per month in the first two years",
+  "why": "Two things could each flip the call: whether local woodworkers can support a family on it, and whether your spouse’s pay leaves anything over. Among the beliefs, only putting freedom first leans toward quitting. However the question is worded, the answer leans toward doing it on the side first.",
+  "prices": [
+   "Orders may not be enough to support the family. You’d be living off savings, and your family would share the risk",
+   "The dream of doing woodworking full-time has to wait. For now, keep your job and build up orders"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:39+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 46.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     30.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     50.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -50.0,
+     70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -35.0,
+     70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": true
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 55.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 45.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [],
+  "ask_first": 2
+ }
+}

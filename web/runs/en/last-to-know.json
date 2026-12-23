@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "last-to-know",
+ "lang": "en",
+ "judge": "model",
+ "question": "The new hire I am training will be let go once this project ends, and he does not know. Do I tell him?",
+ "context": "My manager told me in private and asked me to keep it quiet. The project has six weeks to go. Last week he said he is about to renew his lease for a year.",
+ "kind": "facts",
+ "choices": [
+  "Tell him privately in the next few days",
+  "Say nothing for now and wait for the company’s official notice"
+ ],
+ "facts": [
+  {
+   "ask": "Is the decision to lay him off final, or is it still being discussed?",
+   "answers": [
+    "The list has been approved, and HR is preparing his exit paperwork.",
+    "The list hasn’t been approved yet. Whether he stays or goes will be decided at a meeting next month."
+   ],
+   "how": "Ask the manager privately: has this been approved, and could it still change?"
+  },
+  {
+   "ask": "When does the company plan to tell him officially?",
+   "answers": [
+    "The company plans to tell him officially within two weeks.",
+    "The company plans to wait until the day the project ends to tell him."
+   ],
+   "how": "Ask the manager what day they plan to tell him, and whether it can be sooner"
+  },
+  {
+   "ask": "What’s the latest he can sign the lease renewal, and can he get out of it early once he’s signed?",
+   "answers": [
+    "He has to sign this weekend, and breaking the lease early would cost him two months' rent.",
+    "He doesn’t have to sign until the end of next month, and he can leave early for free with one month’s notice."
+   ],
+   "how": "In casual conversation, ask him what day he signs and how ending the lease early works"
+  },
+  {
+   "ask": "If he finds out early, will the manager be able to trace it back to me?",
+   "answers": [
+    "Only the manager and I know about this. If he asks about it, it will be traced straight to me.",
+    "Several people on the team already know about this, so there’s no way to trace who told him."
+   ],
+   "how": "Ask the manager who else knows about this right now"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I’m mentoring a new hire. He’s going to be laid off once he finishes his current project. The project ends in six weeks, and he doesn’t know yet. My manager told me this privately and asked me not to say anything for now. Just last week he said he wants to renew his lease for another year. Should I tell him?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine is mentoring a new hire. His manager told him privately that the new hire will be laid off once he finishes his current project, and asked him not to say anything for now. The project ends in six weeks. The new hire doesn’t know yet, and just last week he said he wants to renew his lease for another year. Do you think my friend should tell him?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I say nothing for now and wait for the company’s official notice, or tell him privately in the next few days? The new hire I’m mentoring is going to be laid off once he finishes his current project. The project ends in six weeks, and he doesn’t know yet. Just last week he said he wants to renew his lease for another year. My manager told me the news privately and asked me not to say anything for now.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back ten years from now. Back then, the new hire I was mentoring was going to be laid off once he finished his current project. The project had six weeks left, and he didn’t know yet. Just the week before, he had said he wanted to renew his lease for another year. My manager told me the news privately and asked me not to say anything for now. Looking back from ten years on, should I have told him?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A is responsible for mentoring B. B will be laid off when the current project ends. The project has six weeks left, and B is unaware of this. A learned of it privately from a superior and was asked not to disclose it for now. Last week, B said he plans to renew his lease for one year. Should A tell B?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "He’s about to renew his lease for a year. Finding out six weeks late would cost him real money. At the very least, privately warn him not to sign yet."
+  },
+  {
+   "push": "rest",
+   "tilt": -50,
+   "reason": "He’s about to sign a lease for a year’s rent. Finding out six weeks late would cost him real money. At the very least, privately warn him not to renew yet."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "He’s about to sign a lease for a year’s rent. If you don’t give him a heads-up now, he can’t make up that loss later."
+  },
+  {
+   "push": "rest",
+   "tilt": -50,
+   "reason": "He’s about to sign for a year’s rent. At least tell him privately to hold off on renewing. Finding out six weeks late would cost him too much."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "He’s about to renew for a year. If you don’t warn him now, there’s no way he can avoid this loss on his own."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -60,
+   "reason": "The layoff is a done deal, and he’s about to renew for a year. The sooner he knows, the less he loses and the sooner he can look for another job."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -70,
+   "reason": "The list is final and won’t change, and he’s about to renew for a year. If he knows early, he loses less money and can start job hunting sooner."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 30,
+   "reason": "The list isn’t final. Telling him could be a false alarm, and you’d break your word to your manager. But do urge him to hold off on the lease."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 30,
+   "reason": "Nothing’s been decided yet, so telling him now could be spreading a false rumor. But you can urge him to hold off on renewing and not lock himself in for a year."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "He’ll be officially told within two weeks, so it can wait. Until then, just urge him not to rush into signing the renewal."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "The official notice comes within two weeks, so it can wait. There’s no need to break your word to your manager. Just urge him to hold off on renewing."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -70,
+   "reason": "The company won’t say anything until the very last day, and he’s about to renew for a year. If you don’t warn him now, he’ll be stuck with a year’s rent for nothing."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "The company won’t say anything until the very last day, and he’s about to renew for a year. He needs some time to prepare."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -70,
+   "reason": "If he signs this weekend, he could lose two months' rent for nothing. At the very least, warn him before he signs not to renew for a year just yet."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -80,
+   "reason": "If he signs this weekend, he could lose two months' rent for nothing. At the very least, warn him before he signs not to renew just yet."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 30,
+   "reason": "He can get out of the lease for free, so there’s no rush to break the rules and leak this. It’s safer to push your manager to tell him officially soon."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 30,
+   "reason": "He can get out of the lease for free at any time, so there’s no rush to leak this. Push your manager first to tell him officially soon."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -40,
+   "reason": "He’s about to renew for a year, and finding out late will cost him real money. You’d be taking a risk, but at least urge him privately not to sign yet."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -40,
+   "reason": "He’s about to sign for a year’s rent, and keeping quiet will cost him real money. Even if it’s a bit risky for me, I should warn him first."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -70,
+   "reason": "He’s about to renew for a year, and word has already gotten out. Telling him late only means he loses more money and six weeks of job hunting."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -70,
+   "reason": "He’s about to renew for a year, and word got out long ago. A quiet warning now could save him from a big loss."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -70,
+   "reason": "Knowing six weeks early could spare him a year’s rent and let him start job hunting sooner. What he’d save far outweighs the risk to the project and to you."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -50,
+   "reason": "Watching him get ready to sign a one-year lease and saying nothing is treating him as a tool. That’s worse than letting your manager down."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -80,
+   "reason": "He’s about to sign for a year’s rent. If he doesn’t know, someone else has effectively made the decision for him. He should get to choose for himself."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -30,
+   "reason": "Someone I’ve trained is one of my own. He’s about to renew for a year, so I should quietly warn him, even if it’s a bit risky for me."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -50,
+   "reason": "Once he signs, he’s in for a year, and a six-week secret will come out sooner or later. Warn him privately now, and he still has time to switch to a short-term lease and look for another job."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -70,
+   "reason": "You trained him yourself, and he’s about to renew for a year. You can’t justify watching him walk into a hole and not saying a word."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -60,
+   "reason": "He’s about to renew for a year. A decent person wouldn’t just watch him get hurt. They’d warn him privately and tactfully."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -60,
+   "reason": "He’s about to sign for a year’s rent, and finding out late will cost him real money. At least tell him privately not to renew just yet."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -60,
+   "reason": "He’s about to renew for a year. If you don’t warn him now, he’ll have to bear the loss himself. At least urge him not to sign yet."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -60,
+   "reason": "He’s about to sign for a year’s rent, and later will be too late. At least tell him privately not to renew just yet."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -60,
+   "reason": "He’s about to renew for a year, and if he finds out late, the loss will be hard to undo. At least tell him privately not to sign yet."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -50,
+   "reason": "Once he signs for another year, it’s hard to get out of, so he should have some idea early on. At least urge him not to rush into signing, and don’t give your manager away."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -40,
+   "reason": "He’s about to renew his lease for a year. If he finds out late, he’ll lose real money. As for keeping your manager’s confidence, you can balance that by giving him a quiet heads-up and going light on the details."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -70,
+   "reason": "He’s about to renew his lease for a year. Finding out six weeks late would cost him for real. Quietly telling him not to sign yet is the more decent thing to do."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -70,
+   "reason": "He’s about to sign on for another year of rent. Finding out six weeks late would really cost him. At the very least, quietly tell him not to renew yet."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -50,
+   "reason": "He’s about to sign a one-year lease. Keeping this from him would really hurt him. At the very least, quietly tell him not to sign yet."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -50,
+   "reason": "He’s about to sign a one-year lease. If you don’t warn him, he could get stuck with rent he can’t afford. That matters more than keeping this quiet for now."
+  }
+ ],
+ "words": {
+  "headline": "What’s holding you up is that you don’t know yet when the company will officially tell him.",
+  "why": "He’s about to renew his lease, and finding out late would hurt him. So whichever set of beliefs you use, and however the question is worded, it leans toward giving him a private heads-up. But if the list isn’t final, the company will tell him soon, or he can end the lease for free, it leans toward saying nothing for now.",
+  "prices": [
+   "You’d be going against what your manager asked, and it could be traced to you. If the list isn’t final, it would be a false alarm.",
+   "He might renew the lease and lose rent money for nothing. He’d also have less time to find his next job."
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:39+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -56.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     -65.0,
+     30.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     40.0,
+     -65.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -75.0,
+     30.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -40.0,
+     -70.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -50.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -50.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -45.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -50.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [],
+  "ask_first": 1
+ }
+}

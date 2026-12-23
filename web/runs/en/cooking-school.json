@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "cooking-school",
+ "lang": "en",
+ "judge": "model",
+ "question": "Our son is in his second-last year of school and wants a year off to train as a cook. Should we say yes?",
+ "context": "His marks are average, he does not hate school, and he has said several times that he wants to be a chef. The school lets him come back after a year.",
+ "kind": "facts",
+ "choices": [
+  "Say yes to a year off school to learn cooking",
+  "Have him finish high school first, then learn cooking"
+ ],
+ "facts": [
+  {
+   "ask": "Has he ever worked several days in a row in a real kitchen, and did he still want to keep going afterward?",
+   "answers": [
+    "He has worked full shifts in a restaurant kitchen several days in a row, and he still says he wants to learn.",
+    "He has only cooked at home. He has never worked a full shift in a restaurant kitchen."
+   ],
+   "how": "Ask him directly, then get a restaurant you know to let him work two weekend shifts"
+  },
+  {
+   "ask": "Does the place where he wants to train take students without a high school diploma?",
+   "answers": [
+    "That place takes anyone who has finished middle school. He could start now.",
+    "That place requires a high school diploma. He can’t sign up now."
+   ],
+   "how": "Call two or three cooking schools or restaurants and ask what they require"
+  },
+  {
+   "ask": "If he comes back after a year off, will it affect his enrollment status, his class placement or his registration for the college entrance exam?",
+   "answers": [
+    "He would join the next year’s second-year class. His enrollment and college entrance exam registration would carry on as normal.",
+    "The subject combinations or textbooks will have changed when he comes back. He would have to make up several courses."
+   ],
+   "how": "Meet with his homeroom teacher and the academic affairs office and pin down the exact rules for coming back"
+  },
+  {
+   "ask": "If he stays in school, are there proper cooking classes or kitchen jobs he could do on weekends and during winter and summer breaks?",
+   "answers": [
+    "There are local cooking classes on weekends and during winter and summer breaks, and high school students can sign up.",
+    "The local cooking courses are all full-time. Nothing runs on weekends or during school breaks."
+   ],
+   "how": "Check the local cooking schools' schedules, and call to ask about classes during school breaks"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My son is in his second year of high school. His grades are average, he doesn’t dislike school, and he has said several times that he wants to be a chef. Now he wants to take a year off to learn cooking, and the school will let him come back after a year. Should I say yes?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "My friend’s son is in his second year of high school and wants to take a year off to learn cooking. His grades are average, he doesn’t dislike school either, and he has said several times that he wants to be a chef. The school will let him take a year off and come back. Do you think my friend should say yes?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should we have our son finish high school first and then learn cooking, or let him take a year off now to do it? He is in his second year of high school. His grades are average, he doesn’t dislike school, and he has said several times that he wants to be a chef. The school will let him take a year off and come back.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back on this decision ten years from now. He was in his second year of high school. His grades were average, he didn’t dislike school, and he had said several times that he wanted to be a chef. He asked to take a year off to learn cooking, and the school would let him come back after a year. Looking back from there, should you have said yes?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A second-year high school student has average grades and is not averse to school. He has said many times that he wants to be a chef. He is asking to take a year off to study cooking, and the school will allow him to return after one year. Should his parents agree or refuse?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "He has only a little over a year left until graduation, and he doesn’t dislike school. Get the diploma first, and try working in a restaurant kitchen over winter and summer breaks. He can still become a chef."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "He has only a little over a year left until graduation. Get the diploma first. He can try cooking in a restaurant kitchen over winter and summer breaks, and starting a year later won’t hold him back."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He has only a little over a year left until graduation. Get the diploma first, and try a restaurant kitchen over winter and summer breaks. Starting his chef training a year later won’t hold him back."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He doesn’t hate school, and he’ll graduate in just over a year. He can try a restaurant kitchen over winter and summer breaks first. Learning to cook a little later won’t hurt."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "He’s only a bit more than a year from graduating, and he doesn’t hate school. Get the diploma first and try a kitchen over winter and summer breaks. It won’t be too late for his dream of being a chef."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "He really does want to learn, but there’s only a little over a year of high school left. Finishing first won’t hold him back, and he can still get practice in a kitchen over winter and summer breaks."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "He’s only a bit more than a year from graduating, and he doesn’t hate school. Get the diploma first, then train as a chef. It won’t be too late to learn the craft, and he’ll still have something to fall back on."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 70,
+   "reason": "He hasn’t had a taste of how hard kitchen work is. Let him work some full shifts over winter and summer breaks first. It won’t be too late to learn after he finishes high school."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 70,
+   "reason": "He hasn’t had a taste of how hard kitchen work is. Let him use his breaks to try some full shifts first. Learning after high school still won’t be too late."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "The bar to get in is low, so he can still go two years from now. It’s safer to get the high school diploma in hand first. If he wants to try it, he can start with winter and summer breaks."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "It’s easy to get into cooking, so starting a little over a year later won’t hurt. Finishing high school first is safer. He can try a kitchen over his breaks in the meantime."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 90,
+   "reason": "That place only takes high school graduates, so he couldn’t train there even if he took the year off now. He might as well finish school first and then go."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 90,
+   "reason": "That place only takes high school graduates, so he couldn’t train there even if he took the year off now. He might as well finish high school first and then go."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 30,
+   "reason": "His place at school is safe, but he doesn’t hate school and he’s only a bit more than a year from graduating. It’s safer to try a kitchen over winter and summer breaks first."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 40,
+   "reason": "He doesn’t hate school, and he’ll graduate in just over a year. He can try a kitchen over winter and summer breaks first. There’s no need to rush into a year off."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 60,
+   "reason": "He’s only a bit more than a year from graduating, and he’d have to catch up on classes when he came back. Better to get the diploma first and try a kitchen over his breaks."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 70,
+   "reason": "He’s only a bit more than a year from graduating, and if he took the year off he’d have to catch up on classes when he came back. Better to get the diploma first and try a kitchen over winter and summer breaks."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 80,
+   "reason": "He can learn to cook on weekends and over winter and summer breaks. Let him find out first if he really likes it. There’s no need to stop school for a year."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 80,
+   "reason": "He can learn to cook on weekends and over winter and summer breaks. Let him find out first if he really likes it. There’s no need to put his studies on hold."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 40,
+   "reason": "He’ll graduate in just over a year, and learning to cook a bit later won’t hurt. The bigger risk is taking time off midway and not being able to keep up when he comes back."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 40,
+   "reason": "He’ll graduate in just over a year, and learning to cook a bit later won’t hurt. But if he takes time off midway, he could easily fall behind when he comes back."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 50,
+   "reason": "He’s only a bit more than a year from graduating, and he loses nothing by learning to cook a bit later. He can still try it over winter and summer breaks, and a diploma gives him one more thing to fall back on."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 20,
+   "reason": "His parents have a duty to see him through high school. But his ambition should be taken seriously too. They can ask him to wait a while, but they can’t just say no to it."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -70,
+   "reason": "It’s his own path. He’s said several times that he wants to be a chef, and the school will hold his place. It should be his decision."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 60,
+   "reason": "Finish high school first, and the family will feel at ease. Learning the craft a year later won’t hurt. He should give a little for his family’s sake."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 60,
+   "reason": "It’s hard to keep up with classes after a year away. He only has a bit more than a year left, so finish first. Trying a kitchen over winter and summer breaks is more doable."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -30,
+   "reason": "This kid has said several times, and meant it, that he wants to be a chef. And the school will hold his place. Trust him this once and let him give it a try."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 50,
+   "reason": "A sensible person would finish high school first, since he’s already in it. He can work in a kitchen over winter and summer breaks to see if he really means it. His ambition won’t be lost because of that."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 50,
+   "reason": "He’s only a bit more than a year from graduating, so it’s safer to get the diploma first. If he wants to learn to cook, he can try a kitchen over winter and summer breaks."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 40,
+   "reason": "There’s only a little over a year of high school left, and he doesn’t hate school. Get the diploma first and try a kitchen over winter and summer breaks. It won’t stop him from becoming a chef."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 60,
+   "reason": "He’s only a bit more than a year from graduating. Get the diploma first and try a kitchen over winter and summer breaks. Starting chef training a year later won’t hurt."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 50,
+   "reason": "He doesn’t hate school, and he’ll graduate in just over a year. He can try cooking in a real kitchen over winter and summer breaks first. Learning it a bit later won’t hurt."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "He doesn’t hate school, and he’s only a bit more than a year from graduating. Get the diploma first. Trying a kitchen over winter and summer breaks won’t stop him from becoming a chef either."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "He doesn’t hate school, and he’ll graduate in a little over a year. Learning to cook a bit later won’t hurt. He can try working in a kitchen over the holidays first."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 30,
+   "reason": "He’s only a little over a year from graduating, and he doesn’t hate school. It’s not too late to train as a chef after he gets his diploma. He can try a kitchen during the holidays first."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 30,
+   "reason": "He’s just over a year from graduating. Cooking can wait a little. He can try a real kitchen over the winter and summer breaks first. But if he breaks off high school, it’s hard to pick it up again."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 50,
+   "reason": "He’s just over a year from graduating. Get the high school diploma first, and try working in a kitchen over the winter and summer breaks. His dream of being a chef won’t suffer for it."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 50,
+   "reason": "He’s just over a year from graduating. Getting the diploma first is safer. Over the winter and summer breaks, he can try a kitchen and see if he really likes it."
+  }
+ ],
+ "words": {
+  "headline": "It comes down to what matters more to you: getting the diploma in hand first, or letting him decide for himself",
+  "why": "Whichever fact you fill in, the answer still leans toward finishing high school first. But if you care more about his freedom, or about trusting him this once, it flips to saying yes.",
+  "prices": [
+   "He would be stopping not far from graduation, and he may struggle to keep up when he comes back",
+   "A goal he has seriously talked about several times has to wait, and he didn’t get to choose his own path"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:39+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 56.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     40.0,
+     70.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     40.0,
+     90.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     35.0,
+     65.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     80.0,
+     40.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": 20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": true
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 45.0,
+    "crosses": false
+   },
+   {
+    "tilt": 55.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "beliefs",
+  "also": [],
+  "ask_first": null
+ }
+}

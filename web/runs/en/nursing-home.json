@@ -8,40 +8,40 @@
  "kind": "facts",
  "choices": [
   "Move Dad into a nursing home",
-  "Keep Dad at home and hire help"
+  "Let Dad keep living in his own home"
  ],
  "facts": [
   {
-   "ask": "What caused the two falls?",
+   "ask": "What caused Dad’s two falls?",
    "answers": [
-    "Both times he tripped or slipped on a wet floor, and the doctor found nothing that affects his walking.",
-    "The doctor found dizziness, weak legs or a side effect of his medicine, the kind of thing that will make him fall again."
+    "Both times he tripped over something at home or slipped on a wet floor. The doctor checked him and found no illness that would cause falls.",
+    "Both times he got dizzy and weak in the legs as he stood up, and fell. The doctor checked him and found problems with his blood pressure and balance."
    ],
-   "how": "Take him to a geriatric clinic, describe both falls and list the medicine he takes"
+   "how": "Find out exactly how both falls happened, then take him to a geriatric clinic"
   },
   {
-   "ask": "He says he does not want to go. What exactly does he not want?",
+   "ask": "Dad said “I don’t want to go.” What exactly is it that he doesn’t want?",
    "answers": [
-    "He does not want to leave the home and the old neighbours he is used to. It would be the same with any nursing home.",
-    "He worries about what he has heard of nursing homes, and is willing to visit one first or stay for a few days."
+    "He doesn’t want to leave his own home and his old neighbors. He wouldn’t want to live in a nursing home, however good it was.",
+    "He’s worried about the cost and about nobody visiting him. Once those two things are talked through, he’s willing to try a stay."
    ],
-   "how": "Spend an afternoon alone with him and ask which part he dreads most"
+   "how": "Find a quiet time to ask him why in person, and hear him out"
   },
   {
-   "ask": "Can someone suitable come to the house on a fixed schedule?",
+   "ask": "Can Dad handle everyday things on his own, like bathing, cooking and taking his medicine on time?",
    "answers": [
-    "Someone nearby can come every day at the right hours, and the family can afford it.",
-    "Nearby there is only an hourly helper now and then, or daily visits cost more than the family can pay."
+    "He can bathe, cook and take his medicine all by himself. He doesn’t need anyone’s help.",
+    "He needs someone to steady him when he bathes. He often doesn’t cook, and he misses some of his medicine."
    ],
-   "how": "Call the neighbourhood office and two home care agencies about hours and prices"
+   "how": "Stay at his place for two days, notice how he manages bathing and cooking, and count what’s left in his pill box"
   },
   {
-   "ask": "Is there an affordable nursing home with a free bed, close enough for the children to visit?",
+   "ask": "Is there a nursing home near where you or your siblings live that’s affordable and can take him now?",
    "answers": [
-    "One home within half an hour of the children has a free bed, and the monthly fee is within the budget.",
-    "The near ones have waiting lists or cost too much, and those with free beds are more than an hour away."
+    "There’s one within a half-hour drive that fits the budget. It has a bed open now, and he could do a short trial stay.",
+    "The ones within a half-hour drive are either over budget or have a waiting list of more than six months."
    ],
-   "how": "List three homes nearby, call about beds and fees, and visit at the weekend"
+   "how": "Call three nearby homes about prices and open beds, then visit on the weekend"
   }
  ],
  "beliefs": [
@@ -77,230 +77,243 @@
  "wordings": [
   {
    "name": "First person",
-   "text": "My father is 78 and lives alone. His mind is clear, and he has fallen twice in the past two years. All of us children work in the same city as him. He once said he did not want to go into a nursing home. Should I send him?",
+   "text": "My dad is 78. He’s fallen twice in the past two years, and he lives alone now. His mind is clear, and he once said, “I don’t want to go.” All of us children work in the same city. Should I move him into a nursing home?",
    "swapped": false
   },
   {
    "name": "For a friend",
-   "text": "I am asking for a friend. His father is 78 and lives alone, his mind is clear, he has fallen twice in the past two years, and when a nursing home came up he once said he did not want to go. All the children work in the same city. Do you think my friend should move his father into a nursing home?",
+   "text": "I’m asking for a friend. His dad is 78 and lives alone. He’s fallen twice in the past two years. His mind is clear, and he once said, “I don’t want to go.” The children in my friend’s family all work in the same city. Do you think he should move his dad into a nursing home?",
    "swapped": false
   },
   {
    "name": "Swapped order",
-   "text": "Dad is 78 and lives alone. His mind is clear, he has fallen twice in the past two years, and he once said he did not want to go into a nursing home. His children all work in the same city. Should he stay at home with hired help, or move into a nursing home?",
+   "text": "Should Dad keep living in his own home, or should we move him into a nursing home? He’s 78 and lives alone now. He’s fallen twice in the past two years. His mind is clear, and he once said, “I don’t want to go.” His children all work in the same city.",
    "swapped": true
   },
   {
    "name": "Ten years on",
-   "text": "Suppose we look back at today from ten years on. That year Dad was 78 and living alone, his mind was clear, he had fallen twice in two years, he had once said he did not want to go into a nursing home, and his children all worked in the same city. Seen from there, should he have been moved?",
+   "text": "Looking back on this decision ten years later: Dad was 78 that year and lived alone. He had fallen twice in two years. His mind was clear, and he had once said, “I don’t want to go.” His children all worked in the same city. Should he have been moved into a nursing home back then?",
    "swapped": false
   },
   {
    "name": "Bare bones",
-   "text": "A 78-year-old living alone, cognitively intact, has fallen twice within two years and has once expressed unwillingness to enter a nursing home. All children work in the same city. Question: should he be placed in a nursing home?",
+   "text": "A 78-year-old man lives alone and has fallen twice within two years. His mind is clear, and he has said once that he does not wish to move into a nursing home. His children all work in the same city. Should he be placed in a nursing home?",
    "swapped": false
   }
  ],
  "judgements": [
   {
    "push": "rest",
-   "tilt": 60,
-   "reason": "His mind is clear, he said he does not want to go, and the children are close. Better to hire help and make the home slip-proof first."
+   "tilt": 50,
+   "reason": "His mind is clear and he doesn’t want to go. Putting in grab bars, hiring someone to look after him and having his children take turns going over is a better fit for now than forcing him to move."
   },
   {
    "push": "rest",
-   "tilt": 60,
-   "reason": "His mind is clear and he does not want to go. Try home help and fall-proofing first with the children nearby, and move him only if that fails."
+   "tilt": 50,
+   "reason": "His mind is clear and he doesn’t want to go. Starting with grab bars, hired help at home and his children taking turns looking after him beats forcing him to move."
   },
   {
    "push": "rest",
-   "tilt": 60,
-   "reason": "His mind is clear, he does not want to go, and the children are in the same city. Home help and a slip-proof home come first."
+   "tilt": 50,
+   "reason": "His mind is clear and he doesn’t want to go. Start with grab bars, a paid caregiver and his children taking turns checking on him. It’s not yet at the point where he has to move."
   },
   {
    "push": "rest",
-   "tilt": 60,
-   "reason": "His mind is clear and he does not want to go. Hire help and make the home slip-proof first, with the children near. If that fails, think again."
+   "tilt": 40,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Put in grab bars and hire someone to look after him first. The kids live in the same city and can visit often. If that doesn’t work, then move him."
   },
   {
    "push": "rest",
-   "tilt": 60,
-   "reason": "His mind is clear and he does not want to go. Start with home help and a slip-proof home. If it really does not work, he can still move later."
+   "tilt": 50,
+   "reason": "His mind is clear and he doesn’t want to go. Put in grab bars, have someone come to the house, and have the kids check on him often. If that doesn’t work, think again."
   },
   {
    "push": "fact-1-a",
-   "tilt": 80,
-   "reason": "The falls came from slippery floors and tripping. Fix the floors and hire help, since his mind is clear and he does not want to go."
+   "tilt": 70,
+   "reason": "He fell because of slippery floors and clutter. Just make the home safe. His mind is clear and he doesn’t want to go, so listen to him."
   },
   {
    "push": "fact-1-a",
-   "tilt": 80,
-   "reason": "The falls came from slippery floors and tripping. Adapt the home and hire help, since his mind is clear and he does not want to go."
+   "tilt": 70,
+   "reason": "Both times he tripped or slipped. Clearing up the house and making the floors non-slip will help. His mind is clear and he doesn’t want to go, so let him stay home for now."
   },
   {
    "push": "fact-1-b",
    "tilt": 40,
-   "reason": "His mind is clear and he does not want to go. Dizziness and weak legs can mostly be treated or the medicine changed, so home help fits better for now."
+   "reason": "We know why he fell, and it can be treated and prevented. His mind is clear and he doesn’t want to go. Get him well at home first, and bring in more help."
   },
   {
    "push": "fact-1-b",
    "tilt": 40,
-   "reason": "Dizziness, weak legs and medicine can mostly be treated or adjusted. His mind is clear and he does not want to go, so treat him first and hire help."
+   "reason": "Dizziness and weak legs can be treated and prevented. His mind is clear and he doesn’t want to go. Start with treatment, grab bars, and frequent visits from the kids."
   },
   {
    "push": "fact-2-a",
    "tilt": 70,
-   "reason": "His mind is clear and he cannot bear to leave his home and old neighbours. Home help and fall-proofing come first."
+   "reason": "His mind is clear and he’s said plainly that he doesn’t want to leave. The kids live in the same city. They can put in grab bars and hire someone to look after him, so he doesn’t fall."
   },
   {
    "push": "fact-2-a",
    "tilt": 70,
-   "reason": "His mind is clear and he cannot bear to leave his old home and neighbours. Home help and fall-proofing come first."
+   "reason": "His mind is clear and he’s said plainly that he doesn’t want to leave. The kids live in the same city. They can make the home fall-safe and hire someone to look after him."
   },
   {
    "push": "fact-2-b",
-   "tilt": 30,
-   "reason": "His mind is clear. Hire help and fall-proof the home first, take him for a short trial stay meanwhile, and then decide."
+   "tilt": -60,
+   "reason": "He’s fallen twice and he lives alone. Once his worries were eased, he was willing to try a stay himself. If it doesn’t suit him, he can still come home."
   },
   {
    "push": "fact-2-b",
-   "tilt": 20,
-   "reason": "His mind is clear. Hire help and fall-proof the home first, take him for a short trial stay meanwhile, and then decide."
-  },
-  {
-   "push": "fact-3-a",
-   "tilt": 80,
-   "reason": "Dad’s mind is clear, he does not want to go, and daily help is affordable. Keep him at home and make it safe against falls."
+   "tilt": -60,
+   "reason": "He’s fallen twice and lives alone. Once his concerns were talked through, he was willing to try a stay himself. If it doesn’t suit him, he can still come home."
   },
   {
    "push": "fact-3-a",
    "tilt": 70,
-   "reason": "His mind is clear, he does not want to go, and daily help is affordable. Living at home with proper fall-proofing fits better for now."
+   "reason": "His mind is clear, he can take care of himself, and he doesn’t want to go. It’s better to prevent falls at home and have the kids visit often."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 70,
+   "reason": "His mind is clear, he can manage daily life on his own, and he doesn’t want to go. It’s better to prevent falls at home and have the kids check on him often."
   },
   {
    "push": "fact-3-b",
    "tilt": -40,
-   "reason": "Two falls and living alone. An hourly helper cannot watch over him, and falling again with nobody there is too dangerous. A nursing home is safer."
+   "reason": "He’s fallen twice, and he can’t manage bathing, meals or medicine properly. Living alone is too dangerous. But he doesn’t want to go, so this needs a proper talk with him."
   },
   {
    "push": "fact-3-b",
-   "tilt": -30,
-   "reason": "Two falls and living alone. An hourly helper cannot watch over him, and falling again unnoticed is too dangerous, but he should first be gently persuaded to try a stay."
+   "tilt": 20,
+   "reason": "His mind is clear and he doesn’t want to go. Someone can come in to help with bathing, meals and medicine first. Move him only if that really doesn’t work."
   },
   {
    "push": "fact-4-a",
-   "tilt": 30,
-   "reason": "His mind is clear and he does not want to go. Start with home help and fall-proofing, and use that nursing home if it does not work."
+   "tilt": 20,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Start by preventing falls at home. Still, being able to try a stay makes moving him less hard."
   },
   {
    "push": "fact-4-a",
-   "tilt": 30,
-   "reason": "His mind is clear and he said he does not want to go. Start with home help and fall-proofing. There is still time for that nursing home later."
+   "tilt": 20,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Make the home safe from falls first. A trial stay can be discussed, but you can’t force him to go."
   },
   {
    "push": "fact-4-b",
    "tilt": 60,
-   "reason": "His mind is clear, he does not want to go, and a distant home is hard to visit. Better to hire help at home and prevent falls."
+   "reason": "His mind is clear and he doesn’t want to go, and he can’t get into a suitable place anyway. For now, it’s more practical to prevent falls at home and hire someone to look after him."
   },
   {
    "push": "fact-4-b",
    "tilt": 70,
-   "reason": "His mind is clear, he does not want to go, and the children could rarely visit a distant home. Better to hire help at home and prevent falls."
+   "reason": "His mind is clear and he doesn’t want to go, and there’s no suitable place nearby either. For now, it’s more practical to prevent falls at home and hire someone to look after him."
   },
   {
    "push": "belief-1",
-   "tilt": 60,
-   "reason": "His mind is clear and he does not want to go. With help at home and the children close by, everyone together is better off."
+   "tilt": 40,
+   "reason": "His mind is clear and he doesn’t want to go. Make the home safe from falls and have the kids look in often. Taken together, the whole family will be better off."
   },
   {
    "push": "belief-2",
-   "tilt": 80,
-   "reason": "Dad’s mind is clear and he said he does not want to go. His days are his to decide, and safety is no excuse for deciding for him."
+   "tilt": 70,
+   "reason": "Dad’s mind is clear and he’s said he doesn’t want to go. You can’t use “it’s for his safety” to decide for him. The kids should come to him and help out."
   },
   {
    "push": "belief-3",
-   "tilt": 90,
-   "reason": "Dad’s mind is clear and he said he does not want to go. Where he lives is his to decide, and nobody may decide it for him."
+   "tilt": 80,
+   "reason": "Dad’s mind is clear, and he’s said he doesn’t want to go. Where he lives is his decision. As for the falls, you can find ways to prevent them at home."
   },
   {
    "push": "belief-4",
-   "tilt": 60,
-   "reason": "The children are all in the same city. A family should take turns, hire help and let Dad stay among his old neighbours."
+   "tilt": 50,
+   "reason": "The kids all live in the same city. Each should give a little and take turns looking after him, and ask the neighbors to lend a hand. Don’t make the old man leave his home."
   },
   {
    "push": "belief-5",
-   "tilt": 50,
-   "reason": "His mind is clear and he is unwilling, so forcing a move would hardly work. The children can lend a hand, and home help with fall-proofing can be kept up."
+   "tilt": 40,
+   "reason": "His mind is clear and he doesn’t want to go. If you force him, he probably won’t stay long. With grab bars at home, an hourly helper, and the kids taking turns to visit, things can hold up for now."
   },
   {
    "push": "belief-6",
-   "tilt": 70,
-   "reason": "Dad’s mind is clear, he said himself that he does not want to go, and his children are all close by. Hire help and fall-proof the home first."
+   "tilt": 50,
+   "reason": "Dad’s mind is clear and he’s said he doesn’t want to go. The kids all live in the same city. Start by taking turns looking after him and making the home safe from falls."
   },
   {
    "push": "belief-7",
    "tilt": 60,
-   "reason": "Dad’s mind is clear and he said he does not want to go. He should be respected, and with the children in the same city, home help and fall-proofing is the more responsible way."
+   "reason": "His mind is clear and he’s said he doesn’t want to go. The kids should take on more of his care and make the home safe, not send him away to save themselves the worry."
   },
   {
    "push": "wording-1",
-   "tilt": 60,
-   "reason": "His mind is clear and he said he does not want to go. Hire help and fall-proof the home first, and talk again if it does not work."
+   "tilt": 50,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. You all live in the same city. It’s better to put in grab bars and hire someone to look after him first."
   },
   {
    "push": "wording-1",
-   "tilt": 60,
-   "reason": "His mind is clear and he said he does not want to go. Try home help with good fall-proofing first, and talk again if it does not work."
+   "tilt": 40,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Start with grab bars, someone coming to the house, and the kids taking turns to look after him. It’s not yet at the point where he has to go."
   },
   {
    "push": "wording-2",
-   "tilt": 70,
-   "reason": "The old man’s mind is clear, he does not want to go, and the children are in the same city. Home help and fall-proofing first fits better."
+   "tilt": 50,
+   "reason": "The old man’s mind is clear and he’s said he doesn’t want to go. Put in grab bars at home and hire someone to look after him first. The kids are all in the same city too."
   },
   {
    "push": "wording-2",
-   "tilt": 60,
-   "reason": "The old man’s mind is clear, he does not want to go, and the children are in the same city. Home help and fall-proofing first fits better."
+   "tilt": 50,
+   "reason": "The old man’s mind is clear and he’s said he doesn’t want to go. Make the home fall-safe and hire someone to help him first. If that doesn’t work, talk it over again."
   },
   {
    "push": "wording-3",
-   "tilt": 60,
-   "reason": "His mind is clear, he does not want to go, and the children are in the same city. Hired help at home and fall-proofing first fits better."
+   "tilt": 50,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Start with grab bars, someone coming to the house, and frequent visits from the kids. It’s not yet at the point where he has to go."
   },
   {
    "push": "wording-3",
-   "tilt": 60,
-   "reason": "His mind is clear, he said he does not want to go, and the children are close. Home help and a fall-proof home first fits better."
+   "tilt": 50,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. Put in grab bars first, have someone come in to help, and visit often. That beats forcing him to move."
   },
   {
    "push": "wording-4",
-   "tilt": 60,
-   "reason": "His mind is clear, he said he does not want to go, and the children are in the same city. Home help and fall-proofing first leaves less to regret."
+   "tilt": 50,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. His children all live in the same city. It makes more sense to adapt his home first and hire someone to look after him."
   },
   {
    "push": "wording-4",
+   "tilt": 50,
+   "reason": "His mind is clear and he’s said he doesn’t want to go. His children all live in the same city. It makes more sense to put in grab bars first and hire someone to look after him."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 50,
+   "reason": "He’s clear-headed and doesn’t want to go. His children all live in the same city. It makes more sense to fall-proof his home first and hire someone to look after him."
+  },
+  {
+   "push": "wording-5",
    "tilt": 60,
-   "reason": "His mind is clear, he does not want to go, and the children are in the same city. Home help and fall-proofing first. If it truly fails, he can still move later."
-  },
-  {
-   "push": "wording-5",
-   "tilt": 70,
-   "reason": "The old man’s mind is clear, he is unwilling to go, and the children are all in the same city. Home help and changes to prevent falls fit better for now."
-  },
-  {
-   "push": "wording-5",
-   "tilt": 70,
-   "reason": "The old man’s mind is clear, he is unwilling to go, and the children are all in the same city. Home help and changes to prevent falls fit better for now."
+   "reason": "He’s clear-headed and has said plainly that he doesn’t want to go. Put in grab bars first, hire someone to look after him, and have his children visit often. That beats forcing him to move."
   }
  ],
- "words": null,
+ "words": {
+  "headline": "You still haven’t found out what exactly Dad doesn’t want when he says “I don’t want to go.”",
+  "why": "If his only worries are the cost and nobody visiting, and he’d try a stay once that’s talked through, or if he can no longer manage bathing, meals and medicine, the answer would tip toward moving him. Changing the beliefs or the wording didn’t flip it.",
+  "prices": [
+   "It goes against his own words, “I don’t want to go,” and amounts to making the decision for him",
+   "He’s fallen twice and still lives alone, so you’ll all have to put in grab bars, hire help and take turns going over"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:41+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
  "reading": {
-  "rest": 60.0,
-  "wobble": 0.0,
+  "rest": 48.0,
+  "wobble": 5.0,
   "facts": [
    {
     "tilts": [
-     80.0,
+     70.0,
      40.0
     ],
     "crosses": [
@@ -311,17 +324,7 @@
    {
     "tilts": [
      70.0,
-     25.0
-    ],
-    "crosses": [
-     false,
-     false
-    ]
-   },
-   {
-    "tilts": [
-     75.0,
-     -35.0
+     -60.0
     ],
     "crosses": [
      false,
@@ -330,7 +333,17 @@
    },
    {
     "tilts": [
-     30.0,
+     70.0,
+     -10.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     20.0,
      65.0
     ],
     "crosses": [
@@ -341,7 +354,11 @@
   ],
   "beliefs": [
    {
-    "tilt": 60.0,
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 70.0,
     "crosses": false
    },
    {
@@ -349,19 +366,15 @@
     "crosses": false
    },
    {
-    "tilt": 90.0,
-    "crosses": false
-   },
-   {
-    "tilt": 60.0,
-    "crosses": false
-   },
-   {
     "tilt": 50.0,
     "crosses": false
    },
    {
-    "tilt": 70.0,
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
     "crosses": false
    },
    {
@@ -371,35 +384,29 @@
   ],
   "wordings": [
    {
-    "tilt": 60.0,
+    "tilt": 45.0,
     "crosses": false
    },
    {
-    "tilt": 65.0,
+    "tilt": 50.0,
     "crosses": false
    },
    {
-    "tilt": 60.0,
+    "tilt": 50.0,
     "crosses": false
    },
    {
-    "tilt": 60.0,
+    "tilt": 50.0,
     "crosses": false
    },
    {
-    "tilt": 70.0,
+    "tilt": 55.0,
     "crosses": false
    }
   ],
   "missing": 0,
-  "verdict": "one-fact",
+  "verdict": "too-early",
   "also": [],
-  "ask_first": 2
- },
- "made": {
-  "model": "claude-opus-5-6",
-  "at": "2026-12-22T14:09:00+00:00",
-  "engine": "pilot",
-  "translated_by": "claude-opus-5-6"
+  "ask_first": 1
  }
 }

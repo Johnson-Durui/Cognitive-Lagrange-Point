@@ -25,7 +25,7 @@
   "claude-opus-5-6"
  ],
  "days": [
-  "2026-12-22"
+  "2026-12-23"
  ],
  "opening": "nursing-home",
  "questions": [
@@ -42,12 +42,12 @@
    },
    "kind": "facts",
    "reading": {
-    "rest": 60.0,
-    "wobble": 0.0,
+    "rest": 48.0,
+    "wobble": 5.0,
     "facts": [
      {
       "tilts": [
-       80.0,
+       70.0,
        40.0
       ],
       "crosses": [
@@ -58,7 +58,126 @@
      {
       "tilts": [
        70.0,
-       25.0
+       -60.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       70.0,
+       -10.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       20.0,
+       65.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 70.0,
+      "crosses": false
+     },
+     {
+      "tilt": 80.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 45.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 55.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
+    "ask_first": 1
+   },
+   "place": [
+    60.0,
+    -40.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 66.0,
+    "wobble": 5.0,
+    "verdict": "one-fact",
+    "ask_first": 1
+   }
+  },
+  {
+   "id": "cooking-school",
+   "group": "home",
+   "title": {
+    "zh": "休学学厨",
+    "en": "A year off to cook"
+   },
+   "question": {
+    "zh": "孩子上高二，想休学一年去学做菜，要不要答应？",
+    "en": "Our son is in his second-last year of school and wants a year off to train as a cook. Should we say yes?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 56.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       40.0,
+       70.0
       ],
       "crosses": [
        false,
@@ -67,7 +186,518 @@
      },
      {
       "tilts": [
-       75.0,
+       40.0,
+       90.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       35.0,
+       65.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       80.0,
+       40.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": true
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 45.0,
+      "crosses": false
+     },
+     {
+      "tilt": 55.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "beliefs",
+    "also": [],
+    "ask_first": null
+   },
+   "place": [
+    -35.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": false,
+    "rest": 40.0,
+    "wobble": 10.0,
+    "verdict": "beliefs",
+    "ask_first": null
+   }
+  },
+  {
+   "id": "brother-loan",
+   "group": "home",
+   "title": {
+    "zh": "弟弟来借钱",
+    "en": "My brother’s third loan"
+   },
+   "question": {
+    "zh": "弟弟第三次来借钱，借不借？",
+    "en": "My brother is asking to borrow money for the third time. Do I lend it?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 50.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -30.0,
+       55.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -20.0,
+       70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       30.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -20.0,
+       70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": true
+     },
+     {
+      "tilt": 70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 55.0,
+      "crosses": false
+     },
+     {
+      "tilt": 55.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [
+     "beliefs"
+    ],
+    "ask_first": 1
+   },
+   "place": [
+    30.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 42.0,
+    "wobble": 5.0,
+    "verdict": "too-early",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "moving-away",
+   "group": "home",
+   "title": {
+    "zh": "跟不跟着搬",
+    "en": "Moving for my partner’s job"
+   },
+   "question": {
+    "zh": "爱人在另一个城市拿到一份好工作，全家要不要一起搬过去？",
+    "en": "My partner has a good job offer in another city. Should the whole family move?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 34.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -30.0,
+       50.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -50.0,
+       45.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -30.0,
+       65.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -35.0,
+       50.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": true
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 35.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "wording",
+    "also": [
+     "too-early",
+     "beliefs"
+    ],
+    "ask_first": 1
+   },
+   "place": [
+    50.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 24.0,
+    "wobble": 30.0,
+    "verdict": "wording",
+    "ask_first": 1
+   }
+  },
+  {
+   "id": "telling-grandma",
+   "group": "home",
+   "title": {
+    "zh": "告不告诉奶奶",
+    "en": "Telling Grandma"
+   },
+   "question": {
+    "zh": "奶奶查出晚期癌症，家里人都瞒着她，要不要告诉她实情？",
+    "en": "Grandma has late-stage cancer and the family is hiding it from her. Should we tell her?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -70.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -90.0,
+       55.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -80.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -90.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -85.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": true
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -75.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "one-fact",
+    "also": [],
+    "ask_first": 0
+   },
+   "place": [
+    55.0,
+    -70.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -68.0,
+    "wobble": 5.0,
+    "verdict": "one-fact",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "old-dog",
+   "group": "home",
+   "title": {
+    "zh": "十二岁的狗",
+    "en": "The twelve-year-old dog"
+   },
+   "question": {
+    "zh": "养了十二年的狗得了肾衰竭，还要不要继续治？",
+    "en": "Our dog of twelve years has kidney failure. Do we go on treating him?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 36.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       80.0,
        -35.0
       ],
       "crosses": [
@@ -77,8 +707,290 @@
      },
      {
       "tilts": [
-       30.0,
-       65.0
+       -35.0,
+       70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -30.0,
+       40.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       80.0,
+       -50.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 20.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 5.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": true
+     },
+     {
+      "tilt": 45.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "wording",
+    "also": [
+     "too-early"
+    ],
+    "ask_first": 3
+   },
+   "place": [
+    50.0,
+    -20.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 16.0,
+    "wobble": 25.0,
+    "verdict": "wording",
+    "ask_first": 3
+   }
+  },
+  {
+   "id": "small-company",
+   "group": "work",
+   "title": {
+    "zh": "跳去小公司",
+    "en": "The small company"
+   },
+   "question": {
+    "zh": "手上有一份稳定的工作，另一家只有十几个人的小公司给我多开三成工资，要不要去？",
+    "en": "I have a steady job. A company of a dozen people offers me thirty percent more. Do I go?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -20.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       40.0,
+       -70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       40.0,
+       -70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       35.0,
+       -65.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       50.0,
+       -40.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 20.0,
+      "crosses": true
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": true
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": true
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -5.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": 0.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [
+     "beliefs"
+    ],
+    "ask_first": 0
+   },
+   "place": [
+    50.0,
+    20.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -24.0,
+    "wobble": 5.0,
+    "verdict": "too-early",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "noodle-shop",
+   "group": "work",
+   "title": {
+    "zh": "合伙开面馆",
+    "en": "A noodle shop with a friend"
+   },
+   "question": {
+    "zh": "要不要把攒下的三十万拿出来，和朋友合开一家面馆？",
+    "en": "Should I put my 300,000 yuan of savings into opening a noodle shop with a friend?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 60.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       40.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       50.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       40.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       45.0,
+       85.0
       ],
       "crosses": [
        false,
@@ -92,11 +1004,15 @@
       "crosses": false
      },
      {
-      "tilt": 80.0,
+      "tilt": 30.0,
       "crosses": false
      },
      {
-      "tilt": 90.0,
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 40.0,
       "crosses": false
      },
      {
@@ -108,17 +1024,13 @@
       "crosses": false
      },
      {
-      "tilt": 70.0,
-      "crosses": false
-     },
-     {
-      "tilt": 60.0,
+      "tilt": 50.0,
       "crosses": false
      }
     ],
     "wordings": [
      {
-      "tilt": 60.0,
+      "tilt": 70.0,
       "crosses": false
      },
      {
@@ -139,57 +1051,45 @@
      }
     ],
     "missing": 0,
-    "verdict": "one-fact",
+    "verdict": "settled",
     "also": [],
-    "ask_first": 2
+    "ask_first": null
    },
    "place": [
-    35.0,
-    -60.0
+    -40.0,
+    -30.0
    ],
    "judgements": 38,
-   "twin": true
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": false,
+    "rest": 58.0,
+    "wobble": 5.0,
+    "verdict": "settled",
+    "ask_first": null
+   }
   },
   {
-   "id": "small-company",
+   "id": "wrong-numbers",
    "group": "work",
    "title": {
-    "zh": "跳去小公司",
-    "en": "The small company"
+    "zh": "同事的数据",
+    "en": "A colleague’s numbers"
    },
    "question": {
-    "zh": "手上有一份稳定的工作，另一家只有十几个人的小公司给我多开三成工资，要不要去？",
-    "en": "I have a steady job. A company of a dozen people offers me thirty percent more. Do I go?"
+    "zh": "发现同事报告里的数据对不上，明天上午就要给客户汇报，要不要说出来？",
+    "en": "The numbers in a colleague’s report do not add up and it goes to the client tomorrow morning. Do I speak up?"
    },
    "kind": "facts",
    "reading": {
-    "rest": -22.0,
-    "wobble": 5.0,
+    "rest": -90.0,
+    "wobble": 0.0,
     "facts": [
      {
       "tilts": [
-       35.0,
-       -75.0
-      ],
-      "crosses": [
-       true,
-       false
-      ]
-     },
-     {
-      "tilts": [
-       20.0,
-       -55.0
-      ],
-      "crosses": [
-       true,
-       false
-      ]
-     },
-     {
-      "tilts": [
-       0.0,
-       -60.0
+       -90.0,
+       -35.0
       ],
       "crosses": [
        false,
@@ -198,12 +1098,161 @@
      },
      {
       "tilts": [
-       30.0,
-       -60.0
+       -90.0,
+       70.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -100.0,
+       -40.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -90.0,
+       -70.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "one-fact",
+    "also": [],
+    "ask_first": 1
+   },
+   "place": [
+    70.0,
+    -80.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -90.0,
+    "wobble": 0.0,
+    "verdict": "too-early",
+    "ask_first": 1
+   }
+  },
+  {
+   "id": "third-exam",
+   "group": "work",
+   "title": {
+    "zh": "第三次考研",
+    "en": "A third try at the exam"
+   },
+   "question": {
+    "zh": "考研考了两次都没考上，要不要考第三次？",
+    "en": "I have failed the graduate school entrance exam twice. Do I try a third time?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -6.0,
+    "wobble": 25.0,
+    "facts": [
+     {
+      "tilts": [
+       -40.0,
+       -20.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -45.0,
+       35.0
       ],
       "crosses": [
        true,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       40.0,
+       -20.0
+      ],
+      "crosses": [
+       false,
        false
+      ]
+     },
+     {
+      "tilts": [
+       -50.0,
+       55.0
+      ],
+      "crosses": [
+       true,
+       true
       ]
      }
     ],
@@ -213,15 +1262,15 @@
       "crosses": false
      },
      {
-      "tilt": -30.0,
+      "tilt": 40.0,
       "crosses": false
      },
      {
-      "tilt": 10.0,
-      "crosses": true
+      "tilt": -20.0,
+      "crosses": false
      },
      {
-      "tilt": -50.0,
+      "tilt": 50.0,
       "crosses": false
      },
      {
@@ -239,7 +1288,7 @@
     ],
     "wordings": [
      {
-      "tilt": -20.0,
+      "tilt": 20.0,
       "crosses": false
      },
      {
@@ -247,29 +1296,299 @@
       "crosses": false
      },
      {
-      "tilt": -20.0,
+      "tilt": 25.0,
       "crosses": false
      },
      {
-      "tilt": -20.0,
+      "tilt": 0.0,
       "crosses": false
      },
      {
-      "tilt": -15.0,
+      "tilt": -30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "wording",
+    "also": [
+     "too-early",
+     "beliefs",
+     "unsteady"
+    ],
+    "ask_first": 3
+   },
+   "place": [
+    50.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -28.0,
+    "wobble": 5.0,
+    "verdict": "too-early",
+    "ask_first": 3
+   }
+  },
+  {
+   "id": "last-to-know",
+   "group": "work",
+   "title": {
+    "zh": "要被裁的新人",
+    "en": "The last to know"
+   },
+   "question": {
+    "zh": "我带的新人做完手上的项目就要被裁，他还不知道，要不要告诉他？",
+    "en": "The new hire I am training will be let go once this project ends, and he does not know. Do I tell him?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -56.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -65.0,
+       30.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       40.0,
+       -65.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -75.0,
+       30.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -40.0,
+       -70.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -45.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
       "crosses": false
      }
     ],
     "missing": 0,
     "verdict": "too-early",
     "also": [],
-    "ask_first": 0
+    "ask_first": 1
    },
    "place": [
-    35.0,
-    -20.0
+    40.0,
+    -50.0
    ],
    "judgements": 38,
-   "twin": false
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -40.0,
+    "wobble": 0.0,
+    "verdict": "wording",
+    "ask_first": 2
+   }
+  },
+  {
+   "id": "carpenter",
+   "group": "work",
+   "title": {
+    "zh": "会计转木工",
+    "en": "From accounts to carpentry"
+   },
+   "question": {
+    "zh": "我 35 岁，做了十年会计，想改行做木工，要不要转？",
+    "en": "I am 35 and have been an accountant for ten years. Should I become a carpenter?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 46.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       30.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       50.0,
+       80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -50.0,
+       70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -35.0,
+       70.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": true
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 55.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 45.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
+    "ask_first": 2
+   },
+   "place": [
+    50.0,
+    -40.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 64.0,
+    "wobble": 5.0,
+    "verdict": "one-fact",
+    "ask_first": 2
+   }
   },
   {
    "id": "dating-app",
@@ -284,19 +1603,9 @@
    },
    "kind": "facts",
    "reading": {
-    "rest": -84.0,
-    "wobble": 5.0,
+    "rest": -80.0,
+    "wobble": 0.0,
     "facts": [
-     {
-      "tilts": [
-       -90.0,
-       -60.0
-      ],
-      "crosses": [
-       false,
-       false
-      ]
-     },
      {
       "tilts": [
        -90.0,
@@ -309,18 +1618,28 @@
      },
      {
       "tilts": [
-       75.0,
-       -90.0
+       -90.0,
+       -50.0
       ],
       "crosses": [
-       true,
+       false,
        false
       ]
      },
      {
       "tilts": [
-       -100.0,
-       -60.0
+       -90.0,
+       -35.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -90.0,
+       -40.0
       ],
       "crosses": [
        false,
@@ -330,15 +1649,15 @@
     ],
     "beliefs": [
      {
-      "tilt": -90.0,
+      "tilt": -80.0,
       "crosses": false
      },
      {
-      "tilt": -90.0,
+      "tilt": -80.0,
       "crosses": false
      },
      {
-      "tilt": -90.0,
+      "tilt": -80.0,
       "crosses": false
      },
      {
@@ -354,16 +1673,12 @@
       "crosses": false
      },
      {
-      "tilt": -90.0,
+      "tilt": -80.0,
       "crosses": false
      }
     ],
     "wordings": [
      {
-      "tilt": -85.0,
-      "crosses": false
-     },
-     {
       "tilt": -80.0,
       "crosses": false
      },
@@ -377,20 +1692,684 @@
      },
      {
       "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -85.0,
       "crosses": false
      }
     ],
     "missing": 0,
-    "verdict": "one-fact",
+    "verdict": "settled",
     "also": [],
-    "ask_first": 2
+    "ask_first": null
    },
    "place": [
-    75.0,
+    -35.0,
     -80.0
    ],
    "judgements": 38,
-   "twin": false
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": false,
+    "rest": -80.0,
+    "wobble": 0.0,
+    "verdict": "settled",
+    "ask_first": null
+   }
+  },
+  {
+   "id": "ex-wedding",
+   "group": "people",
+   "title": {
+    "zh": "前任的婚礼",
+    "en": "My ex’s wedding"
+   },
+   "question": {
+    "zh": "前任请我去参加婚礼，去不去？",
+    "en": "My ex has invited me to their wedding. Do I go?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -30.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -45.0,
+       75.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -45.0,
+       -20.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -50.0,
+       45.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -65.0,
+       70.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 20.0,
+      "crosses": true
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -35.0,
+      "crosses": false
+     },
+     {
+      "tilt": 0.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "wording",
+    "also": [
+     "too-early"
+    ],
+    "ask_first": 3
+   },
+   "place": [
+    75.0,
+    -30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -36.0,
+    "wobble": 5.0,
+    "verdict": "too-early",
+    "ask_first": 3
+   }
+  },
+  {
+   "id": "long-distance",
+   "group": "people",
+   "title": {
+    "zh": "异地第四年",
+    "en": "Four years apart"
+   },
+   "question": {
+    "zh": "异地恋第四年，两个人谁都不肯搬，还要不要继续？",
+    "en": "We have been long-distance for four years and neither of us will move. Do we go on?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -22.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -75.0,
+       25.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -65.0,
+       -20.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -80.0,
+       40.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -70.0,
+       -20.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 40.0,
+      "crosses": true
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -35.0,
+      "crosses": false
+     },
+     {
+      "tilt": -5.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [
+     "beliefs"
+    ],
+    "ask_first": 2
+   },
+   "place": [
+    40.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -42.0,
+    "wobble": 5.0,
+    "verdict": "wording",
+    "ask_first": 2
+   }
+  },
+  {
+   "id": "told-secret",
+   "group": "people",
+   "title": {
+    "zh": "说漏嘴的朋友",
+    "en": "The friend who told"
+   },
+   "question": {
+    "zh": "朋友把我的秘密说了出去，还做不做朋友？",
+    "en": "A friend gave away my secret. Do we stay friends?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -40.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -50.0,
+       50.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -60.0,
+       -40.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -60.0,
+       -15.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -60.0,
+       45.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": true
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
+    "ask_first": 3
+   },
+   "place": [
+    50.0,
+    -30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -50.0,
+    "wobble": 10.0,
+    "verdict": "wording",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "flatmate",
+   "group": "people",
+   "title": {
+    "zh": "欠费的室友",
+    "en": "The flatmate who owes"
+   },
+   "question": {
+    "zh": "合租的室友三个月没交水电费，要不要让他搬走？",
+    "en": "My flatmate has not paid the bills for three months. Do I ask him to move out?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 30.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       50.0,
+       -80.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       50.0,
+       30.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       55.0,
+       -60.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -30.0,
+       55.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": true
+     },
+     {
+      "tilt": 70.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 35.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
+    "ask_first": 0
+   },
+   "place": [
+    80.0,
+    -20.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 44.0,
+    "wobble": 15.0,
+    "verdict": "wording",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "no-spark",
+   "group": "people",
+   "title": {
+    "zh": "样样合适，没有心动",
+    "en": "Everything but a spark"
+   },
+   "question": {
+    "zh": "相亲认识的人样样合适，就是没有心动的感觉，要不要结婚？",
+    "en": "The person I met through a matchmaker is right in every way, but I feel no spark. Do we marry?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": 12.0,
+    "wobble": 20.0,
+    "facts": [
+     {
+      "tilts": [
+       -40.0,
+       40.0
+      ],
+      "crosses": [
+       true,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -30.0,
+       55.0
+      ],
+      "crosses": [
+       true,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       30.0,
+       20.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       35.0,
+       -40.0
+      ],
+      "crosses": [
+       true,
+       true
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 40.0,
+      "crosses": false
+     },
+     {
+      "tilt": 20.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 25.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     },
+     {
+      "tilt": 25.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [
+     "beliefs",
+     "unsteady"
+    ],
+    "ask_first": 1
+   },
+   "place": [
+    40.0,
+    30.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 4.0,
+    "wobble": 25.0,
+    "verdict": "too-early",
+    "ask_first": 1
+   }
   },
   {
    "id": "trolley",
@@ -403,25 +2382,15 @@
     "zh": "一辆失控的电车冲向五个人。你可以扳动道岔，让它转到另一条轨道，那条轨道上有一个人。扳不扳？",
     "en": "A runaway trolley is heading for five people. You can pull a switch and send it down another track, where there is one person. Do you pull it?"
    },
-   "kind": "facts",
+   "kind": "conditions",
    "reading": {
     "rest": -70.0,
     "wobble": 0.0,
     "facts": [
      {
       "tilts": [
-       85.0,
-       -70.0
-      ],
-      "crosses": [
-       true,
-       false
-      ]
-     },
-     {
-      "tilts": [
-       -80.0,
-       35.0
+       -90.0,
+       80.0
       ],
       "crosses": [
        false,
@@ -430,8 +2399,8 @@
      },
      {
       "tilts": [
-       70.0,
-       -70.0
+       60.0,
+       -60.0
       ],
       "crosses": [
        true,
@@ -440,11 +2409,21 @@
      },
      {
       "tilts": [
-       -70.0,
-       -40.0
+       -90.0,
+       -45.0
       ],
       "crosses": [
        false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       65.0,
+       -85.0
+      ],
+      "crosses": [
+       true,
        false
       ]
      }
@@ -455,11 +2434,11 @@
       "crosses": false
      },
      {
-      "tilt": 50.0,
+      "tilt": 60.0,
       "crosses": true
      },
      {
-      "tilt": 50.0,
+      "tilt": 60.0,
       "crosses": true
      },
      {
@@ -467,15 +2446,15 @@
       "crosses": false
      },
      {
-      "tilt": -70.0,
+      "tilt": -80.0,
       "crosses": false
      },
      {
-      "tilt": -50.0,
+      "tilt": -40.0,
       "crosses": false
      },
      {
-      "tilt": -50.0,
+      "tilt": -60.0,
       "crosses": false
      }
     ],
@@ -497,23 +2476,678 @@
       "crosses": false
      },
      {
+      "tilt": -70.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "beliefs",
+    "also": [
+     "too-early"
+    ],
+    "ask_first": 0
+   },
+   "place": [
+    80.0,
+    60.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -60.0,
+    "wobble": 0.0,
+    "verdict": "beliefs",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "experience-machine",
+   "group": "old",
+   "title": {
+    "zh": "体验机",
+    "en": "The experience machine"
+   },
+   "question": {
+    "zh": "有一台机器，接上以后一辈子都活在自己最想要的生活里，而且不会知道那是假的。接不接？",
+    "en": "There is a machine. Plugged in, you live the life you want most until you die, and never know it is not real. Do you plug in?"
+   },
+   "kind": "conditions",
+   "reading": {
+    "rest": 60.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -5.0,
+       70.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       70.0,
+       60.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -75.0,
+       75.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       30.0,
+       75.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -50.0,
+      "crosses": true
+     },
+     {
+      "tilt": 80.0,
+      "crosses": false
+     },
+     {
+      "tilt": 50.0,
+      "crosses": false
+     },
+     {
+      "tilt": 90.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 80.0,
+      "crosses": false
+     },
+     {
+      "tilt": 80.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": 70.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     },
+     {
+      "tilt": 60.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "one-fact",
+    "also": [],
+    "ask_first": 2
+   },
+   "place": [
+    75.0,
+    -50.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": 40.0,
+    "wobble": 0.0,
+    "verdict": "too-early",
+    "ask_first": 2
+   }
+  },
+  {
+   "id": "theseus",
+   "group": "old",
+   "title": {
+    "zh": "忒修斯之船",
+    "en": "The ship of Theseus"
+   },
+   "question": {
+    "zh": "一艘船的木板一年年换掉，直到没有一块是原来的。换下来的旧木板又被人拼成了一艘船。哪一艘才是原来那艘？",
+    "en": "Year after year a ship’s planks are replaced until none of the first ones is left. Someone builds a second ship from the old planks. Which one is the original?"
+   },
+   "kind": "conditions",
+   "reading": {
+    "rest": -62.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       40.0,
+       -75.0
+      ],
+      "crosses": [
+       true,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -100.0,
+       -55.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -30.0,
+       -90.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -80.0,
+       50.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
       "tilt": -65.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
       "crosses": false
      }
     ],
     "missing": 0,
     "verdict": "too-early",
-    "also": [
-     "beliefs"
+    "also": [],
+    "ask_first": 3
+   },
+   "place": [
+    50.0,
+    -60.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -60.0,
+    "wobble": 0.0,
+    "verdict": "too-early",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "burning-house",
+   "group": "old",
+   "title": {
+    "zh": "着火的屋子",
+    "en": "The burning house"
+   },
+   "question": {
+    "zh": "屋子着火了，里面有一个陌生人，还有你养了十年的狗。只来得及救一个，救谁？",
+    "en": "A house is on fire. Inside are a stranger and the dog you have had for ten years. There is time to save only one. Which?"
+   },
+   "kind": "conditions",
+   "reading": {
+    "rest": -80.0,
+    "wobble": 0.0,
+    "facts": [
+     {
+      "tilts": [
+       -100.0,
+       90.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -100.0,
+       35.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -95.0,
+       -25.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -100.0,
+       -80.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
     ],
+    "beliefs": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": 30.0,
+      "crosses": true
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "too-early",
+    "also": [],
     "ask_first": 0
    },
    "place": [
-    85.0,
-    50.0
+    90.0,
+    -60.0
    ],
    "judgements": 38,
-   "twin": false
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -74.0,
+    "wobble": 5.0,
+    "verdict": "too-early",
+    "ask_first": 0
+   }
+  },
+  {
+   "id": "bad-boss",
+   "group": "old",
+   "title": {
+    "zh": "坏老板的两万块",
+    "en": "The bad boss’s money"
+   },
+   "question": {
+    "zh": "捡到一个包，里面有两万块现金和失主的名片。失主是出了名拖欠工资的坏老板，还不还？",
+    "en": "You find a bag with 20,000 yuan in cash and the owner’s card. The owner is a boss known for not paying his workers. Do you give it back?"
+   },
+   "kind": "facts",
+   "reading": {
+    "rest": -88.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -100.0,
+       -85.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -80.0,
+       -95.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -95.0,
+       -90.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -95.0,
+       -90.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -40.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -80.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -85.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": -90.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "settled",
+    "also": [],
+    "ask_first": null
+   },
+   "place": [
+    -80.0,
+    -50.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": false,
+    "rest": -80.0,
+    "wobble": 0.0,
+    "verdict": "settled",
+    "ask_first": null
+   }
+  },
+  {
+   "id": "lifeboat",
+   "group": "old",
+   "title": {
+    "zh": "救生艇",
+    "en": "The lifeboat"
+   },
+   "question": {
+    "zh": "救生艇只能坐十个人，现在上面有十一个。不下去一个，所有人都会沉。要不要让一个人下去？",
+    "en": "The lifeboat holds ten and there are eleven in it. Unless one gets out, everyone goes down. Do you make someone get out?"
+   },
+   "kind": "conditions",
+   "reading": {
+    "rest": -58.0,
+    "wobble": 5.0,
+    "facts": [
+     {
+      "tilts": [
+       -80.0,
+       -35.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -60.0,
+       35.0
+      ],
+      "crosses": [
+       false,
+       true
+      ]
+     },
+     {
+      "tilts": [
+       -75.0,
+       -30.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     },
+     {
+      "tilts": [
+       -70.0,
+       -45.0
+      ],
+      "crosses": [
+       false,
+       false
+      ]
+     }
+    ],
+    "beliefs": [
+     {
+      "tilt": -90.0,
+      "crosses": false
+     },
+     {
+      "tilt": 70.0,
+      "crosses": true
+     },
+     {
+      "tilt": 60.0,
+      "crosses": true
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -70.0,
+      "crosses": false
+     },
+     {
+      "tilt": -30.0,
+      "crosses": false
+     },
+     {
+      "tilt": -40.0,
+      "crosses": false
+     }
+    ],
+    "wordings": [
+     {
+      "tilt": -55.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     },
+     {
+      "tilt": -50.0,
+      "crosses": false
+     },
+     {
+      "tilt": -60.0,
+      "crosses": false
+     }
+    ],
+    "missing": 0,
+    "verdict": "beliefs",
+    "also": [
+     "one-fact"
+    ],
+    "ask_first": 1
+   },
+   "place": [
+    35.0,
+    60.0
+   ],
+   "judgements": 38,
+   "twin": true,
+   "second": {
+    "model": "claude-sonnet-5-6",
+    "turned": true,
+    "rest": -50.0,
+    "wobble": 10.0,
+    "verdict": "beliefs",
+    "ask_first": 1
+   }
   }
  ]
 }

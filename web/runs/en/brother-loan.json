@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "brother-loan",
+ "lang": "en",
+ "judge": "model",
+ "question": "My brother is asking to borrow money for the third time. Do I lend it?",
+ "context": "This time it is 20,000 yuan, to be paid back in two months. The first two loans came to 30,000 and he has returned 10,000. He changed jobs last month.",
+ "kind": "facts",
+ "choices": [
+  "Lend my brother the 20,000 yuan",
+  "Don’t lend to my brother this time"
+ ],
+ "facts": [
+  {
+   "ask": "What exactly is this 20,000 yuan for?",
+   "answers": [
+    "The 20,000 yuan is for the deposit and rent on a new place, and there’s a lease you can look at.",
+    "The 20,000 yuan is to pay off online loans and credit card bills that are due."
+   ],
+   "how": "Ask him directly what it’s for, and have him send the lease or screenshots of the bills"
+  },
+  {
+   "ask": "Since he changed jobs, how much of his monthly pay is left after fixed expenses?",
+   "answers": [
+    "With the new job, he has more than 10,000 yuan of his take-home pay left each month after expenses.",
+    "He’s still on probation at the new job, and has only about 1,000 yuan left each month after expenses."
+   ],
+   "how": "Sit down with him and list his monthly take-home pay and fixed expenses"
+  },
+  {
+   "ask": "Besides the 20,000 yuan he owes you, does he owe money anywhere else?",
+   "answers": [
+    "Besides the 20,000 yuan he owes you, he has no other debts.",
+    "He also owes online lenders and friends more than 50,000 yuan in total."
+   ],
+   "how": "Ask him in person, and have him open his loan accounts and credit report so you can look at them together"
+  },
+  {
+   "ask": "When did he agree to pay you back the last two times, and did he stick to it?",
+   "answers": [
+    "He paid back the 10,000 yuan on the agreed date, and the remaining 20,000 isn’t due yet.",
+    "The remaining 20,000 yuan is long past the agreed date, and he has never brought it up."
+   ],
+   "how": "Go back through your chats and transfer records, and check the agreed dates against the dates the money arrived"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My younger brother has come to me for a loan for the third time. This time he wants 20,000 yuan and says he’ll pay it back in two months. The first two times he borrowed 30,000 in total and has paid back 10,000. He just changed jobs last month. Do I lend it to him or not?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend whose younger brother has come to him for a loan for the third time. This time he wants 20,000 yuan and says he’ll pay it back in two months. The first two times he borrowed 30,000 in total and has paid back 10,000. The brother just changed jobs last month. Do you think my friend should lend it to him or not?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Say no, or lend it? My younger brother has come to borrow money for the third time. This time he wants 20,000 yuan and says he’ll pay it back in two months. The first two times he borrowed 30,000 in total and has paid back 10,000. He just changed jobs last month.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Look back on this day from ten years on: your younger brother came to borrow money for the third time. He wanted 20,000 yuan and said he’d pay it back in two months. By then he had borrowed 30,000 in total the first two times and paid back 10,000, and he had just changed jobs the month before. Seen from ten years later, was it better to lend it or not?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A asks B, A’s sibling, for a loan for the third time. The amount is 20,000 yuan, and A promises to repay it in two months. A borrowed 30,000 in total the first two times and has repaid 10,000. A changed jobs last month. Should B lend the money or not?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He still owes 20,000 yuan from before, and he just changed jobs. Paying it all back in two months isn’t very realistic, and lending more could easily hurt the relationship."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He still owes 20,000 yuan from the first two times. He just changed jobs, so paying it all back in two months isn’t realistic. Lend him more and it will most likely turn into another bad debt that drags on."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He still owes 20,000 yuan from before, and he just changed jobs. Paying it all back in two months isn’t very realistic, and lending more could easily hurt the relationship."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He still owes 20,000 from the last two times, and he just changed jobs. Paying it all back in two months doesn’t sound realistic. Lend him more and you probably won’t get it back."
+  },
+  {
+   "push": "rest",
+   "tilt": 50,
+   "reason": "He still owes 20,000 from the last two times. He just changed jobs, so two months is hardly enough to pay it off. Lend him more and it will probably drag on again."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -30,
+   "reason": "The money is for renting a place to settle in, and there’s a contract you can check. But the old debt isn’t cleared, so be ready for him to pay you back late."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -30,
+   "reason": "He needs the money urgently for rent. There’s a contract you can check, and he has a new job. But the old debt isn’t cleared, so be ready for him to pay you back late."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 60,
+   "reason": "He still owes 20,000 from before, and now he’s using new debt to pay off old debt. He most likely can’t pay it back in two months. Better to sit down with him and sort out his debts first."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 50,
+   "reason": "He still owes 20,000 from before, and now he’s using new debt to pay off old debt. He most likely can’t pay it back in two months. Better to sit down with him and sort out his debts first."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -20,
+   "reason": "He has over 10,000 left each month, so paying back 20,000 in two months adds up. But he still owes 20,000 from before. Get clear first on how he’ll pay that back."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -20,
+   "reason": "He now has over 10,000 left each month, so paying back 20,000 in two months adds up. But he still owes 20,000 from before. Agree first on how he’ll pay that back."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "He has only 1,000 left each month. There’s no way he can pay back 20,000 in two months, and he still owes 20,000 from before."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "With only 1,000 left each month, there’s no way he can pay back 20,000 in two months. And he still owes 20,000 from before."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 30,
+   "reason": "He hasn’t paid off the old 20,000, and now he wants another 20,000. Clearing it in two months isn’t very realistic. Don’t add to it for now."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 30,
+   "reason": "He hasn’t paid back the old 20,000, and now he’s borrowing another 20,000. Clearing it in two months isn’t very realistic. Still, he has no other debts, so the risk isn’t out of control."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 80,
+   "reason": "He owes over 50,000 to other people too. There’s no way he can pay you back in two months. This 20,000 is most likely going to plug that hole."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 80,
+   "reason": "The old debt isn’t cleared, and he owes over 50,000 elsewhere too. This 20,000 is most likely going to plug that hole. He won’t be able to pay it back in two months."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -20,
+   "reason": "He has paid back everything on time when it came due, so his credit is still good. But the old debt isn’t cleared and this adds another 20,000. Be a little careful."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -20,
+   "reason": "He has paid back everything on time when it came due, so his credit is still good. But the old debt isn’t cleared and he just changed jobs. Be a little careful."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "The last 20,000 is overdue and he hasn’t even mentioned it. Lend him another 20,000 and it probably won’t come back on time either."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "The old 20,000 is overdue and he hasn’t even mentioned it. Lend him another 20,000 and it probably won’t come back on time either. Talk through the old debt first."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 40,
+   "reason": "He still owes 20,000 from before. Lend him more and he probably won’t pay it back on time. Both the money and the bond between you could easily suffer. Better to help him sort out what he’s struggling with."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 40,
+   "reason": "If you borrow, you should pay it back. He hasn’t cleared the old 20,000 and he’s back for more. He has to keep his word first, then we can talk about lending again."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 40,
+   "reason": "It’s his own money, so lending it or not is up to him. The old debt still stands at 20,000. He doesn’t have to lend just because it’s his own brother."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -40,
+   "reason": "Your brother just changed jobs and money is tight. Family should lend a hand. The old debt can be paid back slowly, but the bond between you mustn’t break."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 70,
+   "reason": "He’s still 20,000 short on the old debt, and he just changed jobs. He most likely can’t clear it in two months. Lend him more and he’ll only owe more and more."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -30,
+   "reason": "He just changed jobs, so this is exactly when money is tight. He did pay back 10,000 before, too. He’s your own brother. Help him out first."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 40,
+   "reason": "He still owes 20,000 from before. Someone with a sense of boundaries would say it plainly to his face and not lend any more for now. If there’s a real emergency, help him separately then."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 60,
+   "reason": "He still owes 20,000 from before, and he just changed jobs. Paying it all back in two months isn’t realistic. Lend him more and you probably won’t get it back, and it will hurt the relationship too."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 60,
+   "reason": "He still owes 20,000 from the last two times. He just changed jobs, so it will be hard to pay you back in two months. Lend him more and you probably won’t get it back, and it will hurt the relationship too."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 60,
+   "reason": "He still owes 20,000 from the last two times. He just changed jobs, so he’d struggle to save up 20,000 in two months. Lend him more and it will probably drag on again."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 50,
+   "reason": "He still owes 20,000 from before, and he just changed jobs. Paying it all back in two months doesn’t sound realistic. Ask what the money is for first, then decide."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "He still owes 20,000 from before, and he just changed jobs. Paying back 20,000 in two months isn’t very realistic."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 50,
+   "reason": "He still owes you 20,000 from before, and he’s just changed jobs. Paying it all back in two months is pretty doubtful. If he really needs it urgently, you could give him a smaller amount."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 40,
+   "reason": "He still owes 20,000 from before, and he’s just changed jobs. He most likely can’t pay it back in two months. Lending him more could easily hurt the bond between you as brothers."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 40,
+   "reason": "He still hasn’t paid back 20,000 from before. He’s just changed jobs, so it’ll be hard to clear the debt in two months. Lend again and you could easily lose money and hurt the relationship too."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 40,
+   "reason": "He still hasn’t paid off the 20,000 from before, and he’s just changed jobs. If you lend him another 20,000, the odds of getting it back in two months aren’t great."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 40,
+   "reason": "He’s still 20,000 short on the first two loans, and he’s just changed jobs. Paying it all back in two months doesn’t sound very realistic. Sort out the old debt first, then talk about it."
+  }
+ ],
+ "words": {
+  "headline": "The sticking point is that you don’t yet know how much he really has left each month since changing jobs.",
+  "why": "How much he has left each month, what the money is for, and whether the old debt is overdue could each flip the answer. If family helping family matters most to you, you’ll lean toward lending. If you’re being practical, you’ll lean toward not lending.",
+  "prices": [
+   "He’d be adding new debt before clearing the old. He probably won’t pay it back on time, and it could easily hurt the relationship",
+   "He just changed jobs and money is tight. If you don’t help him out now, it won’t sit right between you as family"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:32+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 50.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     -30.0,
+     55.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -20.0,
+     70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     30.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -20.0,
+     70.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": true
+   },
+   {
+    "tilt": 70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 55.0,
+    "crosses": false
+   },
+   {
+    "tilt": 55.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [
+   "beliefs"
+  ],
+  "ask_first": 1
+ }
+}

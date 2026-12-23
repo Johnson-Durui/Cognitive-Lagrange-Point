@@ -75,6 +75,8 @@ python -m lagrange verify web/runs
 
 Change a single judgement and this command points it out.
 
+Each of the 24 questions on the page was recorded once. What is stored is the first take, and nothing was picked. The burning house was recorded a second time because one of its conditions was not to our liking. The second take brought the same kind of condition, so the first one stayed, and both are kept elsewhere. The second model judged the choices, facts and wordings that the first one had set up.
+
 ## What it cannot tell you
 
 - The numbers are the judgements of a language model. It has leanings of its own, from what it has read. Another model may judge differently, and the README says by how much.

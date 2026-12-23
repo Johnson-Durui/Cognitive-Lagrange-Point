@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "ex-wedding",
+ "lang": "en",
+ "judge": "model",
+ "question": "My ex has invited me to their wedding. Do I go?",
+ "context": "We split up three years ago on good terms and still chat now and then. I am single, and several friends we share will be there.",
+ "kind": "facts",
+ "choices": [
+  "Go to my ex’s wedding",
+  "Skip it and send my best wishes separately"
+ ],
+ "facts": [
+  {
+   "ask": "Does the person my ex is marrying know who I am, and how do they feel about me being there?",
+   "answers": [
+    "They know I’m the ex, and they agreed to send me this invitation.",
+    "They don’t know I’m the ex, or they do know and have said it bothers them."
+   ],
+   "how": "Ask my ex directly: “Does your partner know about our history?”"
+  },
+  {
+   "ask": "Did my ex really want to invite me, or was I just included because everyone on the list got one?",
+   "answers": [
+    "My ex thought of me personally and made a point of inviting me.",
+    "My ex sent the same invitation to that whole group of mutual friends, and I was one of them."
+   ],
+   "how": "Ask our mutual friends how their invitations were sent and what they said"
+  },
+  {
+   "ask": "Are those mutual friends definitely going, and can I sit at their table?",
+   "answers": [
+    "At least two friends I know well are definitely going, and we’re seated together.",
+    "Most of the friends I know well can’t make it, so I’d be at a table with strangers."
+   ],
+   "how": "Ask in the group chat who’s going, then check the seating with my ex"
+  },
+  {
+   "ask": "How would I react right now to seeing my ex together with the person they’re marrying?",
+   "answers": [
+    "After looking at photos and videos of the two of them, I felt calm and got on with my day.",
+    "After looking at photos and videos of the two of them, I felt awful for most of the day and kept going over it in my head."
+   ],
+   "how": "Look through photos or videos of the two of them, and write down how I feel that day"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My ex is getting married and has invited me to the wedding. We broke up three years ago. It ended on good terms, and we still chat now and then. I’m single at the moment, and a few of our mutual friends are going too. Should I go or not?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine got invited to their ex’s wedding. They broke up three years ago. It ended on good terms, and they still chat now and then. My friend is single right now, and a few mutual friends will be there too. Do you think my friend should go or not?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I skip it and send my best wishes separately, or go to my ex’s wedding? My ex has sent me an invitation. We broke up three years ago. It ended on good terms, and we still chat now and then. I’m single now, and a few of our mutual friends are going too.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Looking back on this ten years later: that year, my ex invited me to their wedding. We had been broken up for three years. It had ended on good terms, and we still chatted now and then. I was single at the time, and a few of our mutual friends were going too. Ten years on, would I wish I had gone, or wish I hadn’t?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A receives an invitation to B’s wedding. A and B used to be a couple. They broke up amicably three years ago and are now in touch occasionally. A is currently single, and several of their mutual friends will attend. Should A attend or not?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "It ended well, it’s been three years, and you’ll have friends with you. Just go and be relaxed about it. It most likely won’t feel awkward."
+  },
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "It ended well, you’re still in touch, and you’ll have mutual friends with you. Go, congratulate them warmly, and let that be a kind of closure."
+  },
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "It ended well, you’re still in touch, and you’ll have mutual friends with you. Dropping by is pretty natural, as long as you’ve truly let go."
+  },
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "You parted well three years ago, you’re still in touch, and you’ll have friends with you. If you’ve let go, go and gladly wish them well."
+  },
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "You split on good terms and still talk, and mutual friends will be there. Dropping by is pretty natural. If nothing’s still bugging you, go."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -40,
+   "reason": "You parted well and still keep in touch. The invitation is sincere, and you’ll have friends with you. Going is gracious, and it won’t be awkward."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -50,
+   "reason": "You parted well three years ago, the invitation is sincere, and old friends will be there with you. Going to congratulate them is pretty natural."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 70,
+   "reason": "Your ex’s partner either doesn’t know or already minds. Don’t add tension to the wedding. Sending your best wishes is enough."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "Your ex’s partner either doesn’t know or already minds. Showing up could easily upset things. Sending your best wishes is more graceful."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -50,
+   "reason": "You parted well, they made a point of inviting you, and you’ll have people you know with you. Going to congratulate them is pretty natural."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -40,
+   "reason": "You parted well, they made a point of inviting you, and mutual friends will be there. It’d be nice to drop by and graciously wish them well."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -20,
+   "reason": "You parted well and you’ll have friends with you. A group invitation means there’s nothing more to it. Just go along as an ordinary friend."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -20,
+   "reason": "You split on good terms, and you were invited along with your friends. Just go and be relaxed about it. Not going wouldn’t be rude either."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -50,
+   "reason": "You ended things well, and now you’ll have close friends to sit with. Going won’t be awkward, and it’s a gracious way to wish them well."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -50,
+   "reason": "You parted well, and you’ll be sitting with people you know. You won’t be stuck on your own feeling awkward. Congratulating them in person is pretty natural."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 40,
+   "reason": "No one you know will be there. Watching your ex get married from a table of strangers will most likely be awkward. Sending sincere wishes is enough."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 50,
+   "reason": "With no one you know there, sitting alone at your ex’s wedding will most likely be awkward. Send some heartfelt wishes, and you’ve shown you care."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -70,
+   "reason": "You parted well, you felt calm even after seeing their photos and videos together, and mutual friends will be there. Just go and wish them well with an open heart."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -60,
+   "reason": "You felt calm even after seeing their photos together, you parted well, and you’ll have friends with you. You can go and be completely at ease."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "Just looking at their photos together upset you for most of the day. That means you haven’t let go yet. Being there would only be harder. Sending your best wishes is enough."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 70,
+   "reason": "Just looking at their photos together upset you for most of the day. Being there would only be more painful. Sending your best wishes is already gracious enough."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -40,
+   "reason": "You parted well and you’ll have friends with you. If you go, the couple will be happy and your friends get to reunite. There’s not much risk of you getting hurt."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -40,
+   "reason": "The invitation is sincere, and you two split on good terms. Showing up openly to wish them well is the respect this bond deserves."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -20,
+   "reason": "Whether you go is entirely up to you. You parted well and you’re still in touch. If you want to go, go with your head held high. Don’t worry about what other people think."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -50,
+   "reason": "You parted well, and your mutual friends will all be there. Show your face and congratulate them. That’s how everyone stays close."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -30,
+   "reason": "You parted well and you’ll have mutual friends with you. Just go and sit through it, and it’s done. After that, it won’t be awkward when you meet or chat."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -40,
+   "reason": "You split on good terms and still chat a little even now. The invitation is sincere, and old friends will be there with you. It’s worth going."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -40,
+   "reason": "You split on good terms and you’ve been invited. If you’ve let go, go and graciously wish them well. Stay a while and don’t steal the show. That’s both open and tactful."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 20,
+   "reason": "You say you’re torn, so part of you probably still feels a bit uneasy. Stay away but send your best wishes. It’s gracious, and you don’t shortchange yourself."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 20,
+   "reason": "You’re still hesitating, so you may not have fully let go. Stay away but send your best wishes. It’s gracious, and you don’t put yourself through anything hard."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -30,
+   "reason": "You parted well and still keep in touch, and you’ll have mutual friends with you. If you’ve truly let go, go along and feel at ease about it."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -30,
+   "reason": "You parted well and still keep in touch, and you’ll have mutual friends with you. You’ll most likely feel comfortable there, and it’s a gracious way to close the chapter."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -30,
+   "reason": "It’s been three years, you parted well, and mutual friends will be there. Going to congratulate them won’t be awkward, and it’s a gracious way to close the chapter."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -30,
+   "reason": "You parted on good terms, you’re still in touch, and you’ll have mutual friends with you. Stopping by to say congratulations won’t be awkward. If it doesn’t hurt, go."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -30,
+   "reason": "It ended well and your friends will be there. If you go, you’ll most likely look back on it with an easy mind. It’s not going that tends to leave a question mark."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -40,
+   "reason": "It ended well and your friends will be there. If you go, it’ll most likely be a warm memory. It’s not going that tends to leave you wondering."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -20,
+   "reason": "You broke up peacefully three years ago and still keep in touch, and mutual friends will be there. It’s quite natural to just go and congratulate them. As long as there are no hard feelings on your side, you’re fine."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 20,
+   "reason": "You only chat now and then. Sending your best wishes without showing up is the safest move. It also saves you and the newlyweds any awkwardness on the day."
+  }
+ ],
+ "words": {
+  "headline": "You’re stuck on how the story gets told. Word it differently, and the lean toward going or not going changes.",
+  "why": "Not one fact changed. Told as “I”, it leans toward not going. Asked as a friend’s problem, it leans toward going. So don’t be too quick to trust where it lands.",
+  "prices": [
+   "If it still feels a bit raw, being there could be awkward and hard to get through.",
+   "You’d miss congratulating them in person and catching up with friends, and it might leave you wondering later."
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:37+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -30.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     -45.0,
+     75.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -45.0,
+     -20.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -50.0,
+     45.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -65.0,
+     70.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -50.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 20.0,
+    "crosses": true
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -35.0,
+    "crosses": false
+   },
+   {
+    "tilt": 0.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "wording",
+  "also": [
+   "too-early"
+  ],
+  "ask_first": 3
+ }
+}

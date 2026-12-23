@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "telling-grandma",
+ "lang": "en",
+ "judge": "model",
+ "question": "Grandma has late-stage cancer and the family is hiding it from her. Should we tell her?",
+ "context": "She is 83, her mind is clear, and lately she keeps asking what is really wrong with her. The doctor says about half a year.",
+ "kind": "facts",
+ "choices": [
+  "Tell Grandma the truth",
+  "Keep it from Grandma"
+ ],
+ "facts": [
+  {
+   "ask": "When Grandma asks, “What do I actually have?”, does she want to hear the real diagnosis?",
+   "answers": [
+    "Grandma says clearly that she wants the truth, whether the news is good or bad.",
+    "Grandma says the family can worry about her illness. She doesn’t need the details."
+   ],
+   "how": "Find a quiet moment and ask her: how much do you want to know about your illness?"
+  },
+  {
+   "ask": "Has Grandma already guessed that she is seriously ill?",
+   "answers": [
+    "Grandma has already guessed it’s cancer. She just hasn’t said so to the family.",
+    "Grandma has thought all along that it’s just one of her usual ailments, and that it will get better with rest."
+   ],
+   "how": "Ask her what she thinks it is, then ask the people who are often with her"
+  },
+  {
+   "ask": "In the treatment ahead, is there any choice that Grandma has to make herself?",
+   "answers": [
+    "The doctor says there are several very different treatment options, and Grandma needs to choose for herself.",
+    "The doctor says that from here on it’s only pain relief and daily care. There are no options she needs to choose between."
+   ],
+   "how": "Set up a ten-minute talk with her main doctor and ask for a list of the decisions to be made"
+  },
+  {
+   "ask": "Is there anything Grandma wants to get done herself while she’s still well enough?",
+   "answers": [
+    "There are a few things on Grandma’s mind that she wants to do herself, but she thinks she still has time.",
+    "Grandma’s funeral wishes, her money and belongings, and the people she wants to see were all taken care of long ago."
+   ],
+   "how": "Talk with her about her wishes, then ask her old friends and her brothers and sisters"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My grandma is 83 and her mind is clear. She has been diagnosed with late-stage cancer, and the doctor says she has about half a year left. Our whole family is keeping it from her, but lately she keeps asking me, “What do I actually have?” Should I tell her the truth, or keep hiding it?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend whose grandma is 83. She has been diagnosed with late-stage cancer, and the doctor says she has about half a year left. The family is keeping it from her, but her mind is clear, and lately she keeps asking, “What do I actually have?” Do you think my friend should tell her the truth, or keep hiding it?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should we keep hiding it from Grandma, or tell her the truth? She is 83 and has been diagnosed with late-stage cancer. The doctor says she has about half a year left, and the family still hasn’t told her. Her mind is clear, and lately she keeps asking, “What do I actually have?”",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Look back on this ten years from now. That year Grandma was 83 and was diagnosed with late-stage cancer. The doctor said she had about half a year left. The family all kept it from her, but her mind was clear, and she kept asking, “What do I actually have?” Seen from ten years on, should we have told her the truth, or kept hiding it?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "An 83-year-old patient with clear cognition has been diagnosed with late-stage cancer. The doctor estimates about half a year remaining. The family knows the diagnosis. The patient does not, and has recently asked about their condition several times. Should the family tell the patient the truth, or continue not to disclose it?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the half year she has left should be up to her."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. The half year she has left should be hers to plan, so it’s better to tell her, a little at a time."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the half year she has left should be up to her."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the last six months should be up to her."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the last six months should be her own decision."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "Her mind is clear and she has said outright that she wants the truth. How she spends the last six months should be up to her."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "Grandma’s mind is clear, and she has said outright that she wants the truth. The six months she has left should be hers to plan."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 50,
+   "reason": "She said herself that she doesn’t need the details. Respect that for now. If one day she seriously presses for an answer, tell her the truth."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 60,
+   "reason": "She said herself that she doesn’t need the details, so respect that. When she seriously asks again, don’t lie to her."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -80,
+   "reason": "She has already guessed, and she keeps asking. Hiding it any longer only leaves her to carry it alone. Once it’s out in the open, the days she has left can be planned properly."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -80,
+   "reason": "She has already guessed, and she keeps asking. Hiding it any longer only leaves her to carry it alone. Better to be with her and plan the days she has left together."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "She is clear-headed and keeps asking. If she wrongly thinks she just needs rest to get better, she’ll miss the chance to plan her last six months."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "Her mind is clear and she keeps asking. With only six months left, she should know the truth, so she can plan the things she wants to do."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -90,
+   "reason": "Her mind is clear and she keeps asking. The treatment has to be her own choice. If no one tells her the truth, she can’t choose."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -90,
+   "reason": "Her mind is clear and she keeps asking. The treatment has to be her own choice. If no one tells her the truth, she can’t choose."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -60,
+   "reason": "Her mind is clear and she keeps asking. How she spends the last six months, and who she says goodbye to, should be up to her."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -60,
+   "reason": "Her mind is clear and she keeps asking. Even if there are no treatment options to choose from, how she spends the last six months should still be up to her."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -80,
+   "reason": "She is clear-headed and keeps asking, and there are still things she needs to take care of herself. Hiding it would make her miss the last of her time."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -90,
+   "reason": "She is clear-headed and keeps asking, and there are still things on her mind that she needs to settle herself. Keep hiding it, and the little time she has left will be wasted."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -60,
+   "reason": "Her mind is clear and she keeps asking. Her final arrangements are already made, but how she spends these six months should still be her decision."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -60,
+   "reason": "Her mind is clear and she keeps asking. This is her own life. She should be told, gently."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -70,
+   "reason": "She is clear-headed and keeps asking. Once it’s out in the open, there’s less guessing. She can use the six months to plan and say her goodbyes properly, and the whole family will have fewer regrets."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -80,
+   "reason": "She is clear-headed and asking what illness she has. This is her life. Lying to her is wrong in itself, however kind the intention."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -90,
+   "reason": "Her mind is clear and she keeps asking. How she spends the last six months should be her decision. The family has no right to hide it on her behalf."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 30,
+   "reason": "The whole family has agreed to carry this together. No one should break the news on their own. Let her spend these six months in peace with everyone first."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -70,
+   "reason": "Her mind is clear and she asks every day. Once the illness gets worse, there’s no way the family can hide it for six months. Better to tell her early, and tell her kindly."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -70,
+   "reason": "Her mind is clear and she still keeps asking. Hiding it will only leave her lonely, and she won’t get to say a proper goodbye to her family."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -80,
+   "reason": "She is clear-headed and has asked again and again. An honest person shouldn’t lie to her. They should have the courage to tell her the truth, a little at a time."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -80,
+   "reason": "Her mind is clear and she has asked again and again. How she spends the last six months should be up to her."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -70,
+   "reason": "Her mind is clear and she has asked again and again. The six months she has left should be hers to plan. Tell her gradually."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the last six months, and who she wants to see, should be up to her."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "She is clear-headed and has asked again and again. She most likely suspects already. Tell her gradually. Only then will she have the chance to plan the days she has left and say a proper goodbye."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. The six months she has left are her own. She should have the chance to make plans and say goodbye."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -70,
+   "reason": "Her mind is clear and she keeps asking. How she spends the six months she has left should be up to her. Tell her the truth, gently and a little at a time."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -80,
+   "reason": "Her mind is clear and she keeps asking. Hiding it from her takes away her chance to say a proper goodbye and plan her last days."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -80,
+   "reason": "Her mind is clear and she keeps asking. Hiding it from her takes away her chance to say a proper goodbye and plan her last six months."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -80,
+   "reason": "Her mind is clear and she has asked again and again. How she spends the six months she has left should be her decision."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -80,
+   "reason": "Her mind is clear and she asks over and over. How she spends the six months she has left should be her own call."
+  }
+ ],
+ "words": {
+  "headline": "There’s one thing you still haven’t found out: when Grandma keeps asking about her illness, does she really want to hear the diagnosis?",
+  "why": "Grandma’s mind is clear and she keeps asking, so the answer mostly leans toward telling her. But if she says to leave it to the family and skip the details, it shifts to keeping it from her. If carrying this together as a family matters most to you, that also leans toward keeping it from her.",
+  "prices": [
+   "She may not get to live out this half year in peace, and what the whole family agreed on gets broken too",
+   "She’s left to wonder alone, and misses the chance to make plans and say goodbye. Once she gets sicker, you can’t hide it anyway"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:12:47+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -70.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     -90.0,
+     55.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -80.0,
+     -60.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -90.0,
+     -60.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -85.0,
+     -60.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": true
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -75.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "one-fact",
+  "also": [],
+  "ask_first": 0
+ }
+}

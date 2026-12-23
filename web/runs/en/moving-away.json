@@ -1,0 +1,415 @@
+{
+ "format": "lagrange/1",
+ "id": "moving-away",
+ "lang": "en",
+ "judge": "model",
+ "question": "My partner has a good job offer in another city. Should the whole family move?",
+ "context": "It pays forty percent more. I have been in my job here for eight years, our child is in third grade, and both sets of parents live nearby.",
+ "kind": "facts",
+ "choices": [
+  "The whole family moves to that city together",
+  "My child and I stay, and my spouse goes first"
+ ],
+ "facts": [
+  {
+   "ask": "After rent and everyday costs there, how much of my spouse’s extra 40% in pay would be left?",
+   "answers": [
+    "After rent and everyday costs there, we’d have more left over each month than we do now.",
+    "After rent and everyday costs there, we’d have less left over each month than we do now."
+   ],
+   "how": "Check rental sites and local prices, then draw up a monthly budget"
+  },
+  {
+   "ask": "Can I find a job in that city that pays about what I earn now?",
+   "answers": [
+    "Several employers there are hiring for my kind of job, and the pay is about the same as mine now.",
+    "Few employers there are hiring for my kind of job, and the pay is clearly lower than mine now."
+   ],
+   "how": "Search the job sites, send out three résumés, and ask someone there who does the same work"
+  },
+  {
+   "ask": "Can our child transfer to a public elementary school there by the start of next semester?",
+   "answers": [
+    "Given our family’s situation, our child can transfer to a public elementary school near our new home next semester.",
+    "Given our family’s situation, our child can’t get into a public elementary school there next semester."
+   ],
+   "how": "Call the local education bureau and the two elementary schools we’d want"
+  },
+  {
+   "ask": "Given the health of both our parents right now, do they need us close by day to day?",
+   "answers": [
+    "All four parents can take care of themselves for now. They don’t need us along for doctor’s visits or errands.",
+    "At least one parent needs us regularly, for doctor’s visits or for care."
+   ],
+   "how": "Talk with each of the four parents, and look at their recent checkup reports"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My spouse got a good job in another city. It pays 40% more than here. I’ve been at my job here for eight years, our child is in third grade, and both our parents live nearby. Should the whole family move there together?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend whose spouse got a good job in another city. It pays 40% more. My friend has been at a local job for eight years, their child is in third grade, and both sets of parents live nearby. Do you think the whole family should move there together?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should my child and I stay here and let my spouse go first, or should the whole family move together? I’ve been at my job here for eight years, our child is in third grade, and both our parents live nearby. My spouse got a good job in another city, and it pays 40% more.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Ten years from now, I look back on this year. My spouse got a good job in another city, paying 40% more. I’d been at my job here for eight years, our child was in third grade, and both our parents lived nearby. Will I think the whole family should have moved together, or not moved?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "In one family, one partner has a job offer in another city that pays 40% more. The other has worked at a local job for eight years. They have one child in third grade, and both sets of parents live nearby. The options: the whole family moves, or the other partner stays here with the child. Which one?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "Let your spouse try it for six months to a year first, and move once things are steady. That way the job, the child and the parents don’t all get upended at once with no way back."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "Let your spouse go first and get settled. Your job, your child’s school and the parents all stay undisturbed. Decide in six months whether to move."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "Let your spouse go and try it for six months to a year first, and move once things are steady. That way you don’t lose your job, and your child and the parents aren’t put through the upheaval too."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "Let your partner try it for six months to a year first. Move once the job is steady. Don’t give up your savings and your parents' help all at once."
+  },
+  {
+   "push": "rest",
+   "tilt": 40,
+   "reason": "Let your partner try it for six months to a year first. Move once the job is steady. That way your job, your parents and your child don’t all get turned upside down at once."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -30,
+   "reason": "Money will be less tight if you move, and third grade is not too late to change schools. Living apart for a long time hurts a family more."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -30,
+   "reason": "The family will have more money to work with if you move. Your child is only in third grade and will adapt easily. Not living apart for long matters more."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 50,
+   "reason": "You’d actually save less if you moved, and you’d lose your job of eight years and your parents' help. Better to let your partner go and try it first."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 50,
+   "reason": "You’d actually have less left over each month if you moved. You’d also lose your old job and your parents' help. Better to let your partner try it first."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -50,
+   "reason": "You can easily find work there too. Your income won’t drop, and there’s that extra 40 percent. The family stays together, and third grade is not too late to change schools."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -50,
+   "reason": "You can easily find a similar job there too, and the income is higher. The family stays together, and third grade is still not too late to change schools."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 50,
+   "reason": "Work would be hard for you to find there, and it would pay less. That could cancel out the extra 40 percent. Better to let your partner get settled first, then see."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 40,
+   "reason": "You’d have a hard time finding work in your field there, and you’d take a pay cut. Better to let your partner get settled first, then decide whether to move."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "School is no longer a problem for your child, and the pay is 40 percent higher. Being together as a family beats living apart for a long time."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "The school hurdle is behind you. Being together as a family beats living in two cities for a long time. But you still need to have a job lined up first."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 70,
+   "reason": "Your child would have no public school to go to there. Better to let your partner go first and get settled. Move once school is sorted out."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 60,
+   "reason": "Your child would have no public school to go to next semester. Better to let your partner go first and get settled. Move once a school place is confirmed."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -40,
+   "reason": "Your parents don’t need anyone with them for now. Your child is only in third grade, so changing schools is still not hard. Not living apart for long matters more."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -30,
+   "reason": "Your parents don’t need anyone with them for now. Your child is only in third grade and can change schools easily. Being together as a family beats living apart for a long time."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 50,
+   "reason": "Your parents need someone to take them to the doctor regularly. If you all leave, no one will be there for them. Better to let your partner scout things out first, get settled, and then talk about moving."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 50,
+   "reason": "Your parents have regular doctor’s visits and can’t be left without someone. Your child and your job are here too. Let your partner go first and get settled, then see."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 20,
+   "reason": "My partner goes first and makes sure it works. Our child, our parents and my job don’t take a hit. If it doesn’t work out, we can still turn back. Overall, we lose less."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -40,
+   "reason": "A married couple should live together and raise their child together. That responsibility shouldn’t be split up just to make things easier. You should also do your best to see that your parents are well taken care of."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 30,
+   "reason": "Whether your partner goes is up to your partner. Your job and your life are up to you. If your partner goes first, no one is forced to give in."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 30,
+   "reason": "All four parents and your child have their roots here. Stay and look after them for now. Once your partner is settled there, talk about getting back together."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 30,
+   "reason": "If you all move, you lose one income and have no parents to lend a hand. Things could easily fall apart. Let one of you go first and get settled, while things here still hold up."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -30,
+   "reason": "A child can’t go for long without seeing one parent. A couple can also grow distant after too long apart. You can come back often to see your parents."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 30,
+   "reason": "Let my partner go first and get settled, while I take care of our child and our parents. We set a date to be together again. That’s brave, but not reckless."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 30,
+   "reason": "Let your partner go first and test the waters. Move the whole family once the job is steady. That way you don’t lose your job and your parents' help all at once."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 40,
+   "reason": "Let your partner try it for six months to a year first. Move once the job is steady. That way you don’t lose your job and your parents' help all at once."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Your partner tries it for six months to a year first. Move once the job is steady, so you don’t lose your job and your parents' help all at once."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Let your partner go first and get settled. There’s no rush to change anything for your job, your child or your parents. Deciding in six months won’t be too late."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "Let your partner go first and get settled. You still have your job and your parents' help. Decide in a year whether to move."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "Let your partner go first and get settled. Your job, your child’s schooling and the care of your parents all carry on without a break. Moving six months later is still soon enough."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -30,
+   "reason": "Ten years from now, the hardest thing to make up for will be the days your family spent apart. Third grade is still early enough to change schools."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -30,
+   "reason": "Ten years from now, the hardest thing to get back will be the days your family spent apart. In third grade, there’s still time to change schools and adjust."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "The new job isn’t secure yet. Let your partner go first and try it for six months to a year. Don’t give up your job here and your parents' help all at once."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "Let your partner go and try it for a year. Your job and your child both stay settled, and you can still turn back if it doesn’t work out. But don’t live apart for long."
+  }
+ ],
+ "words": {
+  "headline": "Nothing changed but the way the question was asked, and your answer moved with it",
+  "why": "Asked the usual way, it leans toward your spouse going first. Asked as a look back from years later, it leans toward the whole family moving together. Not one fact changed. It’s the wording at work, so don’t rush to trust where it lands.",
+  "prices": [
+   "You’d give up a local job of eight years and the parents' help, and suddenly have nothing to fall back on",
+   "The family lives apart, the child doesn’t get to see one parent often, and the couple worries about growing distant"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:38+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 34.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     -30.0,
+     50.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -50.0,
+     45.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -30.0,
+     65.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -35.0,
+     50.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": true
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 35.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "wording",
+  "also": [
+   "too-early",
+   "beliefs"
+  ],
+  "ask_first": 1
+ }
+}

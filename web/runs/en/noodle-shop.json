@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "noodle-shop",
+ "lang": "en",
+ "judge": "model",
+ "question": "Should I put my 300,000 yuan of savings into opening a noodle shop with a friend?",
+ "context": "It is everything I saved in nine years of work. My friend spent five years in a noodle shop and brings the skill and another 100,000. I would keep my job for now.",
+ "kind": "facts",
+ "choices": [
+  "Put in the 300,000 yuan and open a noodle shop with my friend",
+  "Keep the 300,000 yuan and stay out of the noodle shop"
+ ],
+ "facts": [
+  {
+   "ask": "How many people pass by the spot we have in mind at mealtimes? Is it enough for a noodle shop to break even?",
+   "answers": [
+    "Nearby noodle shops at the same price level sell more than 60 bowls an hour at lunch on workdays.",
+    "Nearby noodle shops at the same price level sell fewer than 20 bowls an hour at lunch on workdays."
+   ],
+   "how": "Pick two workdays, stand outside the noodle shops near the spot at lunchtime, and count heads"
+  },
+  {
+   "ask": "How much will it cost in total, from signing the lease to opening day, plus six months of running costs?",
+   "answers": [
+    "The transfer fee, renovation and equipment, plus six months of rent and wages, come to no more than 400,000 yuan in total.",
+    "The transfer fee, renovation and equipment, plus six months of rent and wages, come to around 600,000 yuan in total."
+   ],
+   "how": "Get a quote each from the landlord, a renovation crew and an equipment supplier, then add them up"
+  },
+  {
+   "ask": "In his five years at the noodle shop, what exactly was my friend in charge of?",
+   "answers": [
+    "Besides making noodles, he also handled purchasing, staff schedules and the monthly accounts.",
+    "He only ever made noodles in the kitchen. The owner handled purchasing, staff schedules and the accounts."
+   ],
+   "how": "Ask him to walk you through his daily work in detail, then ask one of his old coworkers"
+  },
+  {
+   "ask": "If the shop loses money or someone wants out, what is my friend willing to put in a written agreement?",
+   "answers": [
+    "He agrees to share losses in proportion to what each of us puts in, and to spell out how we settle up if someone leaves.",
+    "He feels he is already contributing his skills, so whoever put in more money should bear most of the losses."
+   ],
+   "how": "Sit down with him in person and put the terms for profit sharing, losses and leaving on paper, one by one"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I’ve worked for nine years, and my entire savings are 300,000 yuan. My friend worked in a noodle shop for five years. He’d bring the skills and another 100,000 yuan, and he wants to open a noodle shop with me. I plan to keep my current job for now. Should I put in the 300,000 yuan and open it with him?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend who has worked for nine years and saved up 300,000 yuan. That’s his entire savings. A friend of his worked in a noodle shop for five years and is willing to bring the skills and another 100,000 yuan, so the two of them can open a noodle shop together. He plans to keep his current job for now. Do you think he should put in the 300,000 yuan?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I hold on to the 300,000 yuan and stay out of the noodle shop, or put it in and open the shop with my friend? The money is my entire savings from nine years of work. My friend worked in a noodle shop for five years. He’d bring the skills and another 100,000 yuan. I plan to keep my current job for now.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back on today from ten years on. I had worked for nine years, and my entire savings were 300,000 yuan. My friend had worked in a noodle shop for five years. He would bring the skills and another 100,000 yuan, and he asked me to open a noodle shop with him. I planned to keep the job I had for the time being. Looking back from then, should I have put in the 300,000 yuan?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "Person A has worked for nine years and has total savings of 300,000 yuan. Person B has five years of experience working in a noodle shop, and would contribute the skills and 100,000 yuan. The two intend to open a noodle shop together. A would put in 300,000 yuan and would not leave their current job for now. Should A put in the money?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "You’d be betting nine years of savings in one go. You’re putting in most of the money but won’t be in the shop to keep an eye on things. If it loses money, you have nothing to fall back on."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "You’d be betting nine years of savings in one go, and you don’t have time to look after the shop. Food businesses lose money easily, too. If this one does, you have nothing to fall back on."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "You’d be betting nine years of savings on one shop, and you won’t be there to keep an eye on it. If it loses money, you have nothing to fall back on."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "You’d bet nine years of savings in one go. You put in most of the money but aren’t there to watch the shop. If it fails, you have nothing to fall back on."
+  },
+  {
+   "push": "rest",
+   "tilt": 60,
+   "reason": "Nine years of savings would all go into a high-risk food business. You put in most of the money but have no time to watch the shop. If it loses money, you have nothing to fall back on."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "The lunch crowd is decent. But all nine years of savings go in, and you’re not even in the shop. If it fails, there’s no way back."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "The lunch crowd is decent, but you’d be putting in all nine years of savings and you won’t be in the shop yourself. If it fails, there’s no way back."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "Even at the lunch peak it sells fewer than twenty bowls an hour. That’s not enough customers to keep a shop going. Don’t bet all nine years of savings on it."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "Even at the lunch peak it sells fewer than twenty bowls an hour. It’d be hard to earn the money back. It’s not worth betting all nine years of savings."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 50,
+   "reason": "Four hundred thousand is just enough to open, with no cash left to run on. If business is slow to pick up, all nine years of savings could get swallowed up."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 50,
+   "reason": "Four hundred thousand is just enough to open, with no cash left to run on. If business is slow to pick up, you could lose all nine years of savings."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 80,
+   "reason": "The two of you have four hundred thousand together. Opening the shop takes six hundred thousand. You’re two hundred thousand short, and it still takes all nine years of your savings."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 80,
+   "reason": "Together you only have four hundred thousand. That’s still two hundred thousand short of six hundred thousand. You’d put in all nine years of savings and still have to borrow. Too risky."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 40,
+   "reason": "Your friend really does know how to run the business. But all nine years of savings would be riding on one noodle shop. If it fails, you have nothing to fall back on."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 40,
+   "reason": "Your friend really does know the trade. But this is everything you’ve saved in nine years. If the noodle shop loses money, you have nothing to fall back on."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 80,
+   "reason": "He only knows how to make noodles. He’s never handled the buying, the shifts or the books, and you won’t be in the shop. You’d be betting nine years of savings on a shop nobody knows how to run."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 80,
+   "reason": "He only knows how to make noodles and has never run a shop. You still have your job to go to. Nobody knows how to run the business, so putting in nine years of savings is too risky."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 40,
+   "reason": "It’s good that the terms are settled. But all nine years of savings would be riding on one noodle shop. If it loses money, you take most of the loss, and you’ve left yourself no way out."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 50,
+   "reason": "It’s good that the terms are in writing. But you’d still carry seventy-five percent of any loss. You’re betting everything you saved in nine years, and you won’t even be in the shop."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 90,
+   "reason": "You’re putting in nine years of savings, and he still wants you to carry most of the losses. The risk is far too lopsided. Don’t put this money in."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 80,
+   "reason": "You’d put in all nine years of savings, and your friend still wants you to carry most of the losses. All the risk is on you. It’s not worth it."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 60,
+   "reason": "A lot of noodle shops go under. You’d be putting in all nine years of savings. If it fails, you lose money and hurt the friendship. If it works, you won’t come out that far ahead."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 30,
+   "reason": "There’s nothing wrong with opening a shop together. But you have a responsibility to yourself too. You shouldn’t bet nine years of savings all at once."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -30,
+   "reason": "He saved the money himself, and he’s keeping his job. He already has a plan. If he wants to open the shop, it should be his call."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 40,
+   "reason": "Nine years of savings is the whole family’s safety net. If it all goes in and the shop fails, the family suffers too, and the friendship could easily get hurt."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 60,
+   "reason": "You’d bet nine years of savings in one go, and you won’t be in the shop. After a few slow months there’d be no money to keep it going. It would be very hard to hold on."
+  },
+  {
+   "push": "belief-6",
+   "tilt": 50,
+   "reason": "You’d put in all nine years of savings, and you won’t be in the shop yourself. If you lose the money, you could easily lose the friendship along with it."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 50,
+   "reason": "Being brave doesn’t mean betting everything you saved in nine years. Someone with good judgment would put in a little first to test the waters. They also wouldn’t leave a friend to carry the shop alone."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 70,
+   "reason": "All nine years of savings would go into a noodle shop you have no time to look after. You put in most of the money and take the risk. If it fails, you have nothing to fall back on."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 70,
+   "reason": "You’d bet nine years of savings in one go, and you won’t be in the shop to keep an eye on it. If the noodle shop fails, you have nothing to fall back on."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 60,
+   "reason": "You’d bet nine years of savings all at once, and you won’t be in the shop yourself to keep an eye on it. If the noodle shop loses money, you have nothing to fall back on."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 70,
+   "reason": "Everything you saved in nine years would go in at once, and you have no time to watch the shop yourself. If the noodle shop loses money, there’s no way back."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "All nine years of savings would be riding on one noodle shop. You put in most of the money but won’t be there. If it loses money, you have to start saving from scratch."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 60,
+   "reason": "You’d be betting nine years of savings in one go. You’re putting in most of the money, and you won’t be there to watch the shop. If it fails, you have nothing to fall back on."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 60,
+   "reason": "Noodle shops fail a lot. You’re putting in most of the money, and you won’t be there to watch the place. You shouldn’t stake all your savings at once."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 60,
+   "reason": "You’d be putting nine years of savings into one noodle shop. Most of the money is yours, and you won’t be there to watch it. If it loses money, you start again from zero."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 70,
+   "reason": "You’d be betting nine years of savings in one go, and you won’t be there to watch the shop yourself. Once it starts losing money, you have nothing to fall back on."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 70,
+   "reason": "Everything you’ve saved in nine years would be riding on a noodle shop you don’t have time to look after. If it fails, you’ll have nothing at all to fall back on."
+  }
+ ],
+ "words": {
+  "headline": "You already have your answer: keep the money. What’s holding you back is having to bet your entire savings in one go.",
+  "why": "Fill in the facts about foot traffic, costs and your friend’s abilities, or put the question another way, and it still leans toward keeping the money. It only leans toward opening the shop when “I saved this money, so I decide what to do with it” matters most to you.",
+  "prices": [
+   "Your entire savings are on the line and you won’t be in the shop. If it loses money, you have nothing to fall back on",
+   "You saved the money yourself, but the shop you wanted to open didn’t happen this time"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:41+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 60.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     40.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     50.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     40.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     45.0,
+     85.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 70.0,
+    "crosses": false
+   },
+   {
+    "tilt": 65.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": false
+   },
+   {
+    "tilt": 70.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "settled",
+  "also": [],
+  "ask_first": null
+ }
+}

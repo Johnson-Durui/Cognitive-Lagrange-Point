@@ -1,0 +1,415 @@
+{
+ "format": "lagrange/1",
+ "id": "no-spark",
+ "lang": "en",
+ "judge": "model",
+ "question": "The person I met through a matchmaker is right in every way, but I feel no spark. Do we marry?",
+ "context": "I am 32. We have been seeing each other for eight months, it is easy to be together, and we have never had a fight. Last week came the proposal.",
+ "kind": "facts",
+ "choices": [
+  "Say yes and marry them",
+  "Gently turn down the proposal and don’t marry them"
+ ],
+ "facts": [
+  {
+   "ask": "Have we never fought because we really do see things the same way, or because there are differences we haven’t voiced?",
+   "answers": [
+    "We each list what matters to us, compare, and find we agree on most things.",
+    "We each list what matters to us, compare, and find several differences we never brought up."
+   ],
+   "how": "Each write down five things you’ve held back, then swap lists in person"
+  },
+  {
+   "ask": "Do they feel the same way I do about whether to have kids, and when?",
+   "answers": [
+    "They feel the same way I do about whether to have kids and when.",
+    "They feel differently from me about whether to have kids, or about when."
+   ],
+   "how": "Have a meal together, ask them directly, and share your own view"
+  },
+  {
+   "ask": "If I say I’d like another six months together before deciding, will they wait?",
+   "answers": [
+    "They say we can take another six months and talk about marriage then.",
+    "They say that if we don’t settle it now, they won’t keep seeing me."
+   ],
+   "how": "Tell them in person you’d like another six months together, and hear what they say"
+  },
+  {
+   "ask": "With the people I did feel a spark with, what was the relationship like by the eight-month mark?",
+   "answers": [
+    "My past relationships that had a spark were still close and steady at eight months.",
+    "My past relationships that had a spark had already ended, or were full of fights, before eight months."
+   ],
+   "how": "Look back through old chats and diaries, then ask an old friend"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I’m 32, and I’ve been seeing someone I met through a matchmaking setup for eight months. They’re a good match in every way. We’re comfortable together and have never had a fight, but I just don’t feel a spark. Last week they proposed to me. Should I say yes and get married?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "I have a friend who’s 32 and has been seeing someone they met through a matchmaking setup for eight months. The person is a good match in every way. The two of them are comfortable together and have never had a fight, but my friend has never felt a spark. Last week the person proposed. Do you think my friend should marry them?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I gently turn down the proposal and not marry them, or say yes and marry them? I’m 32, and I’ve been seeing this person I met through a matchmaking setup for eight months. They’re a good match in every way. We’re comfortable together and have never had a fight. I just don’t feel a spark, and last week they proposed.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "It’s ten years from now. I’m 42, looking back on the year I was 32. I’d been seeing someone I met through a matchmaking setup for eight months. They were a good match in every way. We were comfortable together and had never had a fight. I just didn’t feel a spark, and they had proposed only the week before. Looking back from ten years on, should I have gone ahead with the marriage?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "One party, aged 32, met the other through a matchmaking setup, and they have been dating for eight months. Known facts: they are well matched on all counts, comfortable together, and have had no fights. The first party feels no spark. The other party proposed marriage last week. Question: should the first party marry the other?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 20,
+   "reason": "If there’s still no spark after eight months and you say yes with doubts, it’s easy to feel you shortchanged yourself once you’re married. It isn’t fair to them either."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "Still feeling comfortable after eight months holds up better in everyday life than a passing spark, as long as you don’t mind being close to them."
+  },
+  {
+   "push": "rest",
+   "tilt": 20,
+   "reason": "Comfort and a good match are hard to find. But if you’re still hesitating inside, don’t say yes yet. Marriage shouldn’t depend on talking yourself into it."
+  },
+  {
+   "push": "rest",
+   "tilt": 20,
+   "reason": "Feeling at ease with someone is rare. But after eight months there’s still no spark, and you have your doubts. Don’t rush to say yes."
+  },
+  {
+   "push": "rest",
+   "tilt": 20,
+   "reason": "Eight months in, you’ve never felt a spark, and you’re hesitating yourself. Marrying with doubts is harder to undo than not saying yes yet."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -40,
+   "reason": "You’re comfortable together and agree on most things. That lasts longer than a spark. Just don’t force yourself."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -40,
+   "reason": "You’re comfortable together and mostly agree on what matters to you. That will carry you through the long years better than a passing spark."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 40,
+   "reason": "You’ve never fought because you haven’t talked through your differences. There’s no spark either. It’s too early to say yes, so don’t marry yet."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 40,
+   "reason": "You’ve never fought because neither of you has voiced your differences. There’s no spark either. Saying yes now is too rushed."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -30,
+   "reason": "You’re comfortable together and you agree about having children. That lasts longer than a spark. Just don’t say yes if you have to force it."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -30,
+   "reason": "You’re comfortable together and you agree about having children. That holds up daily life better than a spark. Still, the missing spark remains a hidden risk."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 50,
+   "reason": "Without a spark, you can still get by on being comfortable together. But if you differ on having children, it’s very hard to meet halfway. Don’t say yes until you’ve settled it."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 60,
+   "reason": "Without a spark, you can still get by on being comfortable together. But if you can’t agree on whether to have children, it’s hard for each of you to give ground after the wedding. You shouldn’t say yes now."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 40,
+   "reason": "They’re willing to wait another six months, so you don’t lose much by not saying yes now. If you haven’t thought it through, don’t rush into marriage."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 20,
+   "reason": "They’re willing to wait another six months. If you don’t feel sure, don’t rush to say yes. Keep seeing each other and get clear on how you feel."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 20,
+   "reason": "Feeling at ease is rare, but in your heart you haven’t settled on this person. If a deadline pushes you into a yes, you may well feel resentful after the wedding. It isn’t fair to them either."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 20,
+   "reason": "It’s rare to be this comfortable and well matched. But there’s no spark, and you’re being pushed to decide. Saying yes while you’re hesitating isn’t fair to either of you."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 40,
+   "reason": "You’ve had a relationship with both a spark and stability, so you know you can have the two together. You don’t have to rush into a yes with something missing."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 30,
+   "reason": "You’ve had a relationship with both a spark and stability, so you know you can have the two together. Say yes with this missing, and you’re likely to regret it."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -40,
+   "reason": "None of your past sparks turned into something lasting. These eight months of ease and steadiness look more like the basis for a life together."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -40,
+   "reason": "The relationships with a spark never went far. This one still feels easy and steady after eight months. This looks more like someone you can build a life with."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -30,
+   "reason": "Being comfortable together and rarely arguing will carry a long life better than a spark. The two of you and your families will most likely all be better off."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 40,
+   "reason": "Marriage is a solemn promise. If your heart isn’t moved and you say yes just because it’s a good match, you’re being dishonest with them. You’re also settling, at their expense."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 20,
+   "reason": "You’re the one getting married. If your heart hasn’t really said yes, don’t agree just because the match looks good or because they proposed."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -60,
+   "reason": "You’re comfortable together and you don’t fight. That’s exactly what a stable home is built on. The spark can give way a little for the sake of both families."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -40,
+   "reason": "Eight months together have been comfortable and a good fit. You can keep living like this. A spark fades anyway, and it’s comfort that lasts."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -30,
+   "reason": "After eight months together, it feels easy and steady. You get along with this actual person. That’s more real than the idea that “there should be a spark.”"
+  },
+  {
+   "push": "belief-7",
+   "tilt": 30,
+   "reason": "Saying yes while you’re still hesitating isn’t fair to someone who proposed in earnest. Be honest and tell them where you stand, rather than settling for a yes."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 30,
+   "reason": "Eight months in, there’s still no spark, and you’re hesitating. Agreeing to marry with doubts isn’t really fair to either of you."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 20,
+   "reason": "It’s rare to find someone so comfortable and so suitable. But you still have doubts. Don’t rush to say yes. Think it through first."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Eight months without a spark most likely means that, deep down, you haven’t settled on this person. Saying yes with doubts isn’t fair to either of you."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Eight months in, you’re still troubled by the missing spark, so it clearly matters to you a lot. Marrying with that regret isn’t fair to either of you."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "It’s only been eight months. If there’s no spark, don’t say yes yet. Marriage is hard to undo. Being comfortable and well matched doesn’t mean you truly want to marry this person."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "It’s only been eight months. If you don’t feel a spark, don’t say yes yet. Marrying and regretting it later would hurt you both more."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 30,
+   "reason": "Eight months in and still no spark. Being pushed into a yes by a proposal isn’t really fair to either of you. Comfortable isn’t the same as willing."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 20,
+   "reason": "Comfort and a good fit are hard to find. But after eight months there’s still no spark, and saying yes with doubts isn’t really fair to either of you."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "After eight months there’s still no spark, and the other person has a right to know. If you say yes now, it’s probably because they look right on paper, not because you want to spend your life with them."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 30,
+   "reason": "It’s only been eight months, and there’s no spark. Saying yes as soon as they push is too rushed. If you’re not sure deep down, don’t get married yet."
+  }
+ ],
+ "words": {
+  "headline": "You’re stuck on things you haven’t asked about yet, and whether to have kids is the first one to ask",
+  "why": "Whether you agree on kids, and whether there are differences you haven’t talked through, could each flip the answer. Those who value a stable home lean toward yes. Those who value a serious commitment lean toward turning it down.",
+  "prices": [
+   "If you say yes with doubts, it’s easy to feel resentful after the wedding, and it isn’t fair to them either",
+   "You might be letting go of a comfortable, steady relationship that could have lasted for the long haul"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:45+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 12.0,
+  "wobble": 20.0,
+  "facts": [
+   {
+    "tilts": [
+     -40.0,
+     40.0
+    ],
+    "crosses": [
+     true,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -30.0,
+     55.0
+    ],
+    "crosses": [
+     true,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     30.0,
+     20.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     35.0,
+     -40.0
+    ],
+    "crosses": [
+     true,
+     true
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 25.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 25.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [
+   "beliefs",
+   "unsteady"
+  ],
+  "ask_first": 1
+ }
+}

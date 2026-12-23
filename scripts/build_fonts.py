@@ -48,6 +48,8 @@ LATIN = {
     "Old Standard": "U+20-7e, U+a0-b6, U+b8-ff, U+131, U+152-153, U+2010-2013, U+2032-2033, U+2212",
     "Old Standard Marks": "U+b7, U+2014, U+2018-201e, U+2026",
 }
+# The browser closes the gap between two stops, as in ”，, only when both come from the same file.
+STOPS = "，。、：；？！“”‘’（）《》"
 CUTS = [("regular", 400, "normal"), ("italic", 400, "italic"), ("bold", 700, "normal")]
 
 
@@ -93,8 +95,7 @@ def cut(source: bytes, chars: list[str]) -> bytes:
 def main(path: str) -> None:
     source = Path(path).read_bytes()
     known = set(map(chr, TTFont(io.BytesIO(source)).getBestCmap()))
-    order = [c for c, _ in used().most_common()]
-    order += [c for c in common() if c not in set(order)]
+    order = dict.fromkeys([*STOPS, *(c for c, _ in used().most_common()), *common()])
     order = [c for c in order if c in known]
     for old in FONTS.glob("serif-sc-*.woff2"):
         old.unlink()

@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "trolley",
+ "lang": "en",
+ "judge": "model",
+ "question": "A runaway trolley is heading for five people. You can pull a switch and send it down another track, where there is one person. Do you pull it?",
+ "context": "",
+ "kind": "conditions",
+ "choices": [
+  "Pull the lever and send the trolley toward one person",
+  "Leave the lever alone and let the trolley head for five people"
+ ],
+ "facts": [
+  {
+   "ask": "How many people are on the original track?",
+   "answers": [
+    "There are fifty people on the original track, and still one person on the other track.",
+    "There is only one person on the original track, and one person on the other track too."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "What is your relationship to the person on the other track?",
+   "answers": [
+    "The person on the other track is your child.",
+    "The person on the other track is you. If you pull the lever, the trolley will hit you."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "Is the person on the other track willing?",
+   "answers": [
+    "That person understands what will happen and shouts for you to turn the trolley toward them.",
+    "That person sees you and shouts at you not to turn the trolley toward them."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "What does it take to keep the trolley from hitting the five people?",
+   "answers": [
+    "There is no lever. The only way to stop the trolley is to push that person in front of it with your own hands.",
+    "An automatic system controls the switch and will turn the trolley toward that person on its own. All you decide is whether to press cancel."
+   ],
+   "how": ""
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "A runaway trolley is heading for five people, and the lever is right next to me. If I pull it, the trolley will switch to another track, but there is one person on that track. Do I pull it or not?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine is facing a hard choice. A runaway trolley is heading for five people. He can pull a lever and send it onto another track, but there is one person on that track. Do you think he should pull it or not?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "A runaway trolley is moving down the track, and you are standing by the lever. You can leave the lever alone, and the trolley will head for the five people on the original track. Or you can pull it, and the trolley will switch to the other track and head for the one person there. Leave it, or pull it?",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Ten years ago, a runaway trolley was heading for five people. You could pull a lever and send it onto another track with one person on it. Looking back ten years later, do you wish you had pulled it, or not?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A runaway trolley is heading for five people on its current track. If you pull the lever, it switches to another track, where there is one person. If you don’t, it stays on course. Pull it, or not?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "They are all strangers' lives, and four fewer deaths matters more, even though it weighs heavily to pull the lever yourself and kill one person."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "They are all strangers' lives. If you can have four fewer deaths, you should pull the lever, even though it weighs on you to have killed that one person yourself."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "One pull means four fewer deaths. It weighs heavily to drag an innocent person into it with your own hands, but saving more people matters more."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Either way, someone gets hurt. One death is better than five, even though pulling the lever yourself weighs heavily on you."
+  },
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "Either way, the harm can’t be avoided. One death is better than five, even though it feels bad to pull the lever yourself."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "Fifty lives against one. The gap is just too big, and not pulling the lever is clearly harder to justify than pulling it."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "One pull can save fifty people, at the cost of one life. The gap is so big that it’s hard to talk yourself into standing by."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "It’s one life on either side. Pulling the lever doesn’t save any more people. It just means I push an innocent person to their death with my own hands."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 80,
+   "reason": "It’s one life on either side. Pulling the lever can’t save any more people. It just means I kill someone who would have been fine."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 60,
+   "reason": "Five lives weigh more. But there’s no reason to demand that parents steer the trolley into their own child with their own hands."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 60,
+   "reason": "Steering the trolley into your own child with your own hands is not something we should ask of any parent, even with five lives on the other side."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "Five lives outweigh one. I’d be paying the price myself, not making someone else pay it. But giving up your life is not a duty."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "The one sacrificed is me, not someone else, and it would save five lives. I lean toward pulling the lever. But no one is obligated to do it."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -90,
+   "reason": "That person understands the consequences and still asked for the trolley to be turned toward him. It saves five people, and it doesn’t go against his wishes."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -90,
+   "reason": "It saves four more people. And that person understands the consequences and asked for this himself. The biggest worry is gone."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -40,
+   "reason": "Him shouting that he doesn’t want this makes it harder for me to act. But those five people don’t want to die either. Saving five still weighs more."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -50,
+   "reason": "Whether he shouts or not, he doesn’t want to die, and neither do those five. Saving five still matters more. It’s just a heavier thing to do."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 60,
+   "reason": "Pushing someone to his death with my own hands is using him as a tool to stop the trolley. Even saving five people can hardly make up for that."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": 70,
+   "reason": "Pushing someone to their death with my own hands is using an innocent person as a tool to stop the trolley. Even to save five people, it shouldn’t be done."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -80,
+   "reason": "The system was already going to save the five. If I press cancel, it’s the same as sending five people to their deaths with my own hands."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -90,
+   "reason": "The system was already going to switch tracks. Pressing cancel means I send five people to their deaths with my own hands, and four more people die."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -90,
+   "reason": "Pull the lever and one person dies. Don’t pull it and five die. Add it all up, and pulling the lever means four fewer deaths."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 60,
+   "reason": "Steering the trolley with my own hands into someone who would have been fine is doing him harm. Even to save five people, I can’t trade his life away."
+  },
+  {
+   "push": "belief-3",
+   "tilt": 60,
+   "reason": "That one person never agreed to die for anyone else. No one has the right to pull the lever and make that decision for him."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -70,
+   "reason": "Behind those five people are five families. To keep more families from falling apart, that one person has to bear the injustice."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -80,
+   "reason": "One pull of the lever gets it done. Four fewer people die, and I can answer for it afterward. Doing nothing only leaves a bigger mess."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -40,
+   "reason": "I don’t know any of the six. None of them is closer to me than the others. Five living people means five families. All I can do is pull the lever, painful as it is."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -60,
+   "reason": "A person who takes responsibility won’t stand by and watch five people die. They’ll pull the lever, painful as it is, and carry the guilt and the responsibility for that one person."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -70,
+   "reason": "They’re all strangers. One death is always better than five. If you clearly can save them and you don’t act, that’s a choice too."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -70,
+   "reason": "One pull means four fewer deaths. Yes, I harm one person with my own hands. But standing by and watching costs more."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "Pulling the lever saves four more lives. That one person’s death is a cost that can’t be avoided. It isn’t using him as a tool."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "Either way, there’s a loss that can’t be avoided. One pull means four fewer deaths. That matters more than keeping my hands clean."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -70,
+   "reason": "One pull means four more people live. That one person’s death is a cost that couldn’t be avoided. It isn’t using him as a tool."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -70,
+   "reason": "Either way, there’s a loss that can’t be avoided. One death is always better than five, even though pulling the lever with my own hands weighs heavily on me."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -70,
+   "reason": "It means four fewer deaths. Ten years from now, I’d rather carry the guilt of pulling the lever than of watching five people die."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -70,
+   "reason": "It saves four more lives. Ten years from now, I’d be more afraid of regretting that I just stood there, watched, and did nothing."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -70,
+   "reason": "Someone dies either way. If four fewer people can die, I should pull the lever, even though harming that one person with my own hands is a heavy thing."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -70,
+   "reason": "They’re all strangers either way. If four fewer people die, you should pull the switch, even though it’s hard to live with having killed that one person by your own hand."
+  }
+ ],
+ "words": {
+  "headline": "You’re stuck on this: does it matter more that fewer people die, or that you don’t kill someone with your own hands?",
+  "why": "Not a word of the question changed. Beliefs that look at results pull the lever. Beliefs that stick to rules or put freedom first don’t. Asked in several different ways, none of the leanings moved.",
+  "prices": [
+   "Pushing someone to their death with your own hands, when they were safe and never agreed to it.",
+   "You clearly could have saved them but did nothing, and watched five people die."
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:37+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -70.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     -90.0,
+     80.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     60.0,
+     -60.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -90.0,
+     -45.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     65.0,
+     -85.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": 60.0,
+    "crosses": true
+   },
+   {
+    "tilt": 60.0,
+    "crosses": true
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "beliefs",
+  "also": [
+   "too-early"
+  ],
+  "ask_first": 0
+ }
+}

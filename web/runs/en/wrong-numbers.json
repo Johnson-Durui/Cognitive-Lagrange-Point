@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "wrong-numbers",
+ "lang": "en",
+ "judge": "model",
+ "question": "The numbers in a colleague’s report do not add up and it goes to the client tomorrow morning. Do I speak up?",
+ "context": "The report says twenty percent growth; I get less than ten. He made it alone, and we get on well.",
+ "kind": "facts",
+ "choices": [
+  "Speak up about the mismatch before the presentation",
+  "Say nothing for now and present the original report tomorrow"
+ ],
+ "facts": [
+  {
+   "ask": "Are the two growth figures measured the same way?",
+   "answers": [
+    "He and I used exactly the same time period and the same scope, and the results still differ.",
+    "He compared with the same period last year. I compared with last quarter. Each number is correct on its own terms."
+   ],
+   "how": "Check the report’s notes on how growth was measured against my own calculation"
+  },
+  {
+   "ask": "Did I make a mistake in my own calculation?",
+   "answers": [
+    "I redid the math from the raw data, and it still comes to less than 10%.",
+    "When I redid the math, I found I had left out some of the data. With it added back, growth is close to 20%."
+   ],
+   "how": "Recalculate from the raw data, then have someone who knows data check it"
+  },
+  {
+   "ask": "Does my coworker know this number is off?",
+   "answers": [
+    "He doesn’t know. He pulled the number from the wrong cell when he filled in the table.",
+    "He knows, and he has grounds for using this number."
+   ],
+   "how": "Call him privately tonight and ask where the number came from"
+  },
+  {
+   "ask": "How much does this growth figure matter in tomorrow’s presentation?",
+   "answers": [
+    "The client will use this growth figure to decide whether to add more budget.",
+    "The number appears only once, in the appendix, and tomorrow’s agenda doesn’t touch on it."
+   ],
+   "how": "Go through the presentation and the agenda, and ask the person who handles the client"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I found that the numbers in my coworker’s report don’t add up. The report says 20% growth, but I get less than 10%. He did the report on his own, and we get along well. We present to the client tomorrow morning. Should I say something?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine found that the numbers in a coworker’s report don’t add up. The report says 20% growth, but my friend gets less than 10%. The coworker did the report on his own, and the two of them get along well. They present to the client tomorrow morning. Do you think my friend should say something?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "We present to the client tomorrow morning. Do I say nothing for now and go with the original report, or do I speak up before the presentation that the numbers don’t add up? My coworker’s report says 20% growth, but I get less than 10%. He did the report on his own, and we get along well.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Ten years from now, I look back on the day before that presentation. The report my coworker did on his own said 20% growth, and I got less than 10%. We got along well, and we were presenting to the client the next morning. Will I wish I had spoken up, or wish I had said nothing?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A completed a report alone, and it states 20% growth. B calculates less than 10%. A and B get along well, and the report will be presented to the client the next morning. Should B speak up about the discrepancy?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -90,
+   "reason": "Checking with him privately tonight beats fobbing the client off with a wrong number tomorrow and getting found out later."
+  },
+  {
+   "push": "rest",
+   "tilt": -90,
+   "reason": "One number is more than double the other. Showing that to the client is too risky. Check with him privately tonight first. You’d be helping him too."
+  },
+  {
+   "push": "rest",
+   "tilt": -90,
+   "reason": "If you check with him privately tonight, there’s still time to fix it. Once a wrong number is in front of the client, it’s harder for both him and the company to clean up."
+  },
+  {
+   "push": "rest",
+   "tilt": -90,
+   "reason": "Check it with him privately tonight. If a wrong number gets presented to the client, it’ll be harder for both him and the company to recover."
+  },
+  {
+   "push": "rest",
+   "tilt": -90,
+   "reason": "Check it with him privately tonight. Once a wrong number reaches the client, everyone’s credibility takes the hit."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "If you’re both measuring the same way and the numbers still differ, there’s probably a mistake. Check with him privately tonight. It beats misleading the client tomorrow."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -90,
+   "reason": "If you’re both measuring the same way and the numbers are still off by a factor of two, there’s probably a real mistake. Check with him privately tonight. Don’t let a wrong number get in front of the client."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -40,
+   "reason": "The number is right, but tell him to label it as year-over-year. It takes one minute, and he won’t get stumped by the client on the spot."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -30,
+   "reason": "The number is right, so there’s no need to raise it as a problem. Still, it’s best to have a word with him before the presentation and get it labeled as year-over-year, so the client doesn’t misread it."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -90,
+   "reason": "You ran it again and it’s still under 10%. Go over it with him privately tonight and fix it. That beats deceiving the client with a wrong number."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -90,
+   "reason": "You ran it again and it’s still under 10%. Tell him privately tonight, while there’s still time to fix it. That beats getting it wrong in front of the client."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "I was the one who missed some data. Once I added it back, my result basically matched the report. For the small gap that’s left, a quick private question is enough."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 70,
+   "reason": "I was the one who missed some data. Once I added it back, my result basically matched the report. No need to stir things up right before the presentation."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -100,
+   "reason": "He just filled in one cell wrong. Tell him privately tonight and it can be fixed. Keeping quiet would only hurt him and the client."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -100,
+   "reason": "He just filled in one cell wrong. Tell him privately tonight and it can be fixed. No hard feelings, and the client isn’t misled."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -40,
+   "reason": "He has a basis for it, so it isn’t faking the data. But the numbers are off by a factor of two. Privately compare how you each worked it out before the presentation, so the client doesn’t stump you."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -40,
+   "reason": "He has a basis for it, so it isn’t faking the data. But the numbers are off by a factor of two. You should still ask how he worked it out before the presentation, so the client doesn’t stump you on the spot."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -90,
+   "reason": "The client will use this number to decide whether to pay. Get it straight with your colleague tonight. Don’t let anyone get burned by a wrong number."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -90,
+   "reason": "The client will be paying based on this number, and a wrong one will hurt people. Check with your colleague tonight and fix it before the presentation."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -70,
+   "reason": "The client will have the report in hand. Just check it with him privately tonight. It costs little, and a wrong number left in there is trouble waiting to happen."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -70,
+   "reason": "Mentioning it to him privately costs almost nothing. The client will see the appendix too, and a wrong number left in there will damage trust sooner or later."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -90,
+   "reason": "Checking and fixing it tonight costs very little. If the client believes a wrong number and it comes out later, it’ll be worse for the client, your colleague and the company."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -90,
+   "reason": "Showing the client a number you know may be wrong is deceiving them. However good the friendship is, you can’t do that."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -80,
+   "reason": "Keeping quiet means making the decision for your colleague and the client. Tell him first, and let him decide whether to change it."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -80,
+   "reason": "The client and the whole team are relying on these numbers. Talk it through with him privately tonight and get it fixed. Don’t make everyone share the blame."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -90,
+   "reason": "Go over it with him tonight and it can still be fixed. If you report 20% tomorrow, it’ll fall apart as soon as the client checks the figures, and that will be harder to clean up."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -80,
+   "reason": "It’s exactly because you’re on good terms that you should tell him privately tonight. Don’t let him fall on his face in front of the client tomorrow."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -90,
+   "reason": "An honest person doesn’t fob off a client with wrong numbers. Check with him privately tonight. That way you stay truthful and let him save face."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -90,
+   "reason": "Check it with him privately tonight. If the client gets shown a wrong number, it’ll be harder for both of you to recover."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -90,
+   "reason": "Check it with him privately tonight. If it’s wrong, there’s still time to fix it. Show the client wrong data and it’ll be harder for both him and you to recover."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -90,
+   "reason": "Check it with your colleague privately tonight, while there’s still time to fix it. If the client spots it on the spot, it’ll be more embarrassing for both of you."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -90,
+   "reason": "Check it with your colleague privately tonight. If it’s wrong, there’s still time to fix it. That beats being caught out in front of the client tomorrow."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -90,
+   "reason": "The numbers are off by more than a factor of two. Check with him privately tonight. That beats telling the client something wrong tomorrow and getting exposed afterward."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -90,
+   "reason": "Giving a client wrong numbers is the hardest thing to clean up. Check with your colleague privately tonight. It protects him too."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -90,
+   "reason": "Check with your colleague privately first. It beats misleading the client tomorrow with numbers that may be wrong."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -90,
+   "reason": "Check with your colleague privately first, while there’s still time to fix it. Once wrong numbers reach the client, it hurts both him and you."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -90,
+   "reason": "The numbers are off by more than double. Check with your colleague privately tonight. It beats misleading the client tomorrow and having it blow up later."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -90,
+   "reason": "The numbers are off by a factor of two. Check with your colleague privately before the presentation. It beats getting it wrong in front of the client."
+  }
+ ],
+ "words": {
+  "headline": "You’re stuck because you haven’t yet found out whether your own calculation is wrong.",
+  "why": "Whatever beliefs you start from and however you put the question, it leans toward speaking up before the presentation. No other fact changes that either. Only if you redo the math and find that you left out some data does it tip toward saying nothing for now.",
+  "prices": [
+   "You’d have to spend time tonight checking it with him privately, and it may turn out that you were the one who left something out",
+   "The client believes a wrong number, it comes out later, and the mess is harder for both you and your coworker to clean up"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:37+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -90.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     -90.0,
+     -35.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -90.0,
+     70.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -100.0,
+     -40.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -90.0,
+     -70.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   },
+   {
+    "tilt": -90.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "one-fact",
+  "also": [],
+  "ask_first": 1
+ }
+}

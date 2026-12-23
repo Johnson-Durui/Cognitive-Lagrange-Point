@@ -1,0 +1,414 @@
+{
+ "format": "lagrange/1",
+ "id": "long-distance",
+ "lang": "en",
+ "judge": "model",
+ "question": "We have been long-distance for four years and neither of us will move. Do we go on?",
+ "context": "It is five hours by train and we meet once a month. We are both nearly thirty, both doing well at work, and we still love each other.",
+ "kind": "facts",
+ "choices": [
+  "Keep the long-distance relationship going",
+  "End the relationship"
+ ],
+ "facts": [
+  {
+   "ask": "Would either of your companies approve remote work or an internal transfer?",
+   "answers": [
+    "At least one company allows long-term remote work, or has a position to transfer to in the other person’s city.",
+    "Both companies require you to be on site, and neither has a position to transfer to in the other person’s city."
+   ],
+   "how": "Each of you asks your direct manager or HR once about the transfer policy"
+  },
+  {
+   "ask": "Could you find a job in the other person’s city that matches your current pay and level?",
+   "answers": [
+    "There are several openings in the other person’s city, with pay and level similar to now.",
+    "There are few similar jobs in the other person’s city, and they pay at least 30% less than now."
+   ],
+   "how": "Search job sites for matching positions, then ask a recruiter"
+  },
+  {
+   "ask": "Neither of you will move. Is it only the other person’s city you don’t want, or would you not move anywhere?",
+   "answers": [
+    "Both of you are willing to consider moving to a third city that’s closer to you both.",
+    "At least one of you says clearly that you won’t leave your current city under any circumstances."
+   ],
+   "how": "Set up a call where you each share your reasons for not moving, and any exceptions"
+  },
+  {
+   "ask": "How much longer can each of you accept being long-distance?",
+   "answers": [
+    "You both say you could accept another three years or more of the way things are now.",
+    "At least one of you says that if there’s no date for living in the same city within a year, you don’t want to wait any longer."
+   ],
+   "how": "Each of you writes down a number of years, then you show each other at the same time"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My partner and I are in our fourth year of long distance. It’s five hours by high-speed train, and we see each other once a month. We’re both almost thirty, we’re both doing well at work, and we’ve always been good together. But neither of us will move. Should I keep going?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine is in the fourth year of a long-distance relationship. It’s five hours by high-speed train, and they see each other once a month. They’re both almost thirty, they’re both doing well at work, and they’ve always been good together. But neither of them will move. Do you think my friend should keep going?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should we end the relationship, or keep doing long distance? We’re in our fourth year apart. It’s five hours by high-speed train, and we see each other once a month. We’re both almost thirty, we’re both doing well at work, and we’ve always been good together. It’s just that neither of us will move.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back on today from ten years on. We were almost thirty, in our fourth year of long distance. It was five hours by high-speed train, and we saw each other once a month. We were both doing well at work, and we’d always been good together, but neither of us would move. Looking back from there, should we have kept going, or ended it?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "Both parties are nearly thirty and in their fourth year of long distance. The trip is five hours each way by high-speed train. They meet once a month. Both are doing well at work. The relationship is in good shape. Neither is willing to relocate. Options: continue, or end it. Which one should be chosen?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "A relationship that has always been this good is too rare. First have a serious talk and set a deadline for who moves and when. If you can’t agree, it won’t be too late to break up then."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "A relationship that has always been this good is rare. First have a serious talk and set a deadline for being together in one place. If you can’t agree, it won’t be too late to break up then."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "A relationship that has always been this good is rare. First set a deadline and talk seriously about who moves. If you can’t agree, it won’t be too late to break up then."
+  },
+  {
+   "push": "rest",
+   "tilt": -20,
+   "reason": "It’s rare for things to stay this good between you. Set a deadline and talk seriously about who moves. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "rest",
+   "tilt": -30,
+   "reason": "It’s rare for things to stay this good between you. Set a deadline and talk seriously about who moves. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -70,
+   "reason": "You’ve always been good together, and now there’s a way to live in the same place without anyone losing a job. There’s no need to break up. Settle that plan first."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": -80,
+   "reason": "You’ve always been good together, and remote work or a transfer is an option. Try that first. Don’t rush to break up."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 20,
+   "reason": "You’re good together, but a transfer won’t work, and neither of you will change jobs and move. Drag it out and there’s still no end to the distance in sight."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": 30,
+   "reason": "You’re good together, but the transfer route is closed, and neither of you will change jobs and move. However long you drag it out, there’s no end to the distance in sight."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -70,
+   "reason": "You’ve always been good together, and there’s an equivalent job in the other person’s city. Moving wouldn’t cost much. There’s no need to break up."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -60,
+   "reason": "You’ve always been good together, and there’s an equally good job to switch to in the other person’s city. The deadlock can be broken. Talk about moving before you talk about breaking up."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -20,
+   "reason": "You’ve always been good together. Moving is hard, but that’s a practical problem. Have a serious talk and work out a deadline and a plan first. Don’t rush to split up."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -20,
+   "reason": "You’ve always been good together. You’d lose too much by moving there, but you can still talk seriously about the other person moving to you. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -80,
+   "reason": "You’ve always been good together, and you’re both willing to move to a third city. The biggest deadlock already has a solution."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -80,
+   "reason": "You’ve always been good together, and you’re both willing to move to a third city. The biggest deadlock already has a solution. Try it first, then see."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 50,
+   "reason": "One of you flatly refuses to budge, and the other won’t move either. However good you are together, there’s no sign of the day you’ll share a home."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": 30,
+   "reason": "One of you is dead set on staying, and the other won’t move either. However good you are together, there’s no sign of the day you’ll share a home."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -70,
+   "reason": "You’ve always been good together, and you can both accept three more years or longer like this. There’s no need to break up now."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -70,
+   "reason": "You’ve always been good together, and you can both accept three more years or longer like this. There’s no need to break up now."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -20,
+   "reason": "You’ve always been good together, and the deadline is clear. Use this one year to talk seriously about who moves. If it doesn’t work out, you can still break up then."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": -20,
+   "reason": "You’ve always been good together, and now you have a one-year deadline. Have a serious talk and settle who moves first. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -20,
+   "reason": "You’ve always been good together. Breaking up would hurt you both right away, while the move is still open for discussion. Staying together for now is the better deal."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -40,
+   "reason": "You’ve always been good together, and neither of you has treated the other badly. You shouldn’t throw away what you have just because moving is a hassle."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -40,
+   "reason": "The two of you have always been good together, and nobody has said they want to break up. Not moving is a choice each of you made. Outsiders have no reason to call it off for you."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 30,
+   "reason": "To make a home, someone has to give way. After four years neither of you will move. However good you are together, it’s hard to build a home that way."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 40,
+   "reason": "It’s true that your relationship has lasted four years. But if neither of you will move, you can never settle into a real life together. The longer it goes on, the harder it gets."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -40,
+   "reason": "Four years in, you’re still this good together. Someone like that is hard to find. Sit down first and have a proper talk about how to end up in the same place. Don’t rush to split up."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -40,
+   "reason": "If you’re still good together, don’t split up just because it’s hard. The brave thing is to put it all on the table, set a deadline, and see who’s willing to give way first."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -30,
+   "reason": "Being good together is the rarest thing of all. Set a deadline and talk through who moves. If you can’t agree, you can still split up then."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -30,
+   "reason": "It’s rare for things to stay this good between you. Have a serious talk first and settle who moves and when. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -40,
+   "reason": "It’s rare for things to stay this good between you. Have a serious talk first and settle who moves and when. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -40,
+   "reason": "It’s rare to still be this good together after four years. Sit down first and set a deadline for who moves and when. If you can’t agree, you can still break up then."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -40,
+   "reason": "It’s rare for things to stay this good between you. The only sticking point is who moves. Set a deadline and have one serious talk first. Don’t rush to split up."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -30,
+   "reason": "Four years and still this good together is rare. First have a serious talk and settle who moves and when. If you really can’t agree, it won’t be too late to break up then."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -30,
+   "reason": "A relationship that has stayed this good is rare. First have a serious talk and settle who moves and when. If you can’t agree, it won’t be too late to part then."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 20,
+   "reason": "The relationship is good, but it’s been four years and neither of you will move. Drag it out and you’ll most likely just keep wearing each other down. Better to face it sooner."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -30,
+   "reason": "You two are good together, and you’ve made it through four years. First have a serious talk and work out who moves and when. If you can’t agree, it won’t be too late to break up then."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -30,
+   "reason": "You two are good together, so don’t rush to split up. Set a deadline and talk seriously about who moves and when. If you can’t agree, then break up."
+  }
+ ],
+ "words": {
+  "headline": "You’re stuck because one thing isn’t clear: is it only the other person’s city you don’t want, or would you not move anywhere?",
+  "why": "Whether a job can be transferred, and whether one of you flatly refuses to move, would push the answer one way or the other. The group-minded and practical ways of thinking lean toward ending it. The rest lean toward continuing. It’s too early to decide now.",
+  "prices": [
+   "Neither of you will move, it gets harder to hold on as time goes by, and there’s no sign of the day you’ll live together",
+   "It hurts you both a lot right away, and you give up a good relationship that’s hard to find"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:40+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -22.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     -75.0,
+     25.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -65.0,
+     -20.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -80.0,
+     40.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -70.0,
+     -20.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -20.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 40.0,
+    "crosses": true
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -30.0,
+    "crosses": false
+   },
+   {
+    "tilt": -40.0,
+    "crosses": false
+   },
+   {
+    "tilt": -35.0,
+    "crosses": false
+   },
+   {
+    "tilt": -5.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [
+   "beliefs"
+  ],
+  "ask_first": 2
+ }
+}

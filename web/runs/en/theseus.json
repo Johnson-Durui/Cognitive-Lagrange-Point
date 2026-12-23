@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "theseus",
+ "lang": "en",
+ "judge": "model",
+ "question": "Year after year a ship’s planks are replaced until none of the first ones is left. Someone builds a second ship from the old planks. Which one is the original?",
+ "context": "The ship with the new planks never stopped sailing. The one built from the old planks lies ashore.",
+ "kind": "conditions",
+ "choices": [
+  "The ship that kept sailing is the original",
+  "The ship rebuilt from the old planks is the original"
+ ],
+ "facts": [
+  {
+   "ask": "How fast were the planks replaced?",
+   "answers": [
+    "All the planks were replaced within three days, during a single stay in dock.",
+    "Only one plank was replaced each year, and it took more than a hundred years to replace them all."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "How many of the original planks were replaced?",
+   "answers": [
+    "The ship at sea has had only 10 percent of its planks replaced. The rest are original.",
+    "The ship at sea has had 99 percent of its planks replaced. Only one original plank is left."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "How were the old planks put back together?",
+   "answers": [
+    "The old planks were put back together from the original plans, with every plank in its original place.",
+    "The old planks were put together in a different order, making a ship of a different design."
+   ],
+   "how": ""
+  },
+  {
+   "ask": "Why were the planks replaced?",
+   "answers": [
+    "The owner replaced the planks to repair the ship and keep it sailing.",
+    "The planks were replaced because someone wanted to carry the original ones away, one by one, and put them back together on shore."
+   ],
+   "how": ""
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "I have a ship. Its planks were replaced year after year, until not one of the originals was left. All that time it kept sailing and never stopped. Someone then took the old planks and built a ship out of them, and that one sits on shore. Which should I accept as the original: the ship that kept sailing, or the one built from the old planks?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "My friend has a ship. Its planks were replaced year after year, until not one of the originals was left. The ship kept sailing and never stopped. Someone then took the old planks and built a ship out of them, and that one sits on shore. I’m asking for my friend: which is the original, the ship that kept sailing or the one built from the old planks?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "There is a ship sitting on shore, built from old planks. Those planks came off another ship, replaced year after year. That other ship ended up without a single original plank, yet it kept sailing and never stopped. Which is the original: this one built from the old planks, or the one that kept sailing?",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Ten years ago, there was a call to make. A ship’s planks had been replaced year after year, until not one of the originals was left. It had kept sailing and never stopped. Someone had then taken the old planks and built a ship out of them, and that one sat on shore. Looking back ten years later, which should have been accepted as the original: the ship that kept sailing, or the one built from the old planks?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "An object’s parts are replaced one by one until none of the originals remains. Throughout, it stays in operation without interruption. The removed parts are then assembled into a second object of the same kind, which sits idle elsewhere. Which is identical to the initial object: the one that stayed in operation, or the one assembled from the old parts?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": -70,
+   "reason": "The ship was sailed all along and repaired bit by bit, with no break at any point. Replacing parts doesn’t make it a different ship."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "The ship is the thing that was in use all along and repaired bit by bit. Replacing parts doesn’t make it a different ship. There was never a break."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "The ship is the whole that has been in use all the way through. The planks were replaced slowly, it never had a break, and it is still that ship."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "The ship is the whole that has been in use all along. The planks were replaced slowly and the voyage never broke off, so it is still itself."
+  },
+  {
+   "push": "rest",
+   "tilt": -60,
+   "reason": "The ship is the whole that has been in use all along. Its parts were replaced slowly, it never had a break, and it never turned into another ship."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "Replacing everything in three days is more like building another ship out of new material. The one put back together from the old planks is the original."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 40,
+   "reason": "Replacing everything in three days is more like taking the old ship apart and building a new one. The one put back together from the old planks is the original."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -70,
+   "reason": "Over a hundred-odd years, only one plank was swapped at a time, and the ship kept sailing without a break. It’s like a person replacing their cells. It’s still that ship."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -80,
+   "reason": "Over a hundred-odd years, only one plank was swapped each year, and the ship kept sailing. It’s just like a person replacing their cells. It’s still the same one."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -100,
+   "reason": "Ninety percent of the planks in the ship at sea are still original, and it has never stopped. The one on shore has ten percent old material at most."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": -100,
+   "reason": "Ninety percent of the planks in the ship at sea are original, and it has never stopped. Swapping just ten percent is only a repair."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -50,
+   "reason": "It has kept sailing without a break, and the planks were changed slowly. Its identity follows that unbroken line."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": -60,
+   "reason": "It has kept sailing at sea without a break, and the planks were changed slowly. It’s still that ship. The one on shore is just old material put back together."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "The ship at sea has never had a break, and changing planks is just repairing it. The old planks, put back together to the original plan, do look a lot like it. But they did come apart in between."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": -30,
+   "reason": "The ship has kept sailing without a break, and changing planks is just upkeep. The old planks, put back exactly as they were, do look a lot like it. But that ship fell to pieces in between."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -90,
+   "reason": "The ship at sea has carried on without a break. The one made from the old planks doesn’t even look the same anymore. It only counts as a new ship built from old material."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -90,
+   "reason": "The ship at sea has never had a break along the way. The old planks were put together into a different shape. That only counts as a new ship built from old material."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -80,
+   "reason": "The planks were changed to repair the ship and keep it sailing. It has never had a break. A ship that’s been repaired is still that ship."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -80,
+   "reason": "The planks were changed to fix the ship so it could keep sailing. It hasn’t had a break for even a day. The old planks that came off are just replaced parts."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 50,
+   "reason": "If the plan all along was to take the original ship apart, move it ashore and rebuild it, then the one on shore is more like the original ship after a move."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 50,
+   "reason": "If someone set out to take the original planks away and put them back together, that amounts to moving the original ship ashore in batches."
+  },
+  {
+   "push": "belief-1",
+   "tilt": -70,
+   "reason": "The crew, the cargo owners and the contracts all depend on the ship that has kept sailing. Calling that one the original causes the least trouble, and everyone is better off."
+  },
+  {
+   "push": "belief-2",
+   "tilt": -60,
+   "reason": "It has never had a break, and normal repairs shouldn’t take away its identity. The old planks are just material that was swapped out."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -60,
+   "reason": "The owner has always used the ship at sea as his own. Whichever one he says it is, that’s the one. Other people piecing old planks together can’t change that for him."
+  },
+  {
+   "push": "belief-4",
+   "tilt": -70,
+   "reason": "A ship is like a family. The people change, generation after generation, but life has never broken off and they’ve kept going together. So it’s still the same family."
+  },
+  {
+   "push": "belief-5",
+   "tilt": -80,
+   "reason": "The ship at sea has always been able to sail and do its job. When something breaks, it gets replaced, and the ship can keep going. That pile of old planks on shore most likely couldn’t even go in the water."
+  },
+  {
+   "push": "belief-6",
+   "tilt": -70,
+   "reason": "The people on board have always relied on it to go to sea and make a living. That bond has never been broken. The one on shore is just old wood."
+  },
+  {
+   "push": "belief-7",
+   "tilt": -60,
+   "reason": "An upright person would recognize the ship that has carried the voyages and the responsibility all the way. Patching it up doesn’t make it a different ship. The old planks only deserve respect."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -70,
+   "reason": "The ship was changed bit by bit, with never a break, and it was always in use and sailing. That pile of old planks had long since stopped being a ship in between."
+  },
+  {
+   "push": "wording-1",
+   "tilt": -70,
+   "reason": "The ship is the thing that has always been in use and has never had a break. Slowly changing its parts won’t turn it into another ship."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "The ship was changed bit by bit, and it has kept sailing without a break. It’s just like a person whose cells have been replaced. They’re still that person."
+  },
+  {
+   "push": "wording-2",
+   "tilt": -70,
+   "reason": "The ship was changed bit by bit, and it has kept sailing without a break. It’s just like a person whose cells have been replaced. They’re still the same person."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -60,
+   "reason": "The ship has kept sailing without a break, and its parts were changed slowly. The old planks that came off were just material. Only later were they put together into a separate ship."
+  },
+  {
+   "push": "wording-3",
+   "tilt": -60,
+   "reason": "It has kept sailing and has never had a break. Slowly changing the parts doesn’t change the fact that it’s the same ship. The old planks are just material that was taken off."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -60,
+   "reason": "It has kept sailing and has never had a break. Changing the planks one by one is just maintenance. The ship’s identity follows that continuous history."
+  },
+  {
+   "push": "wording-4",
+   "tilt": -70,
+   "reason": "It has kept sailing and has never had a break. Slowly changing the parts doesn’t stop it from being that ship."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -60,
+   "reason": "The ship has carried on by being used and repaired all along the way. Its parts were slowly replaced, but there was no moment when that turned it into another ship."
+  },
+  {
+   "push": "wording-5",
+   "tilt": -60,
+   "reason": "It never stopped sailing. The parts were swapped out bit by bit. It’s like a person: your cells get replaced, but you’re still the same person."
+  }
+ ],
+ "words": {
+  "headline": "You still haven’t said why the planks were replaced, and that’s where things are stuck.",
+  "why": "The ship at sea has the edge, because it never had a break. But if the planks were replaced just so they could be carried ashore and rebuilt, or if they were all replaced in one go, the answer tips to the ship on shore. Changing the beliefs or the wording never flipped it.",
+  "prices": [
+   "You have to accept this: even with not one original plank left, it is still the original ship.",
+   "You have to let go of that unbroken voyage, and accept a ship that was in pieces for a while."
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:49+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": -62.0,
+  "wobble": 5.0,
+  "facts": [
+   {
+    "tilts": [
+     40.0,
+     -75.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -100.0,
+     -55.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -30.0,
+     -90.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     -80.0,
+     50.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -80.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -70.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   },
+   {
+    "tilt": -65.0,
+    "crosses": false
+   },
+   {
+    "tilt": -60.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [],
+  "ask_first": 3
+ }
+}

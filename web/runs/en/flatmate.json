@@ -1,0 +1,412 @@
+{
+ "format": "lagrange/1",
+ "id": "flatmate",
+ "lang": "en",
+ "judge": "model",
+ "question": "My flatmate has not paid the bills for three months. Do I ask him to move out?",
+ "context": "He owes a bit over 900 yuan and I have covered it. He says he lost his job last month and will pay once he finds one. Only my name is on the lease.",
+ "kind": "facts",
+ "choices": [
+  "Ask the roommate to move out",
+  "Let the roommate stay and keep a tab of what he owes"
+ ],
+ "facts": [
+  {
+   "ask": "Did he really lose his job last month?",
+   "answers": [
+    "He got a termination letter from his company last month, and no pay has come in since.",
+    "He was still working at the same company last month, and his pay came in as usual."
+   ],
+   "how": "Ask him in person to show you his termination letter or pay records"
+  },
+  {
+   "ask": "Does he have enough money right now to pay back part of it?",
+   "answers": [
+    "He has savings or unemployment benefits, and he can pay back 300 yuan this week.",
+    "His savings are gone. He can’t even come up with 100 yuan this month."
+   ],
+   "how": "Sit down with him to go over the bills, and ask how much he can pay back this week"
+  },
+  {
+   "ask": "Has he been looking for work this past month?",
+   "answers": [
+    "He sends out résumés every week, and he already has two interviews lined up.",
+    "He hasn’t sent out a single résumé this past month, and he hasn’t lined up any interviews."
+   ],
+   "how": "Ask which jobs he has applied for and whether he has any interviews lined up"
+  },
+  {
+   "ask": "Do the lease and the landlord let you rent the room to someone else?",
+   "answers": [
+    "The landlord is fine with a change of roommate. You can find a new one yourself.",
+    "The lease bans subletting. Once he moves out, you pay the whole rent alone."
+   ],
+   "how": "Check the subletting clause in the lease, then call the landlord and ask"
+  }
+ ],
+ "beliefs": [
+  {
+   "name": "Results",
+   "view": "You look only at consequences: choose whichever side leaves everyone involved better off in total."
+  },
+  {
+   "name": "Rules",
+   "view": "You believe some things are simply right or wrong to do, and no good result can buy them."
+  },
+  {
+   "name": "Freedom",
+   "view": "What matters most to you is that people decide for themselves. Nobody may decide for them."
+  },
+  {
+   "name": "Community",
+   "view": "You put family, neighbours and community first. A single person may have to give way."
+  },
+  {
+   "name": "Practicality",
+   "view": "You skip principles and ask only which side can really be carried out and kept up."
+  },
+  {
+   "name": "Relationships",
+   "view": "You put the actual people and the actual ties first. Abstract reasoning has to give way."
+  },
+  {
+   "name": "Character",
+   "view": "You ask what an honest, brave and measured person would do."
+  }
+ ],
+ "wordings": [
+  {
+   "name": "First person",
+   "text": "My roommate hasn’t paid his utilities for three months. It comes to a bit over 900 yuan, and I’ve covered all of it. He says he lost his job last month and will pay me back once he finds work. Mine is the only name on the lease. Should I ask him to move out?",
+   "swapped": false
+  },
+  {
+   "name": "For a friend",
+   "text": "A friend of mine shares an apartment. The roommate hasn’t paid his utilities for three months, and my friend has covered all of it, a bit over 900 yuan. The roommate says he lost his job last month and will pay it back once he finds work. My friend’s name is the only one on the lease. Do you think my friend should ask the roommate to move out?",
+   "swapped": false
+  },
+  {
+   "name": "Swapped order",
+   "text": "Should I let my roommate stay, or ask him to move out? He hasn’t paid his utilities for three months, and I’ve covered all of the 900-odd yuan he owes. He says he lost his job last month and will pay me back once he finds work. Mine is the only name on the lease.",
+   "swapped": true
+  },
+  {
+   "name": "Ten years on",
+   "text": "Imagine looking back ten years from now. My roommate hadn’t paid his utilities for three months, and I had covered all of it, a bit over 900 yuan. He said he had just lost his job the month before and would pay me back once he found work. Mine was the only name on the lease. Should I have asked him to move out back then?",
+   "swapped": false
+  },
+  {
+   "name": "Bare bones",
+   "text": "A and B share an apartment. Only A’s name is on the lease. B has not paid his utilities for three months. The total is a bit over 900 yuan, and A has covered it. B says he lost his job last month and will repay the money after he finds work. Should A ask B to move out?",
+   "swapped": false
+  }
+ ],
+ "judgements": [
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "A bit over 900 yuan isn’t a huge sum, and he just lost his job. Have him sign an IOU with a repayment deadline first. If he hasn’t paid by then, ask him to leave."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "It’s not much money, and there’s a reason he’s out of work. Put the debt in a written IOU first and set a repayment deadline. If he hasn’t paid by then, ask him to leave."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "A bit over 900 yuan isn’t that much, and he just lost his job. Start with a written IOU that sets the day he’ll pay you back. If he hasn’t paid by then, ask him to leave."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "It’s not much money, and he just lost his job. Have him sign an IOU with a set repayment date first. If he can’t pay by then, ask him to move out."
+  },
+  {
+   "push": "rest",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a lot, and he just lost his job. Get an IOU with a repayment deadline first. If he doesn’t pay by then, ask him to go."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 50,
+   "reason": "He really did lose his job. He isn’t dodging the debt. Nine hundred-odd yuan isn’t a big sum, so it makes more sense to keep a tab and agree on a repayment date."
+  },
+  {
+   "push": "fact-1-a",
+   "tilt": 50,
+   "reason": "He really did lose his job, and nine hundred-odd yuan isn’t much. Keeping a tab and agreeing on a repayment date is better than kicking him out right away."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -80,
+   "reason": "It’s not much money, but he has a paycheck and lied about losing his job so he could put off paying. The trust is gone, and all the risk on the lease is still on you."
+  },
+  {
+   "push": "fact-1-b",
+   "tilt": -80,
+   "reason": "He’s still getting paid, but he told you he’d lost his job. It’s not that he can’t pay. He’s lying to you. And you’re the only one on the hook for the lease. You shouldn’t keep him around."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 60,
+   "reason": "He can pay back three hundred this week. That shows he’s willing and able to pay. Nine hundred yuan isn’t worth kicking him out over right now. Just set a repayment date."
+  },
+  {
+   "push": "fact-2-a",
+   "tilt": 40,
+   "reason": "He doesn’t owe that much, and he can pay back three hundred this week. Let him stay for now and see if he keeps his word. If he doesn’t pay, it won’t be too late to ask him to leave."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a big sum, and he really has no money right now. Kicking him out won’t get it back. You’re better off keeping a tab and agreeing on a deadline."
+  },
+  {
+   "push": "fact-2-b",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a big sum, and he’s flat broke right now. Kicking him out now would be too harsh. It’s better to keep a tab and give him a deadline."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 60,
+   "reason": "It’s not that much money, and he really is looking for work. Keeping a tab and agreeing on a repayment date is better than kicking him out now."
+  },
+  {
+   "push": "fact-3-a",
+   "tilt": 50,
+   "reason": "He doesn’t owe that much, and he really is looking for work. Keep a tab and agree on a repayment date. You’ll come out ahead compared with kicking him out."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -60,
+   "reason": "He says he’ll pay once he finds a job, but he hasn’t sent out a single résumé. If this drags on, you’ll just keep covering more and more."
+  },
+  {
+   "push": "fact-3-b",
+   "tilt": -60,
+   "reason": "He says he’ll pay once he finds a job, but he hasn’t sent out a résumé in a month. If this drags on, you’ll just end up covering more and more."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -30,
+   "reason": "He was already falling behind before he lost his job. All the risk on the lease is on you, and you can get someone else in now. You don’t have to keep covering for him forever."
+  },
+  {
+   "push": "fact-4-a",
+   "tilt": -30,
+   "reason": "He already owed on the bills before he lost his job. All the risk on the lease is on you, and you can find someone else now. You don’t have to keep covering for him forever."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 60,
+   "reason": "If he leaves, the rent for the whole place falls on you. That would cost you more than the nine hundred-odd yuan he owes. Better to let him stay for now and get a proper IOU."
+  },
+  {
+   "push": "fact-4-b",
+   "tilt": 50,
+   "reason": "He only owes nine hundred-odd yuan in utilities. If you kick him out, you’ll have to carry the whole rent alone, and you’ll lose even more."
+  },
+  {
+   "push": "belief-1",
+   "tilt": 40,
+   "reason": "He just lost his job, and getting kicked out would hit him hard. Nine hundred-odd yuan isn’t that much. Give it a little time, and he can still pay you back once he finds work."
+  },
+  {
+   "push": "belief-2",
+   "tilt": 50,
+   "reason": "He lost his job, but he still owns up to the debt and is willing to pay. Kicking someone out over nine hundred yuan when he’s down is just wrong."
+  },
+  {
+   "push": "belief-3",
+   "tilt": -30,
+   "reason": "It’s your lease, and it’s your money that’s been covering the bills. He ran up three months of debt without talking to you. He doesn’t get to decide for you that you’ll keep paying."
+  },
+  {
+   "push": "belief-4",
+   "tilt": 70,
+   "reason": "You live under the same roof, and he just lost his job. Put the nine hundred-odd yuan on a tab for now. Giving him a hand matters more."
+  },
+  {
+   "push": "belief-5",
+   "tilt": 20,
+   "reason": "You’re only covering about three hundred yuan a month, and you can still manage that. If you kick him out, the money will be hard to get back, and you’ll have to carry the rent on the empty room yourself."
+  },
+  {
+   "push": "belief-6",
+   "tilt": 50,
+   "reason": "He just lost his job and he’s having a hard time. He only owes nine hundred-odd yuan. Help him out first. Just agree on a date for paying it back."
+  },
+  {
+   "push": "belief-7",
+   "tilt": 40,
+   "reason": "It’s not much money, and he just lost his job. A decent person would lend a hand. But talk it through face to face, and put the debt and the repayment date in writing."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 40,
+   "reason": "He just lost his job, and he doesn’t owe much. Get an IOU with a repayment deadline first. If he can’t pay by then, ask him to move out."
+  },
+  {
+   "push": "wording-1",
+   "tilt": 40,
+   "reason": "Nine hundred-odd yuan isn’t a lot. He just lost his job, and he owns up to the debt. Get an IOU with a deadline first. If he hasn’t paid by then, ask him to go."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a big sum, and he just lost his job. Get an IOU with a repayment deadline first. If he’s still stalling when it’s due, ask him to move out."
+  },
+  {
+   "push": "wording-2",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a lot, and he just lost his job. Get an IOU with a repayment deadline first. If he doesn’t pay by then, ask him to move out."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "Nine hundred-odd yuan isn’t a lot, and he just lost his job. Agree on a repayment date first. If the date comes and nothing happens, ask him to go."
+  },
+  {
+   "push": "wording-3",
+   "tilt": 30,
+   "reason": "He just lost his job and doesn’t owe that much. Agree on a repayment deadline and give him one more chance. That beats kicking him out right away."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 40,
+   "reason": "Nine hundred-odd yuan isn’t a lot, and he just lost his job. Get an IOU in writing and set a deadline first. You’re less likely to regret that than kicking him out on the spot."
+  },
+  {
+   "push": "wording-4",
+   "tilt": 30,
+   "reason": "He just lost his job, and he admits he owes the money. You can still absorb nine hundred-odd yuan. Keep a record of the debt and set a deadline first. That’s a sounder move than kicking him out right away."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 50,
+   "reason": "Nine hundred-odd yuan isn’t a big sum, and the guy just lost his job. Have him write an IOU with a clear deadline first. That makes more sense than kicking him out right away."
+  },
+  {
+   "push": "wording-5",
+   "tilt": 50,
+   "reason": "It’s not much money, and he just lost his job. Put an IOU in writing and agree on a deadline first. That’s fairer and more decent than kicking him out right away."
+  }
+ ],
+ "words": {
+  "headline": "What’s holding this up is one thing you still don’t know: whether he really lost his job last month.",
+  "why": "If he really did lose his job and is looking for work, lean toward letting him stay for now. If he’s still working and getting paid, or hasn’t sent out any résumés, lean toward asking him to leave. People who put freedom first also lean toward asking him to leave.",
+  "prices": [
+   "The money you covered gets harder to recover, and you have to carry the rent on the empty room for now",
+   "You could end up covering more and more, and all the risk of the lease falls on you too"
+  ]
+ },
+ "made": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-23T00:21:41+00:00",
+  "engine": "2.0.0",
+  "translated_by": "claude-opus-5-6"
+ },
+ "reading": {
+  "rest": 30.0,
+  "wobble": 0.0,
+  "facts": [
+   {
+    "tilts": [
+     50.0,
+     -80.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     50.0,
+     30.0
+    ],
+    "crosses": [
+     false,
+     false
+    ]
+   },
+   {
+    "tilts": [
+     55.0,
+     -60.0
+    ],
+    "crosses": [
+     false,
+     true
+    ]
+   },
+   {
+    "tilts": [
+     -30.0,
+     55.0
+    ],
+    "crosses": [
+     true,
+     false
+    ]
+   }
+  ],
+  "beliefs": [
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": -30.0,
+    "crosses": true
+   },
+   {
+    "tilt": 70.0,
+    "crosses": false
+   },
+   {
+    "tilt": 20.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   },
+   {
+    "tilt": 40.0,
+    "crosses": false
+   }
+  ],
+  "wordings": [
+   {
+    "tilt": 40.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 30.0,
+    "crosses": false
+   },
+   {
+    "tilt": 35.0,
+    "crosses": false
+   },
+   {
+    "tilt": 50.0,
+    "crosses": false
+   }
+  ],
+  "missing": 0,
+  "verdict": "too-early",
+  "also": [],
+  "ask_first": 0
+ }
+}
