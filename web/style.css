@@ -47,7 +47,7 @@ input, textarea { background: var(--paper); border: 1px solid var(--line); borde
 input::placeholder, textarea::placeholder { color: var(--soft); opacity: 0.75; }
 :focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
 .phrase { word-break: keep-all; overflow-wrap: anywhere; background: inherit; }
-:lang(zh) .phrase { display: inline-block; }
+:lang(zh) .phrase:not(:only-child) { display: inline-block; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* the bar at the very top */
@@ -69,8 +69,8 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 /* the title hangs over the field; the padding keeps the bodies and their names free */
 .title { grid-area: 1 / 1; z-index: 1; justify-self: center; align-self: start; width: min(900px, 100% - 170px); padding: 30px 0 262px; text-align: center; text-wrap: balance; pointer-events: none; }
 .title > * { pointer-events: auto; }
-.title h1 { font-size: 33px; font-weight: 700; line-height: 1.42; }
-.title h1.long { font-size: 27px; }
+.title h1 { font-size: 34px; font-weight: 700; line-height: 1.4; } /* in bold, only even sizes close the gap in ”， */
+.title h1.long { font-size: 28px; }
 .title .context { max-width: 720px; margin: 8px auto 0; font-size: 17px; line-height: 1.6; }
 .title .figure { position: absolute; left: 28px; top: 14px; padding: 0 8px; background: var(--paper); font-size: 19px; }
 
@@ -145,7 +145,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 /* a fact: two answers, two marks, and the stretch between them */
 .fact { padding-top: 34px; }
 .fact h3 { max-width: 800px; margin-bottom: 8px; padding: 0 14px; font-size: 21px; font-weight: 600; text-align: center; text-wrap: balance; }
-.row { position: relative; display: grid; align-items: center; min-height: 64px; grid-template-columns: calc(50cqw + var(--unit) * var(--low)) calc(var(--unit) * (var(--high) - var(--low))) 1fr; }
+.row { position: relative; display: grid; padding-top: 58px; --edge: 24px; --gap: 16px; --most: 340px; --wide: min(var(--most), (100cqw - 2 * var(--edge) - var(--gap)) / 2); --from: calc(50cqw + var(--unit) * var(--a)); --to: calc(50cqw + var(--unit) * var(--b)); --mid: calc((var(--from) + var(--to)) / 2); }
 .bar { position: absolute; left: calc(50% - var(--unit)); width: calc(2 * var(--unit)); top: 50%; pointer-events: none; }
 .line { position: absolute; left: calc(50% + 50% * var(--low)); width: calc(50% * (var(--high) - var(--low))); top: -1px; border-top: 2px solid var(--line); }
 .line.red { border-color: var(--red); }
@@ -153,14 +153,17 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .mark.red { border-color: var(--red); }
 .mark.on { background: var(--line); scale: 1.18; }
 .mark.red.on { background: var(--red); }
+.row .bar { top: 40px; }
 .row .bar::after { content: ""; position: absolute; left: calc(50% + 50% * var(--rest)); top: 0; width: 13px; height: 13px; border: 1.5px dashed var(--line); border-radius: 50%; background: var(--paper); translate: -50% -50%; }
 
-.answer { display: flex; align-items: center; gap: 12px; padding: 5px 20px; }
-.answer .says { max-width: 340px; padding: 9px 14px; border: 1px solid var(--line); background: var(--paper); line-height: 1.5; text-wrap: pretty; transition: background 0.15s, color 0.15s; }
-.answer b { min-width: 1.2em; font-size: 26px; line-height: 1; }
-.answer.left { grid-column: 1; justify-self: end; }
-.answer.left b { text-align: right; }
-.answer.right { grid-column: 3; justify-self: start; flex-direction: row-reverse; }
+/* the reading stands above its mark, its words beneath it, and neither ever on top of the other's */
+.answer { grid-area: 1 / 1; justify-self: start; display: flex; justify-content: center; width: var(--wide); }
+.answer.left { margin-left: clamp(var(--edge), min(var(--from) - var(--wide) / 2, var(--mid) - var(--gap) / 2 - var(--wide)), 100cqw - var(--edge) - var(--gap) - 2 * var(--wide)); }
+.answer.right { margin-left: clamp(var(--edge) + var(--gap) + var(--wide), max(var(--to) - var(--wide) / 2, var(--mid) + var(--gap) / 2), 100cqw - var(--edge) - var(--wide)); }
+.answer .says { padding: 9px 14px; border: 1px solid var(--line); background: var(--paper); line-height: 1.5; text-wrap: pretty; transition: background 0.15s, color 0.15s; }
+.answer b { position: absolute; top: 0; font-size: 26px; line-height: 1; translate: -50%; }
+.answer.left b { left: min(var(--from), var(--mid) - 0.8em); }
+.answer.right b { left: max(var(--to), var(--mid) + 0.8em); }
 .answer.red b { color: var(--red); }
 .answer:hover .says { background: color-mix(in srgb, var(--line) 9%, var(--paper)); }
 .answer[aria-pressed="true"] .says { background: var(--line); color: var(--paper); }
@@ -200,7 +203,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 .prices > div { max-width: 440px; padding: 0 34px; }
 .prices .left { justify-self: end; }
 .prices :is(h3, p) { width: auto; }
-.prices h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+.prices h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
 
 .imprint { padding: 54px 24px 60px; text-align: center; font-size: 15.5px; color: var(--soft); }
 .imprint p { max-width: 820px; margin: 0 auto 4px; text-wrap: balance; }
@@ -212,6 +215,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
 .hero .field { min-height: clamp(330px, 46vh, 560px); }
 .hero .title { width: 100%; padding: 22px 24px 200px; }
+.hero .row { --most: 430px; }
 .hero .title h1 { font-size: clamp(44px, 5.2cqw, 76px); line-height: 1.25; letter-spacing: 0.06em; }
 .hero .title .motto { margin-top: -5px; font-size: clamp(20px, 1.95cqw, 28px); line-height: 1.5; }
 .example { padding: 14px 0 22px; }
@@ -228,7 +232,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
 @media (max-height: 800px) and (min-width: 681px) {
   /* on a low screen the field gives way, so that the button below it stays in view */
-  .hero .field { min-height: max(278px, 40vh); }
+  .hero .field { min-height: max(270px, 38vh); }
   .hero .title { padding-top: 14px; padding-bottom: 160px; }
   .hero .title h1 { font-size: clamp(44px, 4.4cqw, 60px); }
   .example { padding-top: 6px; }
@@ -330,16 +334,6 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 /* --- narrow windows ------------------------------------------------------------------------ */
 
 @container (max-width: 1120px) {
-  /* no room for words beside the marks: the marks go on top, both answers side by side beneath */
-  .row { grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; padding: 50px 24px 0; }
-  .row .bar { top: 36px; }
-  .answer { padding: 0; }
-  .answer.left, .answer.right { grid-column: auto; }
-  .answer .says { align-self: stretch; }
-  .answer b { --mid: var(--unit) * (var(--a) + var(--b)) / 2; position: absolute; top: 0; min-width: 0; translate: -50%; }
-  .answer.left b { left: calc(50% + min(var(--unit) * var(--a), var(--mid) - 16px)); } /* never one on the other */
-  .answer.right b { left: calc(50% + max(var(--unit) * var(--b), var(--mid) + 16px)); }
-
   /* the title of a question no longer fits beside its row, so it goes above it */
   .entry { height: 64px; align-items: start; padding-top: 6px; }
   .entry .bar { top: auto; bottom: 14px; }
@@ -358,7 +352,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
 
   /* the title is ordinary text above the field */
   .title, .hero .title, .self .title { grid-area: auto; width: 100%; padding: 16px 20px 12px; }
-  .title h1 { font-size: 23px; }
+  .title h1 { font-size: 22px; }
   .title h1.long { font-size: 20px; }
   .title .context { font-size: 15.5px; }
   .title .figure { position: static; padding: 0; font-size: 16px; }
@@ -394,9 +388,8 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   .fact h3 { font-size: 19px; }
   .fact.first h3 { font-size: 22px; }
 
-  .row { gap: 10px; padding: 46px 16px 0; }
+  .row { padding-top: 46px; --edge: 16px; --gap: 10px; }
   .row .bar { top: 34px; }
-  .answer.left, .answer.right { justify-self: stretch; }
   .answer .says { flex: 1; padding: 7px 10px; font-size: 15px; line-height: 1.42; }
   .answer b { font-size: 21px; }
   .single .name { font-size: 16px; }
@@ -405,7 +398,7 @@ body > nav :is(a, button):hover { text-decoration: underline; }
   .reasons li { gap: 12px; }
   .prices { padding-top: 40px; }
   .prices > div { padding: 0 16px; }
-  .prices h3 { font-size: 17px; }
+  .prices h3 { font-size: 18px; }
 
   .example { padding: 8px 0 18px; }
   .between { padding: 26px 0; }

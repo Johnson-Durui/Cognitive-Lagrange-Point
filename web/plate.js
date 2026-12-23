@@ -143,7 +143,7 @@ export function plateView(record, { t, lang, verdicts, address, extra = {} }) {
     return h(
       "section",
       { class: "prices" },
-      record.words.prices.map((price, i) => h("div", { class: i ? "right" : "left" }, h("h3", {}, t.plate.price(record.choices[i])), h("p", {}, price))),
+      record.words.prices.map((price, i) => h("div", { class: i ? "right" : "left" }, h("h3", {}, phrases(t.plate.price(record.choices[i]))), h("p", {}, phrases(price)))),
     );
   }
 
