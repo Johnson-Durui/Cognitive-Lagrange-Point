@@ -8,7 +8,7 @@ import pytest
 
 from lagrange import ROOT
 from lagrange.catalogue import catalogue
-from lagrange.gate import alarm, help_for
+from lagrange.gate import alarm, help_for, plain
 
 CASES = json.loads((Path(__file__).parent / "cases" / "gate.json").read_text(encoding="utf-8"))
 RULES = json.loads((ROOT / "web" / "gate.json").read_text(encoding="utf-8"))
@@ -16,12 +16,31 @@ RULES = json.loads((ROOT / "web" / "gate.json").read_text(encoding="utf-8"))
 
 @pytest.mark.parametrize(("kind", "text"), [(kind, text) for kind, texts in CASES.items() for text in texts])
 def test_case(kind, text):
-    assert alarm(text) == (None if kind == "none" else kind)
+    """In every field, alone and beside others. A phrase that needs the end of a text once failed in all but the last."""
+    for fields in ((text,), (text, ""), ("", text), (text, "再等一等"), ("wait a little", text), ("留下", text, "stay")):
+        assert alarm(*fields) == (None if kind == "none" else kind), fields
 
 
-def test_it_looks_at_every_field():
+def test_a_sentence_may_begin_in_one_field_and_end_in_the_next():
+    assert alarm("要不要离开老公", "昨天又动手了") == "danger"
     assert alarm("要不要搬家？", "他最近总是打我") == "danger"
     assert alarm("", "") is None
+
+
+@pytest.mark.parametrize("rule", RULES["rules"], ids=lambda rule: rule["kind"])
+def test_every_phrase_has_a_sentence(rule):
+    """Those that set the alarm off, and those that keep it quiet."""
+
+    def written(phrase):
+        for name, meaning in RULES["short"].items():
+            phrase = phrase.replace(name, meaning)
+        return re.compile(phrase)
+
+    quiet = written("|".join(rule["not"]))
+    loud = [quiet.sub(" # ", plain(text)) for text in CASES[rule["kind"]]]
+    calm = [plain(text) for text in CASES["none"]]
+    assert [phrase for phrase in rule["if"] if not any(written(phrase).search(text) for text in loud)] == []
+    assert [phrase for phrase in rule["not"] if not any(written(phrase).search(text) for text in calm)] == []
 
 
 @pytest.mark.parametrize("lang", ["zh", "en"])
