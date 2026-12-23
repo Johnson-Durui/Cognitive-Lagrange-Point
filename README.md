@@ -36,16 +36,23 @@
 ```bash
 git clone https://github.com/Johnson-Durui/Cognitive-Lagrange-Point.git
 cd Cognitive-Lagrange-Point
-python3 -m venv .venv && source .venv/bin/activate    # Windows：py -m venv .venv，再 .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.clp.example .env.clp    # 填地址、密钥和模型名，用本机的 Ollama 不需要密钥
-python -m lagrange serve        # 打开 http://127.0.0.1:4173
+cp .env.clp.example .env.clp
 ```
 
-任何兼容 OpenAI 接口的地址都行。量一道题大约四十次调用，中途断了，再量时从断的地方接着来。不开网页也可以：
+Windows 上第三行换成 `py -m venv .venv`，再运行 `.venv\Scripts\activate`。
+
+在 `.env.clp` 里填好地址、密钥和模型名。兼容 OpenAI 接口的都行，用本机的 Ollama 不需要密钥。然后：
 
 ```bash
-python -m lagrange "手上有份稳定的工作，小公司多给三成工资，要不要去？" --context "31 岁，房贷每月 5200"
+python -m lagrange serve
+```
+
+打开 http://127.0.0.1:4173 ，在页面里写下你的问题。量一道题大约四十次调用，中途断了，再量时从断的地方接着来。不开网页也可以：
+
+```bash
+python -m lagrange "要不要搬去海边住？" --context "房租明年到期"
 ```
 
 ## 值得细看的地方

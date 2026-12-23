@@ -36,16 +36,23 @@ To have a model do the judging, run it on your own computer. You need Python 3.1
 ```bash
 git clone https://github.com/Johnson-Durui/Cognitive-Lagrange-Point.git
 cd Cognitive-Lagrange-Point
-python3 -m venv .venv && source .venv/bin/activate    # Windows: py -m venv .venv, then .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.clp.example .env.clp    # address, key and model name; Ollama on this computer needs no key
-python -m lagrange serve        # open http://127.0.0.1:4173
+cp .env.clp.example .env.clp
 ```
 
-Any OpenAI-compatible address works. One question takes about forty short calls. If a run is interrupted, the next one carries on from there. It also works without the browser:
+On Windows the third line is `py -m venv .venv`, followed by `.venv\Scripts\activate`.
+
+Fill in the address, the key and the model name in `.env.clp`. Any OpenAI-compatible address works, and Ollama on this computer needs no key. Then:
 
 ```bash
-python -m lagrange "I have a steady job. A small company offers thirty percent more. Do I go?" --context "31, with a mortgage"
+python -m lagrange serve
+```
+
+Open http://127.0.0.1:4173 and write down your question. One question takes about forty short calls. If a run is interrupted, the next one carries on from there. It also works without the browser:
+
+```bash
+python -m lagrange "Should I move to the sea?" --context "The lease ends next year."
 ```
 
 ## Worth a closer look
