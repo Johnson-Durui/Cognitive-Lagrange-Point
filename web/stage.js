@@ -179,6 +179,7 @@ class Face {
     engrave(this.ctx, this.view, state, ink);
     this.cursor.style.setProperty("--t", state.x);
     this.cursor.classList.toggle("red", state.crossed);
+    this.cursor.classList.toggle("left", state.x < 0); // the number stands on the outer side, never over the middle line
     this.number.textContent = Math.abs(state.x) >= EDGE - 0.004 ? 100 : Math.round(Math.abs(state.x) * 100);
     this.choices.forEach((node, i) => node.classList.toggle("on", (i ? 1 : -1) * state.x > 0.05));
   }

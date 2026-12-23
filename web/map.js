@@ -16,21 +16,27 @@ export function mapOf(questions, t, lang) {
   const [a, b, c, d] = t.map.regions;
   const names = (...two) => h("div", { class: "quarters" }, two.map((name) => h("p", {}, name)));
   const plane = h("div", { class: "plane" }, points, h("p", { class: "y" }, t.map.y));
-  new ResizeObserver(() => arrange(plane, points)).observe(plane);
+  const legend = h("ol", { class: "legend" }, questions.map((q, i) => h("li", {}, h("a", { href: `#${q.id}` }, h("i", {}, String(i + 1)), q.title[lang]))));
+  new ResizeObserver(() => (legend.hidden = arrange(plane, points))).observe(plane);
   return h(
     "section",
     { class: "map", id: "map" },
     h("h2", {}, t.map.title),
     h("p", { class: "note" }, phrases(t.map.how)),
     h("div", { class: "frame" }, names(a, b), plane, names(c, d), h("p", { class: "x" }, t.map.x)),
+    legend,
   );
 }
 
-/** Points that share a place move aside a little; titles stand where there is room for them. */
+/**
+ * Points that share a place move aside a little; titles stand where there is room for them. On a
+ * phone there is none. Then this returns false, and the list of names under the map is shown.
+ */
 function arrange(plane, points) {
   const size = [plane.clientWidth, plane.clientHeight];
-  if (!size[0] || !points.length) return;
+  if (!size[0] || !points.length) return true;
   const round = points[0].firstChild.offsetWidth; // across a point with its number in it
+  const wide = size[0] > 22 * round;
   const place = (point, name) => Number(point.style.getPropertyValue(name));
   const at = points.map((p) => [(size[0] * (1 + place(p, "--x"))) / 2, (size[1] * (1 - place(p, "--y"))) / 2]);
   for (let turn = 0; turn < 80; turn++) {
@@ -63,11 +69,12 @@ function arrange(plane, points) {
     const { offsetWidth: w, offsetHeight: tall } = title;
     const sides = [[r + 1, -tall / 2], [-r - 1 - w, -tall / 2], [-w / 2, r + 1], [-w / 2, -r - 1 - tall], [r - 3, 6], [r - 3, -6 - tall], [3 - r - w, 6], [3 - r - w, -6 - tall]];
     const boxes = sides.map(([left, top]) => [x + left, y + top, x + left + w, y + top + tall]);
-    const box = size[0] > 22 * round ? (boxes.find(clear) ?? boxes.find(free)) : null;
+    const box = wide ? (boxes.find(clear) ?? boxes.find(free)) : null;
     if (box) taken.push(box);
     else point.classList.add("bare"); // no room: the title shows beneath the point when it is pointed at
     const [left, top] = box ?? [Math.max(0, Math.min(size[0] - w, x - w / 2)), y + r + 1];
     title.style.left = `${left - x}px`;
     title.style.top = `${top - y}px`;
   });
+  return wide;
 }

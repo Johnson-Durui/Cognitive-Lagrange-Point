@@ -67,9 +67,9 @@ function listOf(index, t, lang, verdicts, own) {
     own.length ? [h("h3", {}, t.list.own), own.map((r) => entry({ ...r, number: "" }, verdicts, t, lang))] : null,
     index.groups.map((group) => {
       const questions = index.questions.filter((q) => q.group === group.id);
-      const story = questions.every((q) => q.kind === "conditions") && t.list.story(questions.length, questions.filter(turned).length);
+      const stories = questions.filter((q) => q.kind === "conditions");
       return questions.length
-        ? [h("h3", {}, group[lang], story && h("small", {}, story)), questions.map((q) => entry({ ...q, title: q.title[lang], address: q.id, number: number.get(q.id) }, verdicts, t, lang))]
+        ? [h("h3", {}, group[lang], stories.length > 0 && h("small", {}, phrases(t.list.story(stories.length, stories.filter(turned).length)))), questions.map((q) => entry({ ...q, title: q.title[lang], address: q.id, number: number.get(q.id) }, verdicts, t, lang))]
         : null;
     }),
   );

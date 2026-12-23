@@ -35,6 +35,8 @@ const t = () => STRINGS[lang];
 let view = null;
 let shown = ""; // the page that is on the screen, or about to be
 let loading = null;
+const dark = matchMedia("(prefers-color-scheme: dark)");
+let night = kept.get("night") ?? dark.matches; // what was chosen here, else what the system says
 let opened = null; // a record from a file
 let body = null; // the question being measured
 
@@ -68,14 +70,14 @@ async function show() {
   const here = loading;
   await here;
   if (here !== loading) return; // another page was asked for in the meantime
-  if (part && name) document.getElementById(name)?.scrollIntoView();
+  if (part && name && !history.state?.y) document.getElementById(name)?.scrollIntoView();
   if (!part && rest[0]) view.press?.(rest[0]);
 }
 
 /** Put a page on the screen, unless another one was asked for while this one was being made. */
 async function load(make) {
   const turn = ++asked;
-  const next = await make().catch((problem) => failed(problem, make));
+  const next = await make().catch(failed);
   if (turn !== asked) return next?.destroy?.();
   view?.destroy?.();
   view = next;
@@ -86,7 +88,7 @@ async function load(make) {
   if (view.strip) document.body.append(view.strip);
   main.replaceChildren(view.element, foot(view.judge ?? "model"));
   bar();
-  scrollTo({ top: 0, behavior: "instant" });
+  scrollTo({ top: history.state?.y ?? 0, behavior: "instant" }); // Back leads to the place one came from
 }
 
 /** Let the model on this computer measure a question. What is already measured of it is kept. */
@@ -135,13 +137,18 @@ async function open(page) {
     const record = mine.find(id);
     if (!record) return nothing();
     const changed = (day) => { record.made.ask_by = day || undefined; mine.put(record); };
-    return make(record, page, { by: byWhen(record, t(), changed), remove: () => { mine.remove(id); location.hash = "all"; } });
+    const remove = () => { if (confirm(t().plate.sure)) { mine.remove(id); location.hash = "all"; } };
+    return make(record, page, { by: byWhen(record, t(), changed), remove });
   }
   if (name === "run") {
     const record = await json(`api/runs/${id}`);
     const { question, context, kind } = record;
     const other = kind === "facts" ? "conditions" : "facts"; // when the setup step took it for the wrong one
-    const remove = async () => { await fetch(`api/runs/${id}`, { method: "DELETE" }); location.hash = "all"; };
+    const remove = async () => {
+      if (!confirm(t().plate.sure)) return;
+      await fetch(`api/runs/${id}`, { method: "DELETE" });
+      location.hash = "all";
+    };
     return make(record, page, {
       remove,
       again: [
@@ -170,10 +177,11 @@ const homeward = () => h("a", { href: "#" }, t().home);
 const nothing = () => empty(t().none, homeward());
 
 /** Something did not load. That is not the same as something that does not exist, and it may work the next time. */
-function failed(problem, make) {
+function failed(problem) {
   if (problem.status === 404) return nothing();
-  console.warn(problem);
-  return empty(t().unread, h("button", { type: "button", class: "button", onclick: () => (loading = load(make)) }, t().retry), homeward());
+  console.error(problem);
+  const retry = () => { shown = ""; show(); };
+  return empty(t().unread, h("button", { type: "button", class: "button", onclick: retry }, t().retry), homeward());
 }
 
 /** Open a plate that was saved as a file. It is checked like any other and stays on this computer. */
@@ -187,7 +195,6 @@ async function openFile(file) {
 
 function bar() {
   const { nav } = t();
-  const night = document.documentElement.classList.contains("night");
   const other = lang === "zh" ? "en" : "zh";
   const speak = () => {
     kept.set("lang", (lang = other));
@@ -195,9 +202,8 @@ function bar() {
     show();
   };
   const light = () => {
-    document.documentElement.classList.toggle("night", !night);
-    kept.set("night", !night);
-    dispatchEvent(new Event("ink"));
+    kept.set("night", (night = !night));
+    dress();
     bar();
   };
   top.replaceChildren(
@@ -215,15 +221,24 @@ const foot = (judge) => {
   return h("footer", { class: "foot" }, h("p", {}, t().foot[judge]), h("p", {}, h("a", { href: CODE }, t().code), h("a", { href: method }, t().method)));
 };
 
-if (kept.get("night")) document.documentElement.classList.add("night");
-addEventListener("hashchange", show);
-for (const [event, paper] of [["beforeprint", true], ["afterprint", false]]) {
-  addEventListener(event, () => { // on paper it is always day, and the field is engraved for its width
-    document.documentElement.classList.toggle("paper", paper);
-    document.documentElement.classList.toggle("night", !paper && Boolean(kept.get("night")));
-    dispatchEvent(new Event("ink"));
-  });
+/** On paper it is always day, and the field is engraved for its width. */
+function dress(paper = false) {
+  document.documentElement.classList.toggle("paper", paper);
+  document.documentElement.classList.toggle("night", night && !paper);
+  dispatchEvent(new Event("ink"));
 }
+dress();
+addEventListener("beforeprint", () => dress(true));
+addEventListener("afterprint", () => dress());
+dark.addEventListener("change", () => {
+  if (kept.get("night") !== null) return;
+  night = dark.matches;
+  dress();
+  bar();
+});
+
+addEventListener("hashchange", show);
+addEventListener("click", (event) => event.target.closest?.('a[href^="#"]') && history.replaceState({ y: scrollY }, ""));
 addEventListener("keydown", (event) => {
   // Escape takes back the push, then leaves the page
   if (event.key !== "Escape") return;

@@ -35,7 +35,7 @@ export function selfView({ t, lang, gate, keep }) {
     },
   });
   element.append(stage.element, panel);
-  element.addEventListener("keydown", (event) => event.key === "Enter" && event.target === stage.hand.element && here());
+  element.addEventListener("keydown", (event) => event.key === "Enter" && !event.repeat && event.target === stage.hand.element && here());
 
   function names() {
     return [draft.left || w.left, draft.right || w.right];
@@ -57,8 +57,15 @@ export function selfView({ t, lang, gate, keep }) {
   const small = (text) => (text ? h("p", { class: "context" }, h("span", {}, phrases(text))) : "");
   const ask = (text, { above = "", below = "" } = {}) => title.replaceChildren(small(above), h("h1", {}, h("span", {}, phrases(text))), small(below));
   const back = () => h("button", { type: "button", class: "quiet", onclick: () => go(draft.step - 1) }, w.back);
+  /** The second half of a double click would answer the next question before it was read. */
+  let clicked = -Infinity;
+  const once = (event) => {
+    if (!event.detail) return; // pressed with a key
+    if (event.timeStamp - clicked < 400) event.preventDefault();
+    clicked = event.timeStamp;
+  };
   /** The button stands on the middle line, with the way back on its left. */
-  const steps = (text, right = "") => h("p", { class: "steps" }, h("span", {}, draft.step ? back() : ""), h("button", { class: "button", type: "submit" }, text), h("span", {}, right));
+  const steps = (text, right = "") => h("p", { class: "steps" }, h("span", {}, draft.step ? back() : ""), h("button", { class: "button", type: "submit", onclick: once }, text), h("span", {}, right));
   const form = (onsubmit, ...parts) =>
     panel.replaceChildren(h("form", { onsubmit: (event) => { event.preventDefault(); onsubmit(); } }, ...parts));
 
@@ -146,7 +153,7 @@ export function selfView({ t, lang, gate, keep }) {
         if (!facts.length) return rows.querySelector("input").focus();
         for (const f of facts) f.answers = [f.answers[0] || w.yes, f.answers[1] || w.no];
         draft.facts = facts;
-        if (safe(...facts.flatMap((f) => [f.ask, ...f.answers]))) go(3);
+        if (safe(draft.left, draft.right, ...facts.flatMap((f) => [f.ask, ...f.answers]))) go(3);
       },
       h("p", { class: "hints" }, w.hints.map(([name, what, one, other]) => h("button", { type: "button", onclick: () => add({ ask: what, answers: [one, other], tilts: [null, null] }) }, name))),
       rows,
