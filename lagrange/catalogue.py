@@ -315,15 +315,15 @@ SECOND_ROW = {
     "zh": (
         "换 {second_model}，用同样的事实再判一遍",
         (
-            "{again}，其中 {life_same_first} 道最该先问的是同一件事。思想实验翻了 {story_again} 道。"
+            "{again}，其中 {life_same_first} 道，两个模型挑出来该先问的事也一样。{story} 道思想实验翻了 {story_again} 道。"
             "两个模型都有明确偏向的 {clear} 道里，偏向相反的 {opposite} 道。{questions} 道里结论相同的 {same_verdict} 道"
         ),
     ),
     "en": (
         "Judged again by {second_model}, with the same facts",
         (
-            "{again}, {life_same_first} of them with the same fact to ask first. "
-            "Of the thought experiments, {story_again} turn. "
+            "{again}, and for {life_same_first} of them both models would ask the same fact first. "
+            "Of the {story} thought experiments, {story_again} turn. "
             "Of the {clear} questions where both models clearly lean to one side, {opposite} lean opposite ways. "
             "Of all {questions}, {same_verdict} get the same verdict"
         ),

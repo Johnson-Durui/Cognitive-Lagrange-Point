@@ -82,7 +82,7 @@ python -m lagrange verify web/runs
 
 Change the number of a single judgement and this command points it out. It checks the numbers only, not the reasons or the headline.
 
-Everything was asked and judged in Chinese. The English questions, facts, wordings and reasons are translations by the same model, made afterwards. So where a page says that the wording moved the answer, it was the Chinese wording.
+Everything was asked and judged in Chinese. The 24 questions stand in both languages in [`catalogue/questions.json`](../catalogue/questions.json). The facts, answers, wordings and reasons you read in English were translated afterwards by the same model. So where a page says that the wording moved the answer, it was the Chinese wording.
 
 Each of the 24 questions on the page was recorded once with the final method. What is stored is that take, and nothing was picked.
 

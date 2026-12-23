@@ -91,7 +91,7 @@ The questions on the page were measured beforehand and saved. Opening it calls n
 | Verdicts, thought experiments | One condition away (only one can turn it) 1, The story leaves too much open (several can turn it) 2, Depends on what you believe 2 |
 | Its own wobble, the same question asked five times | median ±2.5, maximum ±25 |
 | Moved by the wording alone | median 5, maximum 66 |
-| Judged again by claude-sonnet-5-6, with the same facts | The same 15 choices from everyday life turn, 12 of them with the same fact to ask first. Of the thought experiments, 4 turn. Of the 20 questions where both models clearly lean to one side, 0 lean opposite ways. Of all 24, 15 get the same verdict |
+| Judged again by claude-sonnet-5-6, with the same facts | The same 15 choices from everyday life turn, and for 12 of them both models would ask the same fact first. Of the 5 thought experiments, 4 turn. Of the 20 questions where both models clearly lean to one side, 0 lean opposite ways. Of all 24, 15 get the same verdict |
 <!-- /evidence -->
 
 <picture>
