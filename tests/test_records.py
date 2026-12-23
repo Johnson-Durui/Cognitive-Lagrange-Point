@@ -124,6 +124,27 @@ def test_shipped_index_is_current():
     assert index == json.loads(json.dumps(catalogue.index())), "run: python -m lagrange index"
 
 
+def test_the_opening_question_leans_clearly_and_one_fact_turns_it():
+    def entry(id, rest, ask_first):
+        return {"id": id, "reading": {"rest": rest, "wobble": 5, "ask_first": ask_first}}
+
+    settled, near, clear = entry("settled", 60, None), entry("near", 8, 0), entry("clear", -40, 2)
+    assert catalogue.opening([settled, near, clear]) == "clear"
+    assert catalogue.opening([settled, near]) == "near"
+    assert catalogue.opening([settled]) is None
+
+
+def test_the_same_questions_are_only_called_the_same_when_they_are():
+    f = catalogue.figures(catalogue.index()) | {"turned": 5}
+
+    def again(both, second):
+        return catalogue.in_words(f | {"both_turned": both, "second_turned": second}, "en")["again"]
+
+    assert again(5, 5) == "The same 5 are carried over the line"
+    assert again(4, 5) == again(4, 4) == "4 of those 5 are carried over the line again"
+    assert again(5, 6) == "5 of those 5 are carried over the line again"
+
+
 def test_twins_and_second_runs_belong_to_their_originals():
     for path in SHIPPED:
         original = catalogue.RUNS / path.name

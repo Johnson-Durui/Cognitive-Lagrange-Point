@@ -15,10 +15,10 @@ EVERY = [page for pages in PAGES.values() for page in pages]
 
 
 @pytest.mark.parametrize("lang", PAGES)
-def test_the_example_and_the_table_are_what_the_records_say(lang):
+def test_the_finding_the_example_and_the_table_are_what_the_records_say(lang):
     text = PAGES[lang][0].read_text(encoding="utf-8")
     whole = catalogue.index()
-    for made in (catalogue.example(whole, lang), catalogue.evidence(whole, lang)):
+    for made in (catalogue.finding(whole, lang), catalogue.example(whole, lang), catalogue.evidence(whole, lang)):
         assert made in text, "run: python -m lagrange evidence --write"
 
 

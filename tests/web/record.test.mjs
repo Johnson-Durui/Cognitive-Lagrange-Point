@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { calendarDay, isWhole, ownRecord, placeOf, ticksOf, toMarkdown, verdictOf } from "../../web/record.js";
+import { calendarDay, isWhole, ownRecord, placeOf, sentence, ticksOf, toMarkdown, verdictOf } from "../../web/record.js";
 import { STRINGS } from "../../web/strings.js";
 import { DRAFTS } from "./drafts.mjs";
 
@@ -66,6 +66,12 @@ test("the text for a note says the same as the page", () => {
     for (const fact of shipped.facts) for (const answer of fact.answers) assert.ok(text.includes(answer));
     assert.ok(!/undefined|null|NaN|\[object/.test(text), text);
   }
+});
+
+test("a headline ends with a full stop, also when the model left it out", () => {
+  for (const text of ["够吗？", "先去问他。", "他说“不去。”", "Ask him first.", "Is it enough?"]) assert.equal(sentence(text), text);
+  assert.equal(sentence("卡在他说的“不想去”"), "卡在他说的“不想去”。");
+  assert.equal(sentence("One call is missing"), "One call is missing.");
 });
 
 test("the day in the calendar is a whole day and survives commas and new lines", () => {

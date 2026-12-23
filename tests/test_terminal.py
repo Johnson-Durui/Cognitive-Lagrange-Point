@@ -37,6 +37,16 @@ def test_colour_only_marks_what_crossed(record):
     assert "\033" not in draw(record, 100, colour=False)
 
 
+def test_the_headline_and_the_reason_never_run_together(record):
+    """A model may leave out the full stop."""
+    record["words"] |= {"headline": "你缺的是一个电话", "why": "第一件事一问清楚，方向就定了。"}
+    lines = draw(record, 100, colour=False).splitlines()
+    headline, why = (
+        next(i for i, line in enumerate(lines) if text in line) for text in ("你缺的是一个电话", "第一件事一问清楚")
+    )
+    assert why > headline
+
+
 def test_wrapping_counts_chinese_as_double():
     assert wrap("一二三四五六", 6) == ["一二三", "四五六"]
     assert wrap("one two three", 7) == ["one two", "three"]
